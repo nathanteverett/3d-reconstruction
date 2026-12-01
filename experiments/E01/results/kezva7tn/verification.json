@@ -1,0 +1,8 @@
+{
+  "checkpoint_reload_max_abs_difference_m": 0.0,
+  "reloaded_rmse_mm": 92.9938185771893,
+  "all_predictions_finite": true,
+  "target_hip_midpoint_zero_check": "passed",
+  "automated_tests_passed": 4,
+  "evaluated_unique_frames": 186
+}

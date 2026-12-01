@@ -1,0 +1,191 @@
+[
+  {
+    "update": 0,
+    "coordinate_rmse_mm": 587.4446300498196,
+    "head_coordinate_rmse_mm": 714.4143120176304,
+    "body_coordinate_rmse_mm": 575.6009688904268,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 714.4143120176304,
+      "left_shoulder": 665.7001160334748,
+      "right_shoulder": 659.0512746092231,
+      "left_elbow": 648.3120271821359,
+      "right_elbow": 634.4817450708683,
+      "left_wrist": 720.9747129824692,
+      "right_wrist": 674.6621186174441,
+      "left_hip": 494.508816237612,
+      "right_hip": 487.55397616623236,
+      "left_knee": 432.304257594428,
+      "right_knee": 449.71705315722016,
+      "left_ankle": 458.6022467101438,
+      "right_ankle": 467.7041034574477
+    }
+  },
+  {
+    "update": 100,
+    "coordinate_rmse_mm": 195.38318899730433,
+    "head_coordinate_rmse_mm": 114.28715916473277,
+    "body_coordinate_rmse_mm": 200.66724577142787,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 114.28715916473277,
+      "left_shoulder": 120.63275707827123,
+      "right_shoulder": 130.6053431494967,
+      "left_elbow": 191.95578990247748,
+      "right_elbow": 208.27927389056774,
+      "left_wrist": 269.74672297926605,
+      "right_wrist": 297.32431850147196,
+      "left_hip": 95.43672592438323,
+      "right_hip": 113.84851400803147,
+      "left_knee": 164.74800383984234,
+      "right_knee": 154.69730532498005,
+      "left_ankle": 270.4541732296324,
+      "right_ankle": 252.8191147206854
+    }
+  },
+  {
+    "update": 250,
+    "coordinate_rmse_mm": 144.4786222728284,
+    "head_coordinate_rmse_mm": 91.93480458573876,
+    "body_coordinate_rmse_mm": 148.01771614852174,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 91.93480458573876,
+      "left_shoulder": 99.81533937701482,
+      "right_shoulder": 110.97481020306512,
+      "left_elbow": 152.4432043660379,
+      "right_elbow": 161.22659608992603,
+      "left_wrist": 192.04323575261895,
+      "right_wrist": 219.10909241875004,
+      "left_hip": 90.08206283124424,
+      "right_hip": 94.04892826434745,
+      "left_knee": 133.61560785548477,
+      "right_knee": 111.2885312351604,
+      "left_ankle": 178.9290195226842,
+      "right_ankle": 165.2157244401375
+    }
+  },
+  {
+    "update": 500,
+    "coordinate_rmse_mm": 92.9938185771893,
+    "head_coordinate_rmse_mm": 54.275942832653975,
+    "body_coordinate_rmse_mm": 95.51447353062959,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 54.275942832653975,
+      "left_shoulder": 62.10075488856208,
+      "right_shoulder": 73.91084817551004,
+      "left_elbow": 100.82741306960556,
+      "right_elbow": 112.69892577053427,
+      "left_wrist": 129.07143269676357,
+      "right_wrist": 150.08647528417373,
+      "left_hip": 56.12882062186818,
+      "right_hip": 60.052123014726966,
+      "left_knee": 75.13252396171906,
+      "right_knee": 62.19495435017958,
+      "left_ankle": 107.36058060598722,
+      "right_ankle": 101.52907937124483
+    }
+  },
+  {
+    "update": 1000,
+    "coordinate_rmse_mm": 55.31544925863437,
+    "head_coordinate_rmse_mm": 31.434377709306656,
+    "body_coordinate_rmse_mm": 56.85454096854521,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 31.434377709306656,
+      "left_shoulder": 42.724380205039566,
+      "right_shoulder": 44.1882857263266,
+      "left_elbow": 63.76349151913628,
+      "right_elbow": 69.12780065422575,
+      "left_wrist": 73.66441996055656,
+      "right_wrist": 77.48725717292493,
+      "left_hip": 40.517189113238615,
+      "right_hip": 30.570207109156033,
+      "left_knee": 48.16952634535299,
+      "right_knee": 44.15143370186998,
+      "left_ankle": 66.91508350371377,
+      "right_ankle": 58.418064640760655
+    }
+  },
+  {
+    "update": 2000,
+    "coordinate_rmse_mm": 48.604492128995986,
+    "head_coordinate_rmse_mm": 29.203395405293342,
+    "body_coordinate_rmse_mm": 49.88179211339822,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 29.203395405293342,
+      "left_shoulder": 37.871493892458304,
+      "right_shoulder": 42.56891397498241,
+      "left_elbow": 55.36974980260633,
+      "right_elbow": 52.92786029580979,
+      "left_wrist": 55.89297570373009,
+      "right_wrist": 54.116318938156695,
+      "left_hip": 37.186856894941506,
+      "right_hip": 38.14357007217552,
+      "left_knee": 51.200214555546935,
+      "right_knee": 48.029628949626066,
+      "left_ankle": 60.2964180935792,
+      "right_ankle": 57.362251555190866
+    }
+  },
+  {
+    "update": 3000,
+    "coordinate_rmse_mm": 24.78784694138873,
+    "head_coordinate_rmse_mm": 17.260365487927235,
+    "body_coordinate_rmse_mm": 25.314299995406845,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 17.260365487927235,
+      "left_shoulder": 21.570281185316922,
+      "right_shoulder": 19.165447566597592,
+      "left_elbow": 30.314800352086632,
+      "right_elbow": 23.446257411572198,
+      "left_wrist": 33.95765798944994,
+      "right_wrist": 29.065690824978212,
+      "left_hip": 16.44529544305604,
+      "right_hip": 14.834391457806136,
+      "left_knee": 22.331751816047095,
+      "right_knee": 22.28404114590528,
+      "left_ankle": 34.61874784778708,
+      "right_ankle": 26.57579218653988
+    }
+  },
+  {
+    "update": 4000,
+    "coordinate_rmse_mm": 27.723496222856237,
+    "head_coordinate_rmse_mm": 14.205387695238192,
+    "body_coordinate_rmse_mm": 28.5626593607099,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 14.205387695238192,
+      "left_shoulder": 21.70721707188244,
+      "right_shoulder": 18.40169645714531,
+      "left_elbow": 32.08471855682044,
+      "right_elbow": 27.2587224017969,
+      "left_wrist": 40.274794938871516,
+      "right_wrist": 32.69994030070582,
+      "left_hip": 15.988685241162655,
+      "right_hip": 15.38100694249381,
+      "left_knee": 27.260193656285562,
+      "right_knee": 22.153167553460644,
+      "left_ankle": 42.25003093724353,
+      "right_ankle": 31.703447152387508
+    }
+  },
+  {
+    "update": 5000,
+    "coordinate_rmse_mm": 26.68991267919322,
+    "head_coordinate_rmse_mm": 21.65252301922392,
+    "body_coordinate_rmse_mm": 27.067411142676793,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 21.65252301922392,
+      "left_shoulder": 27.77019913627902,
+      "right_shoulder": 17.261743069112125,
+      "left_elbow": 35.74769983463788,
+      "right_elbow": 23.208313014334944,
+      "left_wrist": 41.76135753862636,
+      "right_wrist": 27.340729587199547,
+      "left_hip": 20.707362885081558,
+      "right_hip": 16.215807317408668,
+      "left_knee": 22.8929328940618,
+      "right_knee": 23.39204239608628,
+      "left_ankle": 30.714358395704277,
+      "right_ankle": 26.610933528493128
+    }
+  }
+]

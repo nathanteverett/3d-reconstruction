@@ -1,0 +1,12 @@
+{
+  "source_directory": "experiments/E01/runs/kezva7tn",
+  "files_sha256": {
+    "metrics.json": "b12c1f6d90ff64ee162b1e54f83671f10d3050b260debbc32b1e4700e4a85b04",
+    "benchmark.json": "a87de282d1d1bfac86ba229929fac107eeaf70897c6963f60d52fffaaaa1e76c",
+    "evaluations.json": "918d7c9e6f5f404c43b1896085004ce9912ddac2ac831529bb86c9d3896a7640",
+    "input_artifacts.json": "06680683923f1b4d5b0f1bfb9230dbbd5059c2c0df722356af2d23e22de48ee8",
+    "run.json": "10417632f103b1493fdc9dbe4b59e8728fe427056fe15a7c409a5ce1ce5fd8ef",
+    "verification.json": "3f3c49e76471398cc2547a894511e9e9cb375031caa55dee813e184c0460a852",
+    "learning_curve.png": "05f20aee355dcee1db5be3eb8aba126a4417d1532ff85b60078cb4041b03357e"
+  }
+}

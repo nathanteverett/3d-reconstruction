@@ -1,0 +1,15 @@
+{
+  "source_directory": "experiments/E01/runs/byjg58al",
+  "files_sha256": {
+    "metrics.json": "bfc18750a41c1d9ab41af23488d634551eb3daeb019c8e90594fc2be4d39b184",
+    "benchmark.json": "9bd689d1531def856975052faf8d19aff51f1488aa43ee697c65e2b4895cb265",
+    "evaluations.json": "ab72d39a4ba491d408625910e5d645ef0bd3678c9f5683a57e11875af3561e5c",
+    "input_artifacts.json": "9fb8ce649e0d5b8fd59aa404ca558f5d80712f21921b585aa80650dc585dd253",
+    "run.json": "d7f2fd1fca421a719f3ebf5947d07b0cf2112f1b5795f5056b3423d533928bf1",
+    "verification.json": "7444f5f9800211365e57d2a7427075725f0f404282d615fa7de8a0599788cee2",
+    "comparison.json": "d83901c3dbadbb156e1eedc0a096cdbd53fc598d2cd1ac6d5e3618f2afa64108",
+    "wandb_comparison_report.json": "27779aeb292d817bcc4621e058815f65a7b1c296ca1b36c9d80674d37184f632",
+    "learning_curve.png": "ff90945d08b785c995e3aa01d7081606fb40a87783590ec7f649b4bd669e10dd",
+    "comparison.png": "b8a98c5b12982e322b39e3542d0c771c7a4b19cb9c99b4e1b64f4676c169a0e0"
+  }
+}

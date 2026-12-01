@@ -1,0 +1,7 @@
+{
+  "id": "kezva7tn",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/kezva7tn",
+  "status": "completed",
+  "model_artifact": "nathanteverett/3d-reconstruction/e01-reconstructor:v0",
+  "results_artifact": "nathanteverett/3d-reconstruction/e01-results:v0"
+}

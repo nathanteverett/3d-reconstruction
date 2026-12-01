@@ -1,0 +1,83 @@
+{
+  "run_id": "kezva7tn",
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/kezva7tn",
+  "preparation_run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/a75sm44x",
+  "updates": 500,
+  "stopped_for_time": false,
+  "training_wall_seconds_including_evaluation": 20.62899870800902,
+  "benchmark": {
+    "parameters": 799363,
+    "tokens_per_window": 351,
+    "logical_attention_scores_per_layer": 1971216,
+    "warmup_updates": 5,
+    "timed_updates": 20,
+    "mean_step_seconds": 0.039001454100070984,
+    "median_step_seconds": 0.038787771001807414,
+    "p95_step_seconds": 0.04163942354934989,
+    "windows_per_second": 102.56027864337294,
+    "estimated_training_seconds_excluding_evaluation": 19.500727050035493,
+    "sampled_max_mps_allocated_mb": 12.826112,
+    "sampled_max_mps_driver_mb": 145.440768,
+    "memory_definition": "Maximum of synchronized step-boundary samples, not true intra-step peak.",
+    "last_loss_m2": 0.11144684255123138,
+    "last_gradient_norm": 1.4836173057556152,
+    "implicit_cpu_fallback": false,
+    "device": "mps",
+    "precision": "float32"
+  },
+  "baselines": {
+    "zero_coordinate_rmse_mm": 324.1977844238281,
+    "constant_mean_pose_rmse_mm": 212.98602294921875
+  },
+  "initial": {
+    "coordinate_rmse_mm": 587.4446300498196,
+    "head_coordinate_rmse_mm": 714.4143120176304,
+    "body_coordinate_rmse_mm": 575.6009688904268,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 714.4143120176304,
+      "left_shoulder": 665.7001160334748,
+      "right_shoulder": 659.0512746092231,
+      "left_elbow": 648.3120271821359,
+      "right_elbow": 634.4817450708683,
+      "left_wrist": 720.9747129824692,
+      "right_wrist": 674.6621186174441,
+      "left_hip": 494.508816237612,
+      "right_hip": 487.55397616623236,
+      "left_knee": 432.304257594428,
+      "right_knee": 449.71705315722016,
+      "left_ankle": 458.6022467101438,
+      "right_ankle": 467.7041034574477
+    }
+  },
+  "final": {
+    "update": 500,
+    "coordinate_rmse_mm": 92.9938185771893,
+    "head_coordinate_rmse_mm": 54.275942832653975,
+    "body_coordinate_rmse_mm": 95.51447353062959,
+    "per_joint_coordinate_rmse_mm": {
+      "head": 54.275942832653975,
+      "left_shoulder": 62.10075488856208,
+      "right_shoulder": 73.91084817551004,
+      "left_elbow": 100.82741306960556,
+      "right_elbow": 112.69892577053427,
+      "left_wrist": 129.07143269676357,
+      "right_wrist": 150.08647528417373,
+      "left_hip": 56.12882062186818,
+      "right_hip": 60.052123014726966,
+      "left_knee": 75.13252396171906,
+      "right_knee": 62.19495435017958,
+      "left_ankle": 107.36058060598722,
+      "right_ankle": 101.52907937124483
+    }
+  },
+  "relative_rmse_reduction": 0.8416977297599899,
+  "beats_constant_pose": true,
+  "frames": 186,
+  "label_coverage": 1.0,
+  "cloud_spend_usd": 0,
+  "limitations": [
+    "One training clip; no held-out generalization measurement.",
+    "One seed, one capacity, one context; no architecture ranking.",
+    "Markerless released labels and detector landmark mismatch remain sources of error."
+  ]
+}

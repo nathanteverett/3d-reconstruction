@@ -1,0 +1,80 @@
+{
+  "method": "Pinhole projection using supplied calibration: compare mean projected left/right tragion landmarks with projection of their 3D midpoint. Ideal annotation projections, not detector outputs.",
+  "limitation": "The 160.8 mm separation is near-constant across sampled clips, suggesting a model convention. This does not independently establish anatomical ear placement. The skating source documents markerless Theia3D capture.",
+  "skating_provenance": "https://github.com/ryota-skating/FS-Jump3D/blob/main/README.md",
+  "clips": [
+    {
+      "clip": "data/train_set/S1/Axel_10_cam_1.mp4",
+      "frames": 186,
+      "perspective_midpoint_difference_px": {
+        "median": 0.022950572387161125,
+        "p95": 0.09922720930447919,
+        "max": 0.14659473186100647
+      },
+      "ear_marker_separation_mm": {
+        "median": 160.79997429170044,
+        "min": 160.79936489415945,
+        "max": 160.8004141455455
+      },
+      "midpoint_vs_EARC_max_distance_mm": 0.0005071856176136961
+    },
+    {
+      "clip": "data/train_set/S3/Running_0_cam_1.mp4",
+      "frames": 153,
+      "perspective_midpoint_difference_px": {
+        "median": 0.20935455014898494,
+        "p95": 0.2621819180196738,
+        "max": 0.26992610866810934
+      },
+      "ear_marker_separation_mm": {
+        "median": 160.79998779296875,
+        "min": 160.7999267578125,
+        "max": 160.80003356933594
+      }
+    },
+    {
+      "clip": "data/train_set/S3/Running_0_cam_2.mp4",
+      "frames": 153,
+      "perspective_midpoint_difference_px": {
+        "median": 0.05726094510530317,
+        "p95": 0.25643084038341435,
+        "max": 0.35245306469921617
+      },
+      "ear_marker_separation_mm": {
+        "median": 160.79998779296875,
+        "min": 160.7999267578125,
+        "max": 160.80003356933594
+      }
+    },
+    {
+      "clip": "data/train_set/S5/Discus_10_cam_1.mp4",
+      "frames": 420,
+      "perspective_midpoint_difference_px": {
+        "median": 0.08951732409178124,
+        "p95": 0.1762067608494626,
+        "max": 0.18681966055325264
+      },
+      "ear_marker_separation_mm": {
+        "median": 160.7999886189832,
+        "min": 160.79976025858,
+        "max": 160.800127013494
+      },
+      "midpoint_vs_EARC_max_distance_mm": 0.0002730247245595049
+    },
+    {
+      "clip": "data/valid_set/S1/Axel_10_cam_1.mp4",
+      "frames": 207,
+      "perspective_midpoint_difference_px": {
+        "median": 0.0527799191798913,
+        "p95": 0.10097174821058591,
+        "max": 0.11134738878697607
+      },
+      "ear_marker_separation_mm": {
+        "median": 160.7999853881986,
+        "min": 160.7997438487271,
+        "max": 160.80036342812983
+      },
+      "midpoint_vs_EARC_max_distance_mm": 0.0005066443523052662
+    }
+  ]
+}

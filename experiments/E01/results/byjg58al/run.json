@@ -1,0 +1,26 @@
+{
+  "id": "byjg58al",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/byjg58al",
+  "status": "completed",
+  "wandb_state": "finished",
+  "training_repeated_during_recovery": false,
+  "output_storage": "local_verified_checkpoint; W&B_metrics_report_and_small_result_files",
+  "verified_W&B_run_files": [
+    "metrics.json",
+    "config.json",
+    "benchmark.json",
+    "comparison.png",
+    "comparison.json",
+    "sync_recovery.json",
+    "evaluations.json",
+    "input_artifacts.json",
+    "verification.json"
+  ],
+  "model_artifact": null,
+  "results_artifact": null,
+  "artifact_registry_upload": "stalled",
+  "checkpoint_uploaded": false,
+  "checkpoint_sha256": "b04fe537af222ef38b33b6f1016dbbb21ec7f10de47831e9daf8da28a357e806",
+  "logging_note": "Training and checkpoint verification completed. Metrics, comparison report, and small result files reached W&B. Model checkpoint and detailed history file uploads stalled; verified local copies retained. Artifact registry outputs remain uncommitted.",
+  "remote_manifest_note": "W&B has the earlier upload manifest; local manifest now records the partial-upload outcome."
+}
