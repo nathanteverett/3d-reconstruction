@@ -74,15 +74,6 @@ fn default_hf_home() -> String {
     }
 }
 
-/// The Python inside a chosen folder: the folder itself if it is an environment, or its
-/// `.venv` / `venv` environment if it is a project folder.
-fn python_in_folder(folder: &Path) -> Option<PathBuf> {
-    [folder.to_path_buf(), folder.join(".venv"), folder.join("venv")]
-        .into_iter()
-        .flat_map(|env| [env.join("bin").join("python3"), env.join("bin").join("python")])
-        .find(|candidate| candidate.is_file())
-}
-
 /// Earlier builds saved the resolved base interpreter instead of the environment's Python,
 /// and left the model cache blank even when the repository holds the 2D models.
 /// Put the environment back when the saved path is exactly what the old code produced.
@@ -178,34 +169,11 @@ fn run_engine_json(home: &Path, settings: &Settings, args: &[&str]) -> Result<Va
 }
 
 #[tauri::command]
-fn get_settings(state: State<AppState>) -> Settings {
-    read_settings(&state.home)
-}
-
-#[tauri::command]
-fn save_settings(state: State<AppState>, settings: Settings) -> Result<(), String> {
-    fs::create_dir_all(&state.home).map_err(|e| e.to_string())?;
-    let text = serde_json::to_string_pretty(&settings).map_err(|e| e.to_string())?;
-    fs::write(settings_path(&state.home), text).map_err(|e| e.to_string())
-}
-
-#[tauri::command]
 async fn doctor(state: State<'_, AppState>) -> Result<Value, String> {
     let home = state.home.clone();
     tauri::async_runtime::spawn_blocking(move || {
         let settings = read_settings(&home);
         run_engine_json(&home, &settings, &["doctor", "--json"])
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-#[tauri::command]
-async fn download_models(state: State<'_, AppState>) -> Result<Value, String> {
-    let home = state.home.clone();
-    tauri::async_runtime::spawn_blocking(move || {
-        let settings = read_settings(&home);
-        run_engine_json(&home, &settings, &["download-models"])
     })
     .await
     .map_err(|e| e.to_string())?
@@ -352,14 +320,12 @@ fn export_motion(state: State<AppState>, clip_id: String, destination: String) -
     fs::copy(source, destination).map(|_| ()).map_err(|e| e.to_string())
 }
 
+/// The command that installs the engine and downloads the 2D models (`install.sh` asks first).
 #[tauri::command]
-fn python_from_folder(folder: String) -> Result<String, String> {
-    python_in_folder(Path::new(&folder))
-        .map(|path| path.to_string_lossy().into_owned())
-        .ok_or_else(|| {
-            "No Python environment in that folder. Choose the project folder or its environment folder."
-                .to_string()
-        })
+fn install_command() -> String {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let repo = manifest.parent().and_then(Path::parent).unwrap_or(manifest);
+    format!("cd '{}' && ./install.sh", repo.display())
 }
 
 #[tauri::command]
@@ -459,10 +425,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            get_settings,
-            save_settings,
             doctor,
-            download_models,
+            install_command,
             probe_video,
             start_processing,
             cancel_processing,
@@ -470,7 +434,6 @@ pub fn run() {
             load_clip,
             clear_moments,
             export_motion,
-            python_from_folder,
             agent_setup
         ])
         .build(tauri::generate_context!())
@@ -493,26 +456,6 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn scratch(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("motion-study-test-{name}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&dir);
-        fs::create_dir_all(&dir).unwrap();
-        dir
-    }
-
-    #[test]
-    fn project_folder_finds_its_venv_without_resolving_links() {
-        let project = scratch("project");
-        let bin = project.join(".venv").join("bin");
-        fs::create_dir_all(&bin).unwrap();
-        fs::write(project.join("base-python"), "").unwrap();
-        std::os::unix::fs::symlink(project.join("base-python"), bin.join("python3")).unwrap();
-        assert_eq!(python_in_folder(&project), Some(bin.join("python3")));
-        assert_eq!(python_in_folder(&project.join(".venv")), Some(bin.join("python3")));
-        assert_eq!(python_in_folder(&project.join("missing")), None);
-        fs::remove_dir_all(&project).unwrap();
-    }
 
     #[test]
     fn default_python_is_not_resolved() {

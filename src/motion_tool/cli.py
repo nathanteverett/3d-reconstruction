@@ -1,4 +1,4 @@
-"""Command line: `motion probe | run | list | doctor | download-models | mcp`."""
+"""Command line: `motion setup | probe | run | list | doctor | download-models | mcp`."""
 from __future__ import annotations
 
 import argparse
@@ -24,6 +24,98 @@ def _emit_text(event: dict) -> None:
         print(f"{event['stage'].replace('_', ' ')}: {event['state']}", file=sys.stderr, flush=True)
     elif kind == 'done':
         print(f"Done in {event['elapsed_s']:.1f} s. Clip id {event['clip_id']}.", file=sys.stderr, flush=True)
+
+
+MODELS_SIZE_TEXT = 'about 500 MB'
+
+
+def _repo_model_cache() -> Path | None:
+    """A development checkout's own model cache (`<repo>/.cache/huggingface`), if it holds models."""
+    cache = Path(__file__).resolve().parents[2] / '.cache' / 'huggingface'
+    return cache if (cache / 'hub').is_dir() else None
+
+
+def _ask(question: str) -> bool:
+    while True:
+        answer = input(f'{question} [y/n] ').strip().lower()
+        if answer in ('y', 'yes'):
+            return True
+        if answer in ('n', 'no'):
+            return False
+
+
+def cmd_setup(args) -> int:
+    """Record this Python for the app, then offer to download the 2D models."""
+    from motion_tool.paths import app_home
+
+    home = app_home()
+    settings_file = home / 'settings.json'
+    try:
+        settings = json.loads(settings_file.read_text())
+    except (OSError, ValueError):
+        settings = {}
+
+    # Before anything imports huggingface_hub, which reads HF_HOME once at import.
+    hf_home = (settings.get('hf_home') or '').strip() or os.environ.get('HF_HOME', '')
+    if not hf_home and (repo_cache := _repo_model_cache()):
+        hf_home = str(repo_cache)
+    if hf_home:
+        os.environ['HF_HOME'] = hf_home
+
+    print('Motion Study setup')
+    try:
+        import cv2, torch, transformers  # noqa: E401,F401
+    except ImportError as error:
+        print(f'  Python packages: missing ({error}). Run ./install.sh from the project folder.')
+        return 1
+    print(f'  Python: {sys.executable}')
+
+    if args.model is not None:
+        settings['lifter'] = args.model
+    if args.model_path is not None:
+        settings['lifter_path'] = str(Path(args.model_path).expanduser().resolve()) if args.model_path else ''
+    settings.update(python=sys.executable, hf_home=hf_home)
+    if not (settings.get('lifter') or '').strip():
+        settings['lifter'] = 'none'
+    settings.setdefault('lifter_path', '')
+    settings.setdefault('device', 'auto')
+    home.mkdir(parents=True, exist_ok=True)
+    settings_file.write_text(json.dumps(settings, indent=2) + '\n')
+
+    from motion_tool.frontend import download_weights, pins, weights_cached
+
+    ready = all(weights_cached().values())
+    if ready:
+        print('  2D pose models: already downloaded')
+    else:
+        names = ', '.join(pin['name'] for pin in pins().values())
+        if args.yes:
+            wanted = True
+        elif not sys.stdin.isatty():
+            print('  2D pose models: not downloaded (no terminal to ask; pass --yes to download)')
+            wanted = False
+        else:
+            print(f'  2D pose models: not downloaded ({names})')
+            wanted = _ask(f'  Download them from Hugging Face ({MODELS_SIZE_TEXT})?')
+        if wanted:
+            def show(event):
+                if event.get('state') == 'started':
+                    print(f"  Downloading {event['model']}...", flush=True)
+            try:
+                download_weights(show)
+            except Exception as error:
+                print(f'  Download failed: {error}')
+                return 1
+            ready = True
+            print('  2D pose models: downloaded')
+        else:
+            print('  Skipped. Videos can\'t be processed until the models are downloaded; '
+                  'run setup again to download them.')
+
+    lifter = settings['lifter'] or 'none'
+    print(f"  3D model: {'none connected' if lifter == 'none' else lifter}")
+    print('Setup is done. Open Motion Study.' if ready else 'Setup is not finished.')
+    return 0 if ready else 1
 
 
 def cmd_probe(args) -> int:
@@ -125,6 +217,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog='motion', description='Video to joint positions over time.')
     parser.add_argument('--library', type=Path, default=None, help='Library folder (default: the app\'s library)')
     sub = parser.add_subparsers(dest='command', required=True)
+
+    p = sub.add_parser('setup', help='Set up the engine for the app and download the 2D models')
+    p.add_argument('--yes', action='store_true', help='Download the 2D models without asking')
+    p.add_argument('--model', default=None,
+                   help="3D model for the app: 'none', 'debug-flat', or 'module:factory'")
+    p.add_argument('--model-path', default=None, help='Folder containing the 3D model module')
+    p.set_defaults(func=cmd_setup)
 
     p = sub.add_parser('probe', help='Check whether a video can be processed')
     p.add_argument('video')

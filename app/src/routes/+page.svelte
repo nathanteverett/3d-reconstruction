@@ -13,6 +13,7 @@
   let clipId = $state<string | null>(null);
   let incoming = $state<{ moment: Moment; nonce: number } | null>(null);
   let agentSeen = $state(false);
+  let engineReady = $state(false);
   let nonce = 0;
 
   onMount(() => {
@@ -20,6 +21,7 @@
       .doctor()
       .then((report) => {
         // An agent moment may already have opened a clip while the check ran.
+        engineReady = report.ok;
         if (screen === 'loading') screen = report.ok ? 'intake' : 'setup';
       })
       .catch(() => {
@@ -50,7 +52,7 @@
 
 <main>
   {#if screen === 'setup'}
-    <Setup onready={() => (screen = 'intake')} />
+    <Setup ready={engineReady} onready={() => { engineReady = true; screen = 'intake'; }} />
   {:else if screen === 'intake'}
     <Intake
       onprocess={(probe) => {

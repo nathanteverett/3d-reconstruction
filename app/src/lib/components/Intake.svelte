@@ -96,7 +96,7 @@
   <aside class="library">
     <div class="library-head">
       <h2>Processed clips</h2>
-      <button class="quiet" onclick={onsettings}>Settings</button>
+      <button class="quiet" onclick={onsettings}>Connect an agent</button>
     </div>
     {#if clips.length === 0}
       <p class="dim">Clips you process appear here, ready to reopen.</p>

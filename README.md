@@ -39,15 +39,19 @@ A local desktop app (Tauri, macOS on Apple silicon) that turns a video of one pe
 
 ### Run it
 
-Prerequisites: Python 3.12, Rust, Node 22.
+Prerequisites: Python 3.12 or newer, Rust, Node 22.
 
 ```sh
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -e .
+./install.sh
+```
+
+This creates `.venv`, installs the engine, records it for the app, and asks before downloading the two pinned 2D pose models from Hugging Face (about 500 MB; `./install.sh --yes` skips the question). Run it again at any time; `.venv/bin/motion setup` repeats just the last two steps. Then start the app:
+
+```sh
 cd app && npm install && npm run tauri dev
 ```
 
-On first launch the setup screen checks the Python environment, the compute device, the two pinned frontend models (it offers to download them from Hugging Face) and the 3D model. The same engine works from the command line:
+The app has no settings of its own: if the engine isn't ready it shows the install command, and otherwise its one extra screen is "Connect an agent". The same engine works from the command line:
 
 ```sh
 .venv/bin/motion probe clip.mov          # is this video accepted?
@@ -72,7 +76,7 @@ Each clip is saved as `motion.json` (schema `motion/0.2`): timestamps in seconds
 
 ### Plugging in a 3D model
 
-The app ships with **no 3D model connected**: it shows 2D joints and an empty 3D pane until you plug one in. A model is a small Python adapter that takes the frontend's `(T, 13, 3)` inputs and returns `(T, 13, 3)` positions; [src/motion_tool/lifting.py](src/motion_tool/lifting.py) documents the contract with an example. Select it in Settings → 3D model → My model (`module:factory` plus the folder that contains the module), or pass `--lifter module:factory` to `motion run`. "Debug: flat placement" exercises the 3D view with 2D joints on a plane; files it writes say they are not a reconstruction.
+The app ships with **no 3D model connected**: it shows 2D joints and an empty 3D pane until you plug one in. A model is a small Python adapter that takes the frontend's `(T, 13, 3)` inputs and returns `(T, 13, 3)` positions; [src/motion_tool/lifting.py](src/motion_tool/lifting.py) documents the contract with an example. Connect it for the app with `.venv/bin/motion setup --model module:factory --model-path /folder/with/the/module` (`--model none` disconnects it), or pass `--lifter module:factory` to `motion run`. `--model debug-flat` exercises the 3D view with 2D joints on a plane; files it writes say they are not a reconstruction.
 
 ### Weights and data
 

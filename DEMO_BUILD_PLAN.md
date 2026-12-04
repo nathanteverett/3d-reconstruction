@@ -43,7 +43,7 @@ Working plan for the desktop app, motion file and agent integration. Decisions b
 | Precision | Positions stored to **0.1 mm** (metres, 4 decimals). This is storage resolution, not accuracy: validation error is tens of millimetres. |
 | 3D model | Empty plug-in point (`motion_tool.lifting`) until the model under development is ready. Built-in options: `none` (default: 2D only) and `debug-flat` (a labelled view test, not a reconstruction). A custom model is selected as `module:factory`. |
 | Answer checking | No pass/fail rubric. Walkthrough testing records what agents did. |
-| Weights | The trained checkpoint is **not distributed**. A local model is connected through the 3D-model plug-in point (Settings → 3D model). Frontend weights download from their original Hugging Face repos at pinned revisions (Apache-2.0). |
+| Weights | The trained checkpoint is **not distributed**. A local model is connected through the 3D-model plug-in point (`motion setup --model module:factory`). Frontend weights download from their original Hugging Face repos at pinned revisions (Apache-2.0), after a y/n question in `install.sh` / `motion setup`. The app has no settings screen; it shows the install command when the engine is not ready, and "Connect an agent". |
 | Footage | Demo clips are recorded for the demo and not distributed. |
 | Release | Code-only GitHub release with licence, README, citation and third-party notices (Phase 6). |
 

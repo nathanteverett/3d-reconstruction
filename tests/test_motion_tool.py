@@ -327,3 +327,51 @@ class McpToolTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SetupCommandTests(unittest.TestCase):
+    """`motion setup`: records this Python for the app and asks before downloading the 2D models."""
+
+    def setUp(self):
+        self.home = Path(tempfile.mkdtemp())
+        self.env = mock.patch.dict(os.environ, {'MOTION_STUDY_HOME': str(self.home)})
+        self.env.start()
+        self.addCleanup(self.env.stop)
+
+    def run_setup(self, *argv, cached=False, tty=True, answers=()):
+        from motion_tool import cli
+        replies = iter(answers)
+        with mock.patch('motion_tool.frontend.weights_cached', return_value={'a': cached, 'b': cached}), \
+                mock.patch('motion_tool.frontend.download_weights') as download, \
+                mock.patch.object(cli.sys.stdin, 'isatty', return_value=tty), \
+                mock.patch('builtins.input', side_effect=lambda prompt='': next(replies)), \
+                mock.patch('sys.stdout', new_callable=lambda: __import__('io').StringIO()):
+            code = cli.main(['setup', *argv])
+        return code, download, json.loads((self.home / 'settings.json').read_text())
+
+    def test_records_this_python_and_keeps_the_model_seam(self):
+        code, download, settings = self.run_setup('--model', 'my_lifter:create', cached=True)
+        self.assertEqual(code, 0)
+        download.assert_not_called()
+        self.assertEqual(settings['python'], sys.executable)
+        self.assertEqual(settings['lifter'], 'my_lifter:create')
+        self.assertEqual(settings['device'], 'auto')
+
+    def test_asks_until_yes_then_downloads(self):
+        code, download, _ = self.run_setup(answers=['maybe', 'y'])
+        self.assertEqual(code, 0)
+        download.assert_called_once()
+
+    def test_no_skips_the_download(self):
+        code, download, settings = self.run_setup(answers=['n'])
+        self.assertEqual(code, 1)
+        download.assert_not_called()
+        self.assertEqual(settings['lifter'], 'none')
+
+    def test_without_a_terminal_only_yes_downloads(self):
+        code, download, _ = self.run_setup(tty=False)
+        self.assertEqual(code, 1)
+        download.assert_not_called()
+        code, download, _ = self.run_setup('--yes', tty=False)
+        self.assertEqual(code, 0)
+        download.assert_called_once()

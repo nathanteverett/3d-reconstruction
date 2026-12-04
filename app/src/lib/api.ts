@@ -1,14 +1,6 @@
 import { invoke, convertFileSrc } from '@tauri-apps/api/core';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 
-export interface Settings {
-  python: string;
-  lifter: string;
-  lifter_path: string;
-  device: string;
-  hf_home: string;
-}
-
 export interface Check {
   key: string;
   label: string;
@@ -108,10 +100,8 @@ export type EngineEvent =
   | { event: 'cancelled' };
 
 export const api = {
-  getSettings: () => invoke<Settings>('get_settings'),
-  saveSettings: (settings: Settings) => invoke<void>('save_settings', { settings }),
   doctor: () => invoke<DoctorReport>('doctor'),
-  downloadModels: () => invoke<{ event: string; message?: string }>('download_models'),
+  installCommand: () => invoke<string>('install_command'),
   probe: (path: string) => invoke<ProbeResult>('probe_video', { path }),
   start: (path: string) => invoke<void>('start_processing', { path }),
   cancel: () => invoke<void>('cancel_processing'),
@@ -119,7 +109,6 @@ export const api = {
   loadClip: (clipId: string) => invoke<LoadedClip>('load_clip', { clipId }),
   clearMoments: (clipId: string) => invoke<void>('clear_moments', { clipId }),
   exportMotion: (clipId: string, destination: string) => invoke<void>('export_motion', { clipId, destination }),
-  pythonFromFolder: (folder: string) => invoke<string>('python_from_folder', { folder }),
   agentSetup: () => invoke<AgentSetup>('agent_setup'),
 };
 
