@@ -119,6 +119,7 @@ export const api = {
   loadClip: (clipId: string) => invoke<LoadedClip>('load_clip', { clipId }),
   clearMoments: (clipId: string) => invoke<void>('clear_moments', { clipId }),
   exportMotion: (clipId: string, destination: string) => invoke<void>('export_motion', { clipId, destination }),
+  pythonFromFolder: (folder: string) => invoke<string>('python_from_folder', { folder }),
   agentSetup: () => invoke<AgentSetup>('agent_setup'),
 };
 

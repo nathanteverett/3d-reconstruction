@@ -37,7 +37,7 @@ impl Default for Settings {
             lifter: "none".into(),
             lifter_path: String::new(),
             device: "auto".into(),
-            hf_home: String::new(),
+            hf_home: default_hf_home(),
         }
     }
 }
@@ -47,13 +47,55 @@ fn default_python() -> String {
         return path;
     }
     // Development checkout: the repository's virtual environment.
-    let repo_venv = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.venv/bin/python");
+    let repo_venv = repo_venv_python();
     if repo_venv.exists() {
-        if let Ok(canonical) = repo_venv.canonicalize() {
-            return canonical.to_string_lossy().into_owned();
-        }
+        return repo_venv.to_string_lossy().into_owned();
     }
     "python3".into()
+}
+
+/// `<repo>/.venv/bin/python`, built without following links. A virtual environment's
+/// `python` is a link to the base interpreter, and resolving it would lose the environment
+/// (and its installed packages).
+fn repo_venv_python() -> PathBuf {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let repo = manifest.parent().and_then(Path::parent).unwrap_or(manifest);
+    repo.join(".venv").join("bin").join("python")
+}
+
+/// The repository's model cache, when the 2D models were downloaded there.
+fn default_hf_home() -> String {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let cache = manifest.parent().and_then(Path::parent).unwrap_or(manifest).join(".cache").join("huggingface");
+    if cache.join("hub").is_dir() {
+        cache.to_string_lossy().into_owned()
+    } else {
+        String::new()
+    }
+}
+
+/// The Python inside a chosen folder: the folder itself if it is an environment, or its
+/// `.venv` / `venv` environment if it is a project folder.
+fn python_in_folder(folder: &Path) -> Option<PathBuf> {
+    [folder.to_path_buf(), folder.join(".venv"), folder.join("venv")]
+        .into_iter()
+        .flat_map(|env| [env.join("bin").join("python3"), env.join("bin").join("python")])
+        .find(|candidate| candidate.is_file())
+}
+
+/// Earlier builds saved the resolved base interpreter instead of the environment's Python,
+/// and left the model cache blank even when the repository holds the 2D models.
+/// Put the environment back when the saved path is exactly what the old code produced.
+fn repair_python(settings: &mut Settings) {
+    if settings.hf_home.trim().is_empty() {
+        settings.hf_home = default_hf_home();
+    }
+    let venv = repo_venv_python();
+    if let Ok(resolved) = venv.canonicalize() {
+        if Path::new(&settings.python) == resolved {
+            settings.python = venv.to_string_lossy().into_owned();
+        }
+    }
 }
 
 struct AppState {
@@ -81,10 +123,12 @@ fn settings_path(home: &Path) -> PathBuf {
 }
 
 fn read_settings(home: &Path) -> Settings {
-    fs::read_to_string(settings_path(home))
+    let mut settings: Settings = fs::read_to_string(settings_path(home))
         .ok()
         .and_then(|text| serde_json::from_str(&text).ok())
-        .unwrap_or_default()
+        .unwrap_or_default();
+    repair_python(&mut settings);
+    settings
 }
 
 /// Clip ids are hex digests; refuse anything that could walk out of the library.
@@ -309,6 +353,16 @@ fn export_motion(state: State<AppState>, clip_id: String, destination: String) -
 }
 
 #[tauri::command]
+fn python_from_folder(folder: String) -> Result<String, String> {
+    python_in_folder(Path::new(&folder))
+        .map(|path| path.to_string_lossy().into_owned())
+        .ok_or_else(|| {
+            "No Python environment in that folder. Choose the project folder or its environment folder."
+                .to_string()
+        })
+}
+
+#[tauri::command]
 fn agent_setup(state: State<AppState>) -> Value {
     let settings = read_settings(&state.home);
     let home = state.home.to_string_lossy().to_string();
@@ -416,6 +470,7 @@ pub fn run() {
             load_clip,
             clear_moments,
             export_motion,
+            python_from_folder,
             agent_setup
         ])
         .build(tauri::generate_context!())
@@ -433,4 +488,48 @@ pub fn run() {
             }
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn scratch(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("motion-study-test-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn project_folder_finds_its_venv_without_resolving_links() {
+        let project = scratch("project");
+        let bin = project.join(".venv").join("bin");
+        fs::create_dir_all(&bin).unwrap();
+        fs::write(project.join("base-python"), "").unwrap();
+        std::os::unix::fs::symlink(project.join("base-python"), bin.join("python3")).unwrap();
+        assert_eq!(python_in_folder(&project), Some(bin.join("python3")));
+        assert_eq!(python_in_folder(&project.join(".venv")), Some(bin.join("python3")));
+        assert_eq!(python_in_folder(&project.join("missing")), None);
+        fs::remove_dir_all(&project).unwrap();
+    }
+
+    #[test]
+    fn default_python_is_not_resolved() {
+        let venv = repo_venv_python();
+        assert!(venv.ends_with(".venv/bin/python"));
+        assert!(!venv.to_string_lossy().contains(".."));
+    }
+
+    #[test]
+    fn repair_restores_the_venv_python_saved_by_older_builds() {
+        let venv = repo_venv_python();
+        let Ok(resolved) = venv.canonicalize() else { return };
+        let mut settings = Settings { python: resolved.to_string_lossy().into_owned(), ..Settings::default() };
+        repair_python(&mut settings);
+        assert_eq!(Path::new(&settings.python), venv);
+        let mut custom = Settings { python: "/usr/bin/python3".into(), ..Settings::default() };
+        repair_python(&mut custom);
+        assert_eq!(custom.python, "/usr/bin/python3");
+    }
 }

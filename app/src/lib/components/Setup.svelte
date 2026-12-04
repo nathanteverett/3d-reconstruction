@@ -14,7 +14,7 @@
   let modelChoice = $state('none');
 
   const FIXES: Record<string, string> = {
-    packages: 'Point "Python" at an environment where the motion_tool package and its requirements are installed.',
+    packages: 'Choose the project folder for "Python", or type the path to a Python that has motion_tool installed.',
     device: 'The engine could not pick a compute device. Check the PyTorch installation.',
     weights: 'Download the two 2D frontend models, or set "Model cache folder" to where they already are.',
     model: 'The 3D model could not be loaded. Check the module name and its folder.',
@@ -22,6 +22,7 @@
 
   onMount(async () => {
     settings = await api.getSettings();
+    if (!settings.lifter.trim()) settings.lifter = 'none';
     modelChoice = ['none', 'debug-flat'].includes(settings.lifter) ? settings.lifter : 'custom';
     await check();
   });
@@ -55,11 +56,25 @@
     }
   }
 
-  async function choose(field: 'python' | 'hf_home' | 'lifter_path', directory: boolean) {
-    const picked = await open({ directory, multiple: false });
+  async function choose(field: 'hf_home' | 'lifter_path') {
+    const picked = await open({ directory: true, multiple: false });
     if (typeof picked === 'string' && settings) {
       settings[field] = picked;
       await check();
+    }
+  }
+
+  // A folder, not the interpreter file: the file picker follows the environment's link to the
+  // base Python, which doesn't have the engine's packages.
+  async function choosePython() {
+    const picked = await open({ directory: true, multiple: false });
+    if (typeof picked !== 'string' || !settings) return;
+    try {
+      settings.python = await api.pythonFromFolder(picked);
+      await check();
+    } catch (error) {
+      report = null;
+      failure = String(error);
     }
   }
 
@@ -88,8 +103,9 @@
           <span>Python</span>
           <div class="row">
             <input type="text" bind:value={settings.python} spellcheck="false" />
-            <button type="button" onclick={() => choose('python', false)}>Choose…</button>
+            <button type="button" onclick={choosePython}>Choose…</button>
           </div>
+          <span class="dim hint">Choose the project folder, or a Python environment folder.</span>
         </label>
 
         <fieldset>
@@ -110,7 +126,7 @@
                 <span>Module folder</span>
                 <div class="row">
                   <input type="text" bind:value={settings.lifter_path} placeholder="Folder containing the module" spellcheck="false" />
-                  <button type="button" onclick={() => choose('lifter_path', true)}>Choose…</button>
+                  <button type="button" onclick={() => choose('lifter_path')}>Choose…</button>
                 </div>
               </label>
             </div>
@@ -131,7 +147,7 @@
           <span>Model cache folder <span class="dim">(optional)</span></span>
           <div class="row">
             <input type="text" bind:value={settings.hf_home} placeholder="Default Hugging Face cache" spellcheck="false" />
-            <button type="button" onclick={() => choose('hf_home', true)}>Choose…</button>
+            <button type="button" onclick={() => choose('hf_home')}>Choose…</button>
           </div>
         </label>
 
@@ -203,5 +219,6 @@
   li.ok .mark { background: var(--white); border-color: var(--white); }
   .alert { color: var(--alert); }
   .small { font-size: var(--step--1); }
+  .hint { display: block; font-size: var(--step--1); margin-top: 0.35rem; }
   .continue { margin-top: 0.5rem; }
 </style>
