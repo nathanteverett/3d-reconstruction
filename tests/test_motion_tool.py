@@ -375,3 +375,23 @@ class SetupCommandTests(unittest.TestCase):
         code, download, _ = self.run_setup('--yes', tty=False)
         self.assertEqual(code, 0)
         download.assert_called_once()
+
+
+@unittest.skipUnless((ROOT / 'experiments/E02/runs/ba9b8d61/best.pt').is_file(), 'local E02 checkpoint not present')
+class E02LifterTests(unittest.TestCase):
+    """The local E02 checkpoint through the model seam (skipped where the checkpoint isn't present)."""
+
+    def test_windows_cover_detected_frames_only(self):
+        from motion_tool.e02 import E02Lifter
+        lifter = E02Lifter(device='cpu')
+        self.assertTrue(lifter.is_reconstruction)
+        frames = 70
+        rng = np.random.default_rng(1)
+        inputs = np.concatenate([rng.uniform(-0.3, 0.3, (frames, 13, 2)), np.full((frames, 13, 1), 0.9)], axis=-1)
+        inputs[30] = np.nan  # a missing detection splits the clip into 30 and 39 frames
+        data = lifting.LiftInput(inputs=inputs, xy=np.zeros((frames, 13, 2)), scores=np.zeros((frames, 13)),
+                                 timestamps=np.arange(frames) / 30.0, fps=30.0, image_size=(1920, 1080))
+        out = lifting.run_lifter(lifter, data)
+        available = np.isfinite(out).all(axis=(1, 2))
+        self.assertFalse(available[30])
+        self.assertTrue(available[:30].all() and available[31:].all())

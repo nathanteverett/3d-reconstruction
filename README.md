@@ -76,7 +76,7 @@ Each clip is saved as `motion.json` (schema `motion/0.2`): timestamps in seconds
 
 ### Plugging in a 3D model
 
-The app ships with **no 3D model connected**: it shows 2D joints and an empty 3D pane until you plug one in. A model is a small Python adapter that takes the frontend's `(T, 13, 3)` inputs and returns `(T, 13, 3)` positions; [src/motion_tool/lifting.py](src/motion_tool/lifting.py) documents the contract with an example. Connect it for the app with `.venv/bin/motion setup --model module:factory --model-path /folder/with/the/module` (`--model none` disconnects it), or pass `--lifter module:factory` to `motion run`. `--model debug-flat` exercises the 3D view with 2D joints on a plane; files it writes say they are not a reconstruction.
+The app ships with **no 3D model connected**: it shows 2D joints and an empty 3D pane until you plug one in. In this checkout, `.venv/bin/motion setup --model motion_tool.e02:create` connects the E02 baseline by reading its local checkpoint (`experiments/E02/runs/ba9b8d61/best.pt`) in place; set `MOTION_STUDY_CHECKPOINT` to use another checkpoint of the same architecture. A model is a small Python adapter that takes the frontend's `(T, 13, 3)` inputs and returns `(T, 13, 3)` positions; [src/motion_tool/lifting.py](src/motion_tool/lifting.py) documents the contract with an example. Connect it for the app with `.venv/bin/motion setup --model module:factory --model-path /folder/with/the/module` (`--model none` disconnects it), or pass `--lifter module:factory` to `motion run`. `--model debug-flat` exercises the 3D view with 2D joints on a plane; files it writes say they are not a reconstruction.
 
 ### Weights and data
 

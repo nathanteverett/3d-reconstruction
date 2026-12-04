@@ -29,7 +29,8 @@ ready, write a small adapter and point the app or CLI at it:
         return MyLifter()
 
 Then select it with ``--lifter my_lifter:create`` (module importable on PYTHONPATH),
-``MOTION_STUDY_LIFTER=my_lifter:create``, or the app's Settings > Model field.
+``MOTION_STUDY_LIFTER=my_lifter:create``, or for the app ``motion setup --model my_lifter:create``.
+motion_tool/e02.py is a working example: the local E02 checkpoint.
 """
 from __future__ import annotations
 
