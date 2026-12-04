@@ -27,3 +27,12 @@ analysis/data_audit_2026-11-30/*_archive_index.json
 *.pt
 *.pth
 *.safetensors
+
+# Demo app: processed clips, exports and recordings stay local.
+*.MOV
+*.MP4
+*.M4V
+*.m4v
+*.motion.json
+motion.json
+*.egg-info/

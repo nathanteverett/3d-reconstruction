@@ -1,0 +1,10 @@
+{
+  "person_model": {
+    "name": "PekingU/rtdetr_r50vd_coco_o365",
+    "revision": "457857cec8ac28ddede40ecee9eed2beca321af8"
+  },
+  "pose_model": {
+    "name": "usyd-community/vitpose-base-simple",
+    "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45"
+  }
+}

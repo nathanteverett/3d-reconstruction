@@ -1,0 +1,83 @@
+/* Motion Study tokens. Colour carries meaning: orange = left limbs, cyan = right limbs,
+   yellow = moments an agent pointed at. See DEMO_BUILD_PLAN.md, Design direction. */
+:root {
+  --plate: #3a3f44;
+  --plate-deep: #2f3337;
+  --plate-raised: #454b51;
+  --silver: #c9ccc6;
+  --silver-dim: #9da19c;
+  --white: #f2f3ee;
+  --left: #e0703a;
+  --right: #3fb6c8;
+  --index: #e8c547;
+  --alert: #f0857a;
+  --rule: rgba(201, 204, 198, 0.16);
+  --rule-strong: rgba(201, 204, 198, 0.32);
+
+  --font: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --step--1: 0.8125rem; /* 13 */
+  --step-0: 0.9375rem;  /* 15 */
+  --step-1: 1.125rem;   /* 18 */
+  --step-2: 1.5rem;     /* 24 */
+  --step-3: 2.25rem;    /* 36 */
+  --step-4: 3.5rem;     /* 56 */
+
+  --gap: 1.5rem;
+  --titlebar: 2.5rem;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--plate);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button, input, select { font: inherit; color: inherit; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-weight: 500;
+  transition: background-color 120ms, border-color 120ms;
+}
+button:hover:not(:disabled) { background: var(--plate-raised); border-color: var(--silver-dim); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--white); color: var(--plate-deep); border-color: var(--white); font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--silver); border-color: var(--silver); }
+button.quiet { border-color: transparent; color: var(--silver); padding-inline: 0.5rem; }
+button.quiet:hover:not(:disabled) { color: var(--white); background: transparent; }
+
+:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+input[type='text'], select {
+  width: 100%;
+  background: var(--plate-deep);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+.muted { color: var(--silver); }
+.dim { color: var(--silver-dim); }
+.selectable { user-select: text; -webkit-user-select: text; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -2,7 +2,9 @@
 
 A research and learning project: independently implement a spatiotemporal transformer that reconstructs athletic motion from frozen 2D pose detections. Architectural proposals and experiments are discussed and run one at a time.
 
-[Roadmap and decision record](ROADMAP.md) · [Current experiment plan](experiments/E01/PLAN.md) · [500 vs 5,000 update comparison](experiments/E01/COMPARISON_500_5000.md)
+[Model performance roadmap](ROADMAP.md) · [Demo, distribution, and agent roadmap](DEMO_ROADMAP.md) · [Demo build plan](DEMO_BUILD_PLAN.md) · [E02 baseline](experiments/E02/PLAN.md) · [500 vs 5,000 update comparison](experiments/E01/COMPARISON_500_5000.md)
+
+Experiment numbers follow actual launches: **E01** is the one-clip fitting check; **E02** is the full-data baseline. Future ideas stay unnumbered in the roadmap. E02 replaces the former E10 label for the same run.
 
 ## Current model
 
@@ -26,6 +28,60 @@ The first 500 updates reproduced the original weights and predictions exactly. E
 
 W&B contains metrics and the comparison report. The 5,000-update checkpoint upload stalled; its verified local copy and SHA256 are recorded in the [result snapshot](experiments/E01/results/README.md).
 
+## Motion Study app
+
+A local desktop app (Tauri, macOS on Apple silicon) that turns a video of one person into joint positions over time. You then ask questions about the motion in your own AI agent. Video, poses and results stay on your computer.
+
+- **Upload:** MP4, MOV or M4V files with H.264 or HEVC video. Other files are refused with the reason.
+- **Processing:** the frozen RT-DETR + ViTPose-B frontend finds the person and their 13 joints (about 3 frames per second on an M1), then the 3D model runs.
+- **Evaluation:** the video with its 2D joint overlay beside a rotatable 3D skeleton, on one timeline. Selected joints show their position to 0.1 mm and their path in 3D.
+- **Agent:** an MCP server lets any MCP-capable agent (Claude Desktop, Claude Code, Cursor, …) list clips, read joint positions and move the app to the moment it is talking about. Those moments appear as yellow markers on the timeline.
+
+### Run it
+
+Prerequisites: Python 3.12, Rust, Node 22.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -e .
+cd app && npm install && npm run tauri dev
+```
+
+On first launch the setup screen checks the Python environment, the compute device, the two pinned frontend models (it offers to download them from Hugging Face) and the 3D model. The same engine works from the command line:
+
+```sh
+.venv/bin/motion probe clip.mov          # is this video accepted?
+.venv/bin/motion run clip.mov            # process into the app's library
+.venv/bin/motion list                    # processed clips
+.venv/bin/motion doctor                  # environment checks
+```
+
+### Connect an agent
+
+The app shows the exact configuration under "Connect an agent". For Claude Desktop, Cursor and other agents that read an `mcpServers` block:
+
+```json
+{"mcpServers": {"motion-study": {"command": "/path/to/.venv/bin/python", "args": ["-m", "motion_tool", "mcp"]}}}
+```
+
+The tools are `list_motions`, `describe_motion`, `get_positions` (a CSV table of joint positions over a chosen interval) and `show_moment`. All of them are read-only over the library, except `show_moment`, which asks the open app to jump to a time. The [agent guide](src/motion_tool/agent_guide.md) tells agents what the data means and what it cannot answer.
+
+### Motion file
+
+Each clip is saved as `motion.json` (schema `motion/0.2`): timestamps in seconds, then each joint's `[x, y, z]` per frame in metres to 4 decimals, hip-relative, with x right, y up and z toward the camera. `null` means unavailable. It also holds 2D pixel positions for the overlay. Use "Export motion file…" to save a copy. The layout is specified in [DEMO_BUILD_PLAN.md](DEMO_BUILD_PLAN.md).
+
+### Plugging in a 3D model
+
+The app ships with **no 3D model connected**: it shows 2D joints and an empty 3D pane until you plug one in. A model is a small Python adapter that takes the frontend's `(T, 13, 3)` inputs and returns `(T, 13, 3)` positions; [src/motion_tool/lifting.py](src/motion_tool/lifting.py) documents the contract with an example. Select it in Settings → 3D model → My model (`module:factory` plus the folder that contains the module), or pass `--lifter module:factory` to `motion run`. "Debug: flat placement" exercises the 3D view with 2D joints on a plane; files it writes say they are not a reconstruction.
+
+### Weights and data
+
+The 3D reconstruction checkpoint trained in this project is **not distributed**. To produce one, obtain AthletePose3D from its [official release](https://github.com/calvinyeungck/AthletePose3D) under its non-commercial scientific research terms and follow the E02 preparation and training recipe. Cite the dataset when reporting results ([CITATION.cff](CITATION.cff)). The frontend models are downloaded from their original sources at pinned revisions; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Limits
+
+Positions are relative to the hips, so travel, speed through space and jump height are not available. There is no floor or force data. The app handles one person per clip. 0.1 mm is storage resolution, not accuracy. Results on movements outside the training data are unvalidated, and the output is not suitable for clinical or injury assessment.
+
 ## Working locally
 
 The recorded environment is Python 3.12 with Apple MPS. The [dependency snapshot](experiments/E01/environment.lock.txt) records the actual experiment environment; it is not a portable packaging guarantee.
@@ -36,19 +92,27 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The four tests cover bidirectional influence, masked-target gradients, separate context tables, and evaluation over unique frames. They do not require data, W&B authentication, or GPU access. Training/preparation currently require MPS and W&B, with exact model revisions in [frontend_versions.json](experiments/E01/frontend_versions.json).
+The model tests cover bidirectional influence, masked-target gradients, separate context tables, and evaluation over unique frames; `tests/test_motion_tool.py` covers the app's motion file, video checks, model plug-in point, pipeline, MCP tools and app bridge. None require data, W&B authentication, or GPU access; one check runs only when the local personal clip is present. Training/preparation currently require MPS and W&B, with exact model revisions in [frontend_versions.json](experiments/E01/frontend_versions.json).
 
 The dataset is **not included**. Obtain AthletePose3D through its [official release](https://github.com/calvinyeungck/AthletePose3D), subject to its terms. The existing pilot expects raw clip files beneath `analysis/data_audit_2026-11-30/samples/raw/` and the release's `rig.json` and `cam_param.json` beneath `analysis/data_audit_2026-11-30/reference/`. The [sample manifest](analysis/data_audit_2026-11-30/raw_sample_manifest.json) identifies the inspected files and hashes. Preparing a new cache requires the original source files; cloning this repository alone does not provide a training-ready dataset.
 
 The E01 scripts separate frontend download (`download_frontend.py`), preparation (`prepare.py`), training (`train.py`), local rendering (`visualize.py`), and reporting (`compare_runs.py`). Preparation/training create W&B runs; they are not installation steps. Preserve original preparation manifests and historical configurations when discussing a new experiment.
 
+## Licence
+
+The project's own code is licensed under the [Apache License 2.0](LICENSE). Model weights, datasets and footage are not included; third-party components keep their own terms ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+
 ## Repository contents
 
 - `src/reconstruction/`: independent encoder and masked position loss.
+- `src/motion_tool/`: the app's Python engine: video checks, frozen 2D frontend, 3D model plug-in point, motion file, CLI and MCP server.
+- `app/`: the Tauri desktop app (Rust shell in `app/src-tauri/`, Svelte interface in `app/src/`).
 - `tests/`: consequential model and evaluation checks.
 - `experiments/E01/`: scripts, configurations, preserved plan revisions, and reports.
+- `experiments/E02/`: current full-data experiment; a compatibility link to its original E10 execution storage preserves the active run and checkpoint provenance.
 - `experiments/E01/results/`: small, checked-in metrics, run references, hashes, and scalar charts.
 - `analysis/data_audit_2026-11-30/`: inspection scripts, summary findings, and source manifests.
 - `ROADMAP.md`: agreed decisions, proposals, findings, and open questions.
+- `DEMO_ROADMAP.md`, `DEMO_BUILD_PLAN.md`: app and agent decisions and the build plan.
 
 Raw footage, labels, detector caches, copied dataset reference files, animations, model binaries, environment files, and W&B working directories remain local and are ignored. Historical reports may link to these local-only assets. W&B remains the experiment tracker; Git records the evolving source and planning documents.

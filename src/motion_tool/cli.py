@@ -1,0 +1,160 @@
+"""Command line: `motion probe | run | list | doctor | download-models | mcp`."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+
+def _emit_jsonl(event: dict) -> None:
+    sys.stdout.write(json.dumps(event, allow_nan=False) + '\n')
+    sys.stdout.flush()
+
+
+def _emit_text(event: dict) -> None:
+    kind = event.get('event')
+    if kind == 'progress':
+        eta = event.get('eta_s')
+        eta_text = f', about {eta:.0f} s left' if eta else ''
+        print(f"  2D joints: frame {event['frame']}/{event['total']}{eta_text}", file=sys.stderr, flush=True)
+    elif kind == 'stage':
+        print(f"{event['stage'].replace('_', ' ')}: {event['state']}", file=sys.stderr, flush=True)
+    elif kind == 'done':
+        print(f"Done in {event['elapsed_s']:.1f} s. Clip id {event['clip_id']}.", file=sys.stderr, flush=True)
+
+
+def cmd_probe(args) -> int:
+    from motion_tool.probe import probe
+
+    result = probe(args.video)
+    print(json.dumps(result, indent=None if args.json else 2))
+    return 0 if result['ok'] else 2
+
+
+def cmd_run(args) -> int:
+    from motion_tool.pipeline import EngineError, run
+
+    emit = _emit_jsonl if args.progress == 'jsonl' else _emit_text
+    try:
+        summary = run(args.video, library=args.library, lifter_spec=args.lifter, device=args.device, emit=emit)
+    except EngineError as error:
+        emit({'event': 'error', 'code': error.code, 'message': error.message})
+        return 2
+    except Exception as error:  # report anything else in the same shape the app understands
+        traceback.print_exc(file=sys.stderr)
+        emit({'event': 'error', 'code': 'internal', 'message': f'Processing stopped: {error}'})
+        return 1
+    if args.progress != 'jsonl':
+        print(json.dumps(summary, indent=2))
+    return 0
+
+
+def cmd_list(args) -> int:
+    from motion_tool.library import list_clips
+
+    print(json.dumps(list_clips(args.library), indent=None if args.json else 2))
+    return 0
+
+
+def cmd_doctor(args) -> int:
+    from motion_tool.paths import app_home, library_dir
+
+    report = {'python': sys.version.split()[0], 'executable': sys.executable, 'app_home': str(app_home()),
+              'library': str(library_dir(args.library)), 'checks': []}
+
+    def check(key, label, fn):
+        try:
+            detail = fn()
+            report['checks'].append({'key': key, 'label': label, 'ok': True, 'detail': detail})
+        except Exception as error:
+            report['checks'].append({'key': key, 'label': label, 'ok': False, 'detail': str(error)})
+
+    def packages():
+        import cv2, numpy, torch, transformers  # noqa: E401
+        return f'torch {torch.__version__}, transformers {transformers.__version__}, OpenCV {cv2.__version__}'
+
+    def device():
+        from motion_tool.frontend import pick_device
+        return pick_device('auto')
+
+    def weights():
+        from motion_tool.frontend import pins, weights_cached
+        status = weights_cached()
+        missing = [pins()[k]['name'] for k, ok in status.items() if not ok]
+        if missing:
+            raise RuntimeError('Not downloaded yet: ' + ', '.join(missing))
+        return 'Both frontend models are downloaded'
+
+    def model():
+        from motion_tool.lifting import load_lifter
+        lifter = load_lifter(args.lifter)
+        return {'name': lifter.name, 'label': lifter.label, 'is_reconstruction': lifter.is_reconstruction}
+
+    check('packages', 'Python packages', packages)
+    check('device', 'Compute device', device)
+    check('weights', '2D frontend models', weights)
+    check('model', '3D model', model)
+    report['ok'] = all(c['ok'] for c in report['checks'])
+    print(json.dumps(report, indent=None if args.json else 2))
+    return 0 if report['ok'] else 1
+
+
+def cmd_download(args) -> int:
+    from motion_tool.frontend import download_weights
+
+    try:
+        download_weights(_emit_jsonl)
+    except Exception as error:
+        _emit_jsonl({'event': 'error', 'code': 'download', 'message': f'Download failed: {error}'})
+        return 1
+    _emit_jsonl({'event': 'done'})
+    return 0
+
+
+def cmd_mcp(args) -> int:
+    from motion_tool.mcp_server import serve
+
+    serve(args.library)
+    return 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog='motion', description='Video to joint positions over time.')
+    parser.add_argument('--library', type=Path, default=None, help='Library folder (default: the app\'s library)')
+    sub = parser.add_subparsers(dest='command', required=True)
+
+    p = sub.add_parser('probe', help='Check whether a video can be processed')
+    p.add_argument('video')
+    p.add_argument('--json', action='store_true', help='Single-line JSON')
+    p.set_defaults(func=cmd_probe)
+
+    p = sub.add_parser('run', help='Process a video into the library')
+    p.add_argument('video')
+    p.add_argument('--lifter', default=None,
+                   help="3D model: 'none' (default), 'debug-flat', or 'module:factory'. "
+                        'Also read from MOTION_STUDY_LIFTER.')
+    p.add_argument('--device', default='auto', choices=['auto', 'mps', 'cuda', 'cpu'])
+    p.add_argument('--progress', default='text', choices=['text', 'jsonl'])
+    p.set_defaults(func=cmd_run)
+
+    p = sub.add_parser('list', help='List processed clips')
+    p.add_argument('--json', action='store_true')
+    p.set_defaults(func=cmd_list)
+
+    p = sub.add_parser('doctor', help='Check the environment, models and library')
+    p.add_argument('--lifter', default=None)
+    p.add_argument('--json', action='store_true')
+    p.set_defaults(func=cmd_doctor)
+
+    p = sub.add_parser('download-models', help='Download the pinned 2D frontend models')
+    p.set_defaults(func=cmd_download)
+
+    p = sub.add_parser('mcp', help='Run the MCP server on stdio')
+    p.set_defaults(func=cmd_mcp)
+
+    args = parser.parse_args(argv)
+    os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
+    return args.func(args)

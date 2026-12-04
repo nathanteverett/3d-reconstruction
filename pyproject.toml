@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motion-study"
+version = "0.1.0"
+description = "Video to joint positions over time, with a desktop viewer and an MCP server for agents."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# Versions match the recorded research environment (experiments/E01/environment.lock.txt).
+dependencies = [
+    "numpy==2.5.5",
+    "opencv-python-headless==5.1.0.95",
+    "pillow==13.0.0",
+    "torch==2.15.0",
+    "transformers==4.57.6",
+    "mcp==2.3.0",
+]
+
+[project.scripts]
+motion = "motion_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+motion_tool = ["frontend_versions.json", "agent_guide.md"]

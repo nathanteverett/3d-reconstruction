@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it as below. If you report results from models trained on
+  AthletePose3D, also cite the dataset, as its licence requires.
+title: "Monocular 3D athletic motion reconstruction and Motion Study"
+type: software
+authors:
+  - given-names: Nathan
+    family-names: Everett
+version: 0.1.0
+license: Apache-2.0
+date-released: 2026-12-03
+repository-code: "https://github.com/nathanteverett/3d-reconstruction"
+references:
+  - type: generic
+    title: >-
+      AthletePose3D: A Benchmark Dataset for 3D Human Pose Estimation and Kinematic Validation in
+      Athletic Movements
+    authors:
+      - given-names: Calvin
+        family-names: Yeung
+      - given-names: Tomohiro
+        family-names: Suzuki
+      - given-names: Ryota
+        family-names: Tanaka
+      - given-names: Zhuoer
+        family-names: Yin
+      - given-names: Keisuke
+        family-names: Fujii
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2503.07499"
+    url: "https://arxiv.org/abs/2503.07499"
