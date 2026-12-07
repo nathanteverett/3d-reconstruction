@@ -25,3 +25,8 @@ Interpretation: this run improves position/velocity errors and several continuit
 The prior **37.33-hour estimate** concerns an **81-frame full-attention 3D reconstructor**, not the frozen 2D estimator: approximately **32.41 hours of 3D training plus 4.92 hours of 3D validation/comparison**, reusing cached 2D detections. No 2D inference is included. It is not an estimate for an 81-frame alternating model; that requires a fresh benchmark and explicit short-clip/exposure policy. No subsequent training experiment is selected.
 
 [W&B](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/0f104d29) · [Full tables](runs/0f104d29/REPORT.md) · [Exact comparison](runs/0f104d29/comparison.json) · [Artifact verification](runs/0f104d29/wandb_verification.json)
+
+
+## Matched frozen E07/E08 test follow-up — December 7, 2026
+
+Frozen E07 epoch 5 scored **50.8674 mm position coordinate RMSE** versus E08's **48.4922 mm** on the same **1,142 test clips / 279,578 frames**. E08 minus E07 is **-4.67%** for this metric. Both checkpoints were selected on validation before testing. Full mean-error, SD, tail, velocity and continuity metrics are in the [matched report](test_evaluation/REPORT.md) and [W&B](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/8afc155d). Both models use identical input/target frames and diagnostic thresholds. E08 remains the validation-selected app model.

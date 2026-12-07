@@ -1,0 +1,10 @@
+{
+  "id": "8afc155d",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/8afc155d",
+  "status": "completed",
+  "pid": 68809,
+  "artifact": "nathanteverett/3d-reconstruction/e07-held-out-test-results:v0",
+  "checkpoint_epoch": 5,
+  "coordinate_rmse_mm": 50.86736781894626,
+  "training_performed": false
+}

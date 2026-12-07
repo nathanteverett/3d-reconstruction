@@ -57,9 +57,37 @@ Training error decreased, while held-out position/velocity accuracy did not impr
 
 The frozen E08 epoch-5 model scored **48.4922 mm position coordinate RMSE** and **51.6854 mm mean joint position error** on **1,142 supplied test clips / 279,578 frames**. Two clips (84 and 86 frames; 170 frames total) were excluded by the pre-existing 87-frame no-padding rule. All 181,366 full windows were averaged uniformly before scoring each frame once. Input detections, weights, masks and diagnostic thresholds were unchanged; no augmentation, filtering, test-based model selection or tuning was performed.
 
-The validation and test columns describe different partitions. The test was run only for the preselected E08 checkpoint; E07 was not tested. E02/E04 test reports include the two additional short clips, so their full-test scores are not direct matched comparisons. Earlier E02/E04 work examined this test partition: this is E08's first evaluation, not an assertion that the test was untouched throughout the entire project. Supplied-split independence and label-quality limitations still apply.
+The validation and test columns describe different partitions. E08 was evaluated first; the subsequently authorized E07 comparison uses the same test clips and is reported below. E02/E04 test reports include the two additional short clips, so their full-test scores are not direct matched comparisons. Earlier E02/E04 work examined this test partition: this is E08's first evaluation, not an assertion that the test was untouched throughout the entire project. Supplied-split independence and label-quality limitations still apply.
 
 The full report includes position/velocity SD and tails, acceleration/jerk diagnostics, velocity-error spikes, fast-motion timing/amplitude and movement/joint/recording breakdowns. W&B result artifact `nathanteverett/3d-reconstruction/e08-held-out-test-results:v0` is committed with all six file digests verified. The app's selected model and its inference weights remain unchanged. [Test run and result tables](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/e70c2353).
+
+## Matched E07/E08 test comparison, December 7, 2026
+
+Frozen E07 epoch 5 scored **50.8674 mm position coordinate RMSE** versus E08's **48.4922 mm** on the same **1,142 test clips / 279,578 frames**. E08 minus E07 is **-4.67%** for this metric. Both checkpoints were selected on validation before testing.
+
+| Matched test metric | E07: 27 frames | E08: 87 frames |
+| --- | ---: | ---: |
+| Position coordinate RMSE | 50.8674 mm | 48.4922 mm |
+| Mean joint position error | 53.9780 mm | 51.6854 mm |
+| Position-error SD | 69.6336 mm | 66.2051 mm |
+| Position-error P95 | 153.6625 mm | 144.0434 mm |
+| Position-error P99 | 324.8173 mm | 300.3387 mm |
+| Velocity coordinate RMSE | 680.8972 mm/s | 674.2702 mm/s |
+| Mean joint velocity error | 463.1692 mm/s | 442.3026 mm/s |
+| Velocity-error SD | 1,084.5909 mm/s | 1,080.8744 mm/s |
+| Velocity-error P95 | 1,331.3541 mm/s | 1,266.7186 mm/s |
+| Velocity-error P99 | 2,475.1280 mm/s | 2,380.3185 mm/s |
+| Acceleration-error P99 | 116,649.4225 mm/s² | 115,773.9949 mm/s² |
+| Jerk-error P99 | 10,934,347.7258 mm/s³ | 11,044,719.5656 mm/s³ |
+| Velocity-error spikes | 34.1484 per joint-minute | 30.6980 per joint-minute |
+| Spike-duration P95 | 0.1333 s | 0.1333 s |
+| Fast-motion signed speed bias | -454.0767 mm/s | -437.4937 mm/s |
+| Local peak absolute timing difference | 0.0261 s | 0.0263 s |
+| Local peak speed ratio | 0.9665  | 0.9649  |
+
+Two clips (84 and 86 frames) are excluded only to match E08 coverage; E07 can process them. All input/target fingerprints and diagnostic thresholds match. E07 uses 249,886 complete windows; the existing E08 result uses 181,366. Every source frame is scored once after each model's overlap averaging. E08 inference was not repeated. These models also differ in training exposure and overlap patterns, so this is not an isolated causal estimate of context length.
+
+SD/P95/P99 describe Euclidean error distributions. Derivative tails can include reference-label artifacts. Lower predicted motion magnitude alone is not success; signed speed bias targets zero and peak speed ratio targets one. The full report also includes acceleration/jerk magnitudes, high-input-jump and fast-motion subsets, and joint/action/recording breakdowns. The app retains its validation-selected E08 weights. This comparison does not trigger a test-based replacement or another training run. [Full matched report and W&B tables](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/8afc155d). All ten output-artifact file digests are verified.
 
 ## Display and agent boundaries
 

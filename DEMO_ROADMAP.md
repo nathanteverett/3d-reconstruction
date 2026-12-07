@@ -8,9 +8,10 @@ Install a tool from GitHub. Run a movement video locally. Open the resulting `mo
 
 - [x] Select and freeze the final model: E08 epoch 5 after the five-epoch E09 continuation.
 - [x] Complete the final frozen E08 test report: 48.49 mm coordinate RMSE on 1,142 eligible clips; six result-artifact files verified. Model selection stays fixed.
+- [x] Complete the matched E07/E08 test follow-up with mean error, SD/tails and continuity metrics; retain the validation-selected E08 app model.
 - [x] Make E08 automatic in the app, CLI and installer; retain optional display-only 2D smoothing.
 - [x] Build the optimized Apple-silicon app and package its verified compact inference weights.
-- [x] Produce the allowlisted 93-file demo ZIP (5.63 MB) and 88-file source archive (291 KB), with file manifests and checksums.
+- [x] Produce the allowlisted 93-file demo ZIP (5.63 MB) and 88-file source archive (292 KB), with file manifests and checksums.
 - [x] Pass 37 engine/model tests, four overlay tests, four desktop-shell tests and clean Svelte checks.
 - [x] Verify actual installation from a relocated extracted package with fresh settings; default E08, environment checks, MCP stdio connection, all four registered tools and the agent guide pass. This reused installed dependencies/model cache and did not change the user's app settings; a fresh-machine installation is still untested.
 - [ ] User acceptance: better movement video plus the intended agent client; ideally include another Mac for the install check.

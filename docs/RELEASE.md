@@ -4,6 +4,8 @@ The current research phase is complete. E08 epoch 5 is the final model: five add
 
 ## Ready
 
+The matched frozen E07/E08 test comparison is also complete; full spread, tail and continuity metrics are in [model notes](MODEL.md#matched-e07e08-test-comparison-december-7-2026). E08 remains the validation-selected app model.
+
 Final frozen E08 test evaluation is complete: 48.49 mm position coordinate RMSE on 1,142 eligible test clips. Coverage and metric definitions are in [model notes](MODEL.md#final-test-evaluation-december-7-2026); the model remains unchanged.
 
 - Optimized Apple-silicon macOS app, E08 inference weights and install script.

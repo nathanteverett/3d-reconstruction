@@ -76,6 +76,8 @@ Both models were scored on the same 1,152 validation clips / 293,584 frames from
 
 **Final frozen-model test:** E08 epoch 5 scored **48.49 mm coordinate RMSE** and **51.69 mm mean joint position error** on 1,142 test clips / 279,578 frames. Two short clips were excluded by the same 87-frame rule. Model selection was fixed before evaluation. [Test protocol, coverage and metrics](docs/MODEL.md#final-test-evaluation-december-7-2026).
 
+**Matched E07 comparison:** on those same test frames, E07 scored 50.87 mm coordinate RMSE versus E08's 48.49 mm. Both frozen models were selected using validation. [Mean errors, SD, tails and continuity metrics](docs/MODEL.md#matched-e07e08-test-comparison-december-7-2026).
+
 ## What the output means
 
 The motion file (`motion/0.2`) stores timestamps and joint positions in metres, relative to the midpoint of the hips. File axes are x right, y up and z toward the camera. Missing positions are `null`. The 0.1 mm storage resolution is not an accuracy claim.

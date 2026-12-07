@@ -34,3 +34,8 @@ W&B was checked after completion: run **finished**, result artifact **COMMITTED*
 ## Final authorized test follow-up — December 7, 2026
 
 Frozen epoch 5: **48.4922 mm position coordinate RMSE**, **51.6854 mm mean joint error**, **674.2702 mm/s velocity coordinate RMSE**. Covers 1,142 test clips / 279,578 frames; two short clips excluded using the existing eligibility rule. No model change, training or test-based selection. All six result-artifact file digests verified. [Test report](test_evaluation/REPORT.md), [W&B](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/e70c2353).
+
+
+## Matched frozen E07/E08 test follow-up — December 7, 2026
+
+Frozen E07 epoch 5 scored **50.8674 mm position coordinate RMSE** versus E08's **48.4922 mm** on the same **1,142 test clips / 279,578 frames**. E08 minus E07 is **-4.67%** for this metric. Both checkpoints were selected on validation before testing. Full mean-error, SD, tail, velocity and continuity metrics are in the [matched report](../E07/test_evaluation/REPORT.md) and [W&B](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/8afc155d). Both models use identical input/target frames and diagnostic thresholds. E08 remains the validation-selected app model.

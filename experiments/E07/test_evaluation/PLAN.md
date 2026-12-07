@@ -1,0 +1,13 @@
+# E07 — frozen test comparison with E08
+
+Authorized December 7, 2026: “do e7,” followed by a request to report the position, velocity, spread, tail and continuity metrics used throughout the project. This is an E07 evaluation follow-up, not a new training experiment.
+
+Freeze the validation-selected E07 run `0f104d29`, epoch 5, checkpoint SHA-256 `9372fd6671940067c3eaa33868348c06deda49fd232940e521c3e70032adbf7a`. Keep its original 27-frame S→T→S→T model, source, weights, normalization, masks, native frame times and train-derived thresholds. Use batch 32, every complete stride-one window, and uniform overlap averaging before scoring unique frames. No new training, 2D inference, augmentation or smoothing.
+
+Use exactly the 1,142 clips / 279,578 frames in the completed E08 test evaluation. The two 84/86-frame clips are omitted only for matched comparison with E08; they are long enough for E07. E07 processes 249,886 windows, while E08 processed 181,366. Frame/joint denominators, clips, input/label bytes and diagnostic subset membership must match. Reuse the verified, already-published E08 result without repeating its inference.
+
+Report coordinate RMSE, mean Euclidean joint error, population SD, P95 and P99 for position and velocity; acceleration error and magnitude; jerk error and magnitude; velocity-error spike frequency/duration; high-input-jump and fast-reference-motion subsets; signed speed bias and peak timing/amplitude; and joint, action and recording breakdowns. These retain the existing definitions. Lower predicted motion magnitude alone is not success, and velocity-error tails are not direct measurements of visible jitter. Report differences descriptively without an independent-sample significance claim.
+
+Before inference, check the frozen model/source/data identities and compare the resumable wrapper against E07's original evaluator on training clips only. Test that resuming uses cached predictions and rejects damaged caches. Verify every test input/target fingerprint against E08's saved per-clip fingerprint. Save E07 predictions locally and resume completed clips after interruption. A reporting/upload failure must reuse completed inference.
+
+Version the plan, sources, identities, result tables and report in W&B; verify committed artifact file digests. Commit the aggregate reports and roadmap follow-up to the existing private GitHub repository. Keep footage, raw arrays and checkpoints local. Test results do not automatically change the app's validation-selected E08 model. The supplied split and its prior E02/E04/E08 use do not establish an untouched project-wide test or unseen-athlete generalization.
