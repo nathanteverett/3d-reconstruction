@@ -1,0 +1,102 @@
+{
+  "manifest_sha256": "7b38d75d80fac4a42842090aca2258e9da3a7932697e395b558a4677183e9862",
+  "partition_identity_errors": 0,
+  "duplicate_video_ids": 0,
+  "exact_raw_size_crc_collisions_crossing_partitions": 0,
+  "source_name_candidates_crossing_partitions": 91,
+  "source_name_candidates_with_overlapping_ranges": 87,
+  "partitions": {
+    "train_set": {
+      "clips": 2856,
+      "groups": 374,
+      "frames": 703720,
+      "windows_T27": 629464,
+      "groups_by_action": {
+        "Axel": 20,
+        "Comb": 6,
+        "Discus": 12,
+        "Discus_error": 6,
+        "Flip": 20,
+        "Glide_shot_put": 12,
+        "Glide_shot_put_error": 6,
+        "Javelin": 11,
+        "Javelin_error": 6,
+        "Loop": 20,
+        "Lutz": 20,
+        "Running": 159,
+        "Salchow": 20,
+        "Shot_put": 12,
+        "Shot_put_error": 6,
+        "Spin_discus": 12,
+        "Spin_discus_error": 6,
+        "Toeloop": 20
+      },
+      "fps_counts": {
+        "60.0": 2220,
+        "120.0": 636
+      }
+    },
+    "valid_set": {
+      "clips": 1154,
+      "groups": 131,
+      "frames": 293753,
+      "windows_T27": 263749,
+      "groups_by_action": {
+        "Axel": 10,
+        "Comb": 4,
+        "Discus": 4,
+        "Discus_error": 2,
+        "Flip": 10,
+        "Glide_shot_put": 4,
+        "Glide_shot_put_error": 2,
+        "Javelin": 4,
+        "Javelin_error": 2,
+        "Loop": 10,
+        "Lutz": 10,
+        "Running": 37,
+        "Salchow": 10,
+        "Shot_put": 4,
+        "Shot_put_error": 2,
+        "Spin_discus": 4,
+        "Spin_discus_error": 2,
+        "Toeloop": 10
+      },
+      "fps_counts": {
+        "60.0": 1006,
+        "120.0": 148
+      }
+    },
+    "test_set": {
+      "clips": 1144,
+      "groups": 130,
+      "frames": 279748,
+      "windows_T27": 250004,
+      "groups_by_action": {
+        "Axel": 10,
+        "Comb": 3,
+        "Discus": 4,
+        "Discus_error": 2,
+        "Flip": 10,
+        "Glide_shot_put": 4,
+        "Glide_shot_put_error": 2,
+        "Javelin": 4,
+        "Javelin_error": 2,
+        "Loop": 10,
+        "Lutz": 10,
+        "Running": 37,
+        "Salchow": 10,
+        "Shot_put": 4,
+        "Shot_put_error": 2,
+        "Spin_discus": 4,
+        "Spin_discus_error": 2,
+        "Toeloop": 10
+      },
+      "fps_counts": {
+        "60.0": 996,
+        "120.0": 148
+      }
+    }
+  },
+  "split_independence_verified": false,
+  "interpretation": "Reused source names/ranges require provenance review; filenames can restart in different partitions. Neither absence of identical raw files nor distinct partition-prefixed group keys proves independent performances. No repartitioning, filtering, or unseen-athlete claim is made."
+}

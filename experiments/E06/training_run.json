@@ -1,0 +1,12 @@
+{
+  "id": "6feeb7e6",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/6feeb7e6",
+  "pid": 8348,
+  "status": "completed",
+  "config_sha256": "fe7fe18aa6470554427b5af9c997e3582e70a0965f13cc837a741dd55c6082e6",
+  "input_artifact": "nathanteverett/3d-reconstruction/e06-acceleration-inputs:v0",
+  "results_artifact": "nathanteverett/3d-reconstruction/e06-acceleration-results:v0",
+  "updates": 98355,
+  "completion_note": "Recovered bookkeeping after final upload timeout; results verified, no retraining.",
+  "original_completion_error": "WaitTimeoutError: Artifact upload wait timed out, failed to fetch Artifact response"
+}

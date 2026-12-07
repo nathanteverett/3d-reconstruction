@@ -1,0 +1,27 @@
+{
+  "baseline_run": "0f104d29",
+  "baseline_checkpoint_sha256": "9372fd6671940067c3eaa33868348c06deda49fd232940e521c3e70032adbf7a",
+  "source_comparison_sha256": "04a235834f0d46bb35fef4d5e97a1b68a20adb294151b44ac818da38f334ebb5",
+  "source_cache_identity_sha256": "591297a339532f0bdceed0554f423958d9acf70ba4b4114fd711d1ccb612aed1",
+  "full_validation_coordinate_rmse_mm": 48.38758292462424,
+  "common_validation_coordinate_rmse_mm": 48.38666272160588,
+  "common_valid_coordinates": 11449776,
+  "clips": 1152,
+  "frames": 293584,
+  "excluded_validation_proofs": [
+    {
+      "video": "data/valid_set/S1/Comb_2_cam_4.mp4",
+      "cache_sha256": "dd5bdf4f786f434e660eb2724cf73d5f49bba6eeef0cbfaca030c5932b85f31d",
+      "coordinates": 3315,
+      "sse_m2": 9.922530228869622
+    },
+    {
+      "video": "data/valid_set/S1/Comb_2_cam_7.mp4",
+      "cache_sha256": "7dcd17d54e9ad8062d217354f242f1219d456759bee0824ce8dfb0ac8c90cc34",
+      "coordinates": 3276,
+      "sse_m2": 6.528986457559492
+    }
+  ],
+  "method": "Subtract the two length-ineligible clips from E07 aggregate squared error and valid-coordinate counts; verify cached input/output digests. Reproduce independently by full control inference after training.",
+  "test_used": false
+}

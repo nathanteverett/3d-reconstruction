@@ -1,0 +1,57 @@
+{
+  "status": "preparation_only_augmentation_policy_pending",
+  "date": "2026-12-03",
+  "baseline_run": "ba9b8d61",
+  "partitions": {
+    "train_set": {
+      "clips": 2856,
+      "frames": 703720,
+      "fps_clip_counts": {
+        "60.0": 2220,
+        "120.0": 636
+      },
+      "windows_T27": 629464,
+      "windows_T81": 475367,
+      "clips_shorter_than_81": 13
+    },
+    "valid_set": {
+      "clips": 1154,
+      "frames": 293753,
+      "fps_clip_counts": {
+        "60.0": 1006,
+        "120.0": 148
+      },
+      "windows_T27": 263749,
+      "windows_T81": 201433,
+      "clips_shorter_than_81": 0
+    }
+  },
+  "context_span_seconds": {
+    "30": {
+      "T27": 0.8666666666666667,
+      "T81": 2.6666666666666665
+    },
+    "60": {
+      "T27": 0.43333333333333335,
+      "T81": 1.3333333333333333
+    },
+    "120": {
+      "T27": 0.21666666666666667,
+      "T81": 0.6666666666666666
+    }
+  },
+  "full_attention_pairs_ratio_T81_to_T27": 9,
+  "historical_baseline_active_training_and_validation_hours": 6.81,
+  "fresh_benchmark_performed": false,
+  "training_started": false,
+  "source_sha256": {
+    "experiments/E02/config.json": "cb92183dd383304dcd2f380181c35566e39fe85c6bc0bb47b29af84f42633ed1",
+    "experiments/E02/cache/clip_manifest.json": "7b38d75d80fac4a42842090aca2258e9da3a7932697e395b558a4677183e9862",
+    "src/reconstruction/model.py": "463f90d36b8583c60971dc876935ed376fc4401afcaab667cb2b75c5b34bc929",
+    "experiments/E02/train.py": "6a9a6074dcf491b4bcaeffb19cd0dac55aba784d9bc77b9302f40df228951307",
+    "experiments/E02/data.py": "2e51696dd5dac479fbc4ff9fa6b6a274ddeffd5836ad0185f8171bd1bc3c3dd5",
+    "experiments/E02/training_ops.py": "1a59e06941ff47c83299f6c46cddeeb7c71829e03d202fcc6c46aa1998f23c37",
+    "experiments/E02/checkpointing.py": "35268aee4cdfc9ee16bf04eaad73780890417799ed917468f92d07b775b673fc"
+  },
+  "no_experiment_id_assigned": true
+}

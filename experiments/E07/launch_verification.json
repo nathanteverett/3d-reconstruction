@@ -1,0 +1,21 @@
+{
+  "run_state": "running",
+  "input_artifact_state": "COMMITTED",
+  "input_artifact_files": 48,
+  "latest_synced_update": 600,
+  "local_status": {
+    "phase": "training",
+    "epoch": 0,
+    "update": 600,
+    "next_window": 19200,
+    "active_seconds": 111.93444687806186,
+    "best_epoch": null,
+    "best_validation_rmse_mm": null,
+    "seen_windows": 19200,
+    "augmented_windows": 1630
+  },
+  "process": "16516 01:10 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python -u /Users/nathan/3D-reconstruction/experiments/E07/train.py",
+  "caffeinate_assertion_present": true,
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/0f104d29",
+  "input_artifact_digests_match": true
+}

@@ -1,0 +1,9 @@
+{
+  "id": "2kyliu31",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/2kyliu31",
+  "modal_app_id": "ap-A7lM9Em2TJnJ71Z5njBt7U",
+  "status": "interrupted",
+  "artifact": "nathanteverett/3d-reconstruction/e10-extraction-plan-source:v0",
+  "completed_clips_at_interruption": 377,
+  "completed_frames_at_interruption": 88424
+}

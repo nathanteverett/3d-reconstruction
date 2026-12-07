@@ -1,0 +1,36 @@
+{
+  "device": "mps",
+  "frozen_frontend": {
+    "person_model": {
+      "name": "PekingU/rtdetr_r50vd_coco_o365",
+      "revision": "457857cec8ac28ddede40ecee9eed2beca321af8"
+    },
+    "pose_model": {
+      "name": "usyd-community/vitpose-base-simple",
+      "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45"
+    }
+  },
+  "measurements": [
+    {
+      "batch_size": 8,
+      "timed_frames": 32,
+      "seconds_per_frame": 0.3186985729071239,
+      "frames_per_second": 3.137761148028181,
+      "sampled_memory_mb": 3792.355328,
+      "hours_per_million_frames": 88.52738136308997,
+      "stage_seconds_per_frame": {
+        "detector_preprocessing_and_transfer": 0.01684231896979327,
+        "person_detector_forward": 0.25490807553069317,
+        "detector_postprocessing_and_box_selection": 0.0026033203430415597,
+        "pose_preprocessing_and_transfer": 0.008256111937953392,
+        "pose_forward": 0.03263259375034977,
+        "pose_cpu_postprocessing_and_transfer": 0.003455833344560233
+      }
+    }
+  ],
+  "video": "/Users/nathan/3D-reconstruction/analysis/data_audit_2026-11-30/samples/raw/data/train_set/S1/Axel_10_cam_1.mp4",
+  "torch_version": "2.15.0",
+  "synchronized_stage_profiling": true,
+  "memory_definition": "Sampled driver allocation on MPS; sampled reserved allocator memory on CUDA; not peak.",
+  "scope": "Same image-only detection/crop/pose path; excludes video decoding, downloads, and training. One supplied view, four measured batches per size, float32."
+}

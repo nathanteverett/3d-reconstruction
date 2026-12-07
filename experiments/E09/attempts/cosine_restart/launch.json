@@ -1,0 +1,24 @@
+{
+  "experiment": "E09",
+  "attempt": "cosine_restart",
+  "previous_attempt_run": "17d92bad",
+  "parent_run": "5d16a15b",
+  "pid": 49212,
+  "command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-s",
+    "/Users/nathan/3D-reconstruction/.venv/bin/python",
+    "-u",
+    "/Users/nathan/3D-reconstruction/experiments/E09/attempts/cosine_restart/train.py"
+  ],
+  "started_at": "2026-12-06T21:42:59.563296+00:00",
+  "started_pacific": "2026-12-06T13:42:59.563296-08:00",
+  "projected_completion_pacific": "2026-12-07T10:57:10.682139-08:00",
+  "completion_with_margin_pacific": "2026-12-07T15:12:00.905908-08:00",
+  "additional_epochs": 5,
+  "ramp_updates_included": 500,
+  "peak_learning_rate": 0.0001,
+  "minimum_learning_rate": 1e-05,
+  "demo_unchanged": true
+}

@@ -1,0 +1,7 @@
+{
+  "wrapper_pid": 75375,
+  "log": "/Users/nathan/3D-reconstruction/experiments/E05/results/training.log",
+  "sleep_inhibition": "caffeinate -i -s",
+  "detached": true,
+  "projected_total_hours": 8.216881720027922
+}

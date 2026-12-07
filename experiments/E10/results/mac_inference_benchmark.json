@@ -1,0 +1,76 @@
+{
+  "run_id": "ba9b8d61",
+  "checkpoint_sha256": "9db328266bac208704e9619e781f9a087ef5265016761a1188b7b5f030dc5070",
+  "device": "mps",
+  "precision": "float32",
+  "context": 27,
+  "joints": 13,
+  "parameters": 799363,
+  "torch_version": "2.15.0",
+  "weights_changed": false,
+  "training_performed": false,
+  "source_sha256": "291252e94af8fee5625f0612abb5bcd0b5bc2c57521a653253ca775827370876",
+  "batch_measurements": [
+    {
+      "batch_size": 1,
+      "warmup_calls": 10,
+      "timed_calls": 60,
+      "mean_ms": 4.523215233833374,
+      "median_ms": 4.539499990642071,
+      "p95_ms": 5.491202068515122,
+      "windows_per_second": 221.08167493778782,
+      "scope": "CPU input tensor -> GPU forward -> CPU output, synchronized. Excludes window packing, overlap averaging and 2D extraction."
+    },
+    {
+      "batch_size": 32,
+      "warmup_calls": 10,
+      "timed_calls": 30,
+      "mean_ms": 65.69839019794017,
+      "median_ms": 66.21818749408703,
+      "p95_ms": 70.06907254981343,
+      "windows_per_second": 487.07433931925,
+      "scope": "CPU input tensor -> GPU forward -> CPU output, synchronized. Excludes window packing, overlap averaging and 2D extraction."
+    }
+  ],
+  "whole_cached_clip": {
+    "frames": 898,
+    "windows": 872,
+    "batch_size": 32,
+    "timed_repetitions": 3,
+    "seconds": [
+      1.820807624986628,
+      1.8133849580190144,
+      1.813699042017106
+    ],
+    "mean_seconds": 1.8159638750075828,
+    "unique_source_frames_per_second": 494.5032290338101,
+    "amortized_ms_per_unique_source_frame": 2.022231486645415,
+    "prediction_max_abs_difference_from_demo_m": 0.0,
+    "scope": "Cached 2D arrays -> packed windows -> GPU forward -> CPU transfer -> uniform overlap averaging. No 2D extraction, loading, rendering or disagreement diagnostic."
+  },
+  "observed_personal_frontend": {
+    "frames": 898,
+    "batch_size": 8,
+    "seconds": 277.22978958298336,
+    "frames_per_second": 3.239190136640064,
+    "amortized_ms_per_frame": 308.71914207459173,
+    "scope": "Previously measured real-clip decode/preprocessing/person detection/pose extraction/cache save; excludes model load."
+  },
+  "combined_stage_estimate": {
+    "seconds": 279.04575345799094,
+    "frames_per_second": 3.218110252070866,
+    "note": "Sum of separately measured stages, not a newly measured live end-to-end latency. Excludes loading and rendering."
+  },
+  "lookahead": {
+    "all_overlapping_windows_future_frames": 26,
+    "seconds_at_30fps": 0.8666666666666667,
+    "seconds_at_60fps": 0.43333333333333335,
+    "note": "Finalizing a frame with the existing all-window averaging policy requires its last contributing window; live camera-to-output latency has not been measured."
+  },
+  "limitations": [
+    "Short warm inference measurements on one Mac and cached clip; concurrent load and thermal state can change timings.",
+    "Throughput and amortized processing time are not live frame latency.",
+    "Batch-1 timing is per complete 27-frame window, not per independently reconstructed source frame.",
+    "Repeated inference only; no weight updates or new aggregate accuracy evaluation."
+  ]
+}

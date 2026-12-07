@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-06T21:38:44.607991+00:00",
+  "run_id": "17d92bad",
+  "reason": "User challenged the constant terminal learning rate. Assistant paused safely for schedule discussion; no replacement schedule is authorized.",
+  "status": {
+    "phase": "interrupted_checkpoint_saved",
+    "epoch": 5,
+    "update": 76244,
+    "next_window": 148128,
+    "active_seconds": 3918.4234198931663,
+    "best_epoch": 5,
+    "best_validation_rmse_mm": 47.598969433663825,
+    "seen_windows": 2439713,
+    "augmented_windows": 474110
+  },
+  "additional_updates": 4629,
+  "additional_full_epochs_completed": 0,
+  "validation_since_parent": false,
+  "checkpoint": "runs/17d92bad/latest.pt",
+  "proposal_only": {
+    "initial_checkpoint": "E08 epoch 5",
+    "schedule": "Brief ramp from 1e-5 to 1e-4, then a new cosine decay to 1e-5 across five additional epochs",
+    "note": "Peak and ramp duration require discussion; keep the attempted fixed-rate run and frozen source intact. A restart is not equivalent to an original ten-epoch cosine schedule."
+  }
+}

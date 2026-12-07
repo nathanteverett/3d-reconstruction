@@ -1,0 +1,33 @@
+{
+  "experiment": "E03",
+  "question": "How do the unchanged four E03 conditions affect the complete validation set?",
+  "conditions": [
+    "control",
+    "kalman",
+    "gate",
+    "both"
+  ],
+  "checkpoint_sha256": "9db328266bac208704e9619e781f9a087ef5265016761a1188b7b5f030dc5070",
+  "context": 27,
+  "batch_size": 32,
+  "device": "mps",
+  "precision": "float32",
+  "training": false,
+  "filter": {
+    "measurement_std_normalized": 0.015,
+    "acceleration_spectral_density": 4.0,
+    "initial_velocity_std": 1.0,
+    "gate_mahalanobis_squared": 13.815510557964274,
+    "max_coast_seconds": 0.2,
+    "confidence_policy": "Preserve original detector score in all four conditions; never substitute covariance or increase scores for predicted coordinates."
+  },
+  "wandb_entity": "nathanteverett",
+  "wandb_project": "3d-reconstruction",
+  "wandb_base_url": "https://api.forge.coreweave.com",
+  "no_tuning_in_run": true,
+  "evaluation_scope": "all supplied valid_set clips",
+  "parent_pilot_run": "cyqpsuzz",
+  "expected_clips": 1154,
+  "expected_frames": 293753,
+  "expected_groups": 131
+}

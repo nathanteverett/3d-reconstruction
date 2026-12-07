@@ -1,0 +1,503 @@
+{
+  "training_clips": 3,
+  "validation_used": false,
+  "test_used": false,
+  "old_vs_new_position_rmse_difference_mm": 0.0,
+  "new_temporal_metrics": {
+    "position_mm": {
+      "observations": 9802,
+      "coordinate_rmse": 21.050762425083157,
+      "mean_joint_error": 30.015187089363383,
+      "joint_error_sd": 20.700056522202825,
+      "p95": 66.92143423879784,
+      "p99": 101.12364932829033
+    },
+    "velocity_mm_s": {
+      "observations": 9763,
+      "coordinate_rmse": 472.4933388056348,
+      "mean_joint_error": 465.83472060024377,
+      "joint_error_sd": 672.8654239373443,
+      "p95": 1202.0309928765967,
+      "p99": 2419.534745500111
+    },
+    "acceleration_mm_s2": {
+      "observations": 9724,
+      "coordinate_rmse": 36836.42840582627,
+      "mean_joint_error": 25265.198247004202,
+      "joint_error_sd": 58587.004793147345,
+      "p95": 69867.38801178144,
+      "p99": 156916.22775274288
+    },
+    "predicted_acceleration_magnitude_mm_s2": {
+      "observations": 9724,
+      "coordinate_rmse": 25862.42477343712,
+      "mean_joint_error": 26773.968124426443,
+      "joint_error_sd": 35913.08502979491,
+      "p95": 109968.7491916953,
+      "p99": 153687.82242844047
+    },
+    "predicted_jerk_magnitude_mm_s3": {
+      "observations": 9685,
+      "coordinate_rmse": 1070741.8350379344,
+      "mean_joint_error": 1125444.585095432,
+      "joint_error_sd": 1474055.1949572924,
+      "p95": 3876387.543416343,
+      "p99": 6922913.615850068
+    },
+    "jerk_error_mm_s3": {
+      "observations": 9685,
+      "coordinate_rmse": 3661291.0451574647,
+      "mean_joint_error": 2136985.5072729145,
+      "joint_error_sd": 5970632.235681264,
+      "p95": 5850416.915965918,
+      "p99": 12989197.31108731
+    },
+    "high_input_jump/velocity_mm_s": {
+      "observations": 223,
+      "coordinate_rmse": 930.0265823390525,
+      "mean_joint_error": 1080.921088927236,
+      "joint_error_sd": 1194.344142650741,
+      "p95": 2683.177186317406,
+      "p99": 4299.969098531727
+    },
+    "high_input_jump/position_mm": {
+      "observations": 384,
+      "coordinate_rmse": 30.30165414158971,
+      "mean_joint_error": 42.81861901149415,
+      "joint_error_sd": 30.350232241254346,
+      "p95": 98.22562712248128,
+      "p99": 152.09218208469687
+    },
+    "fast_reference_motion/velocity_mm_s": {
+      "observations": 1051,
+      "coordinate_rmse": 1184.9873136769716,
+      "mean_joint_error": 1215.5926956410856,
+      "joint_error_sd": 1653.7591115486364,
+      "p95": 3223.6664544371893,
+      "p99": 9147.716874264832
+    },
+    "fast_reference_motion/position_mm": {
+      "observations": 1177,
+      "coordinate_rmse": 28.363048494343744,
+      "mean_joint_error": 39.51715907065779,
+      "joint_error_sd": 29.185299358783585,
+      "p95": 93.46950011079728,
+      "p99": 152.90975498600852
+    },
+    "speed_bias_mm_s": {
+      "observations": 9763,
+      "mean": -81.52381459495678
+    },
+    "fast_speed_bias_mm_s": {
+      "observations": 1051,
+      "mean": -471.31085714726606
+    },
+    "fast_peak_diagnostic": {
+      "observations": 28,
+      "mean_signed_offset_s": 0.007738095238095238,
+      "mean_absolute_offset_s": 0.027976190476190488,
+      "median_local_peak_speed_ratio": 0.913422998640246,
+      "search_radius_frames": 3,
+      "definition": "One maximum reference-speed event per joint/clip above train P95; nearby predicted maximum within +/-3 frames. Diagnostic only; periodic/multiple peaks can be ambiguous."
+    },
+    "coverage": {
+      "valid_joints": 9802,
+      "valid_pairs": 9763,
+      "valid_triples": 9724
+    },
+    "per_joint": {
+      "position_mm": {
+        "0": {
+          "observations": 754,
+          "coordinate_rmse": 16.057845081235048,
+          "mean_joint_error": 23.99387687620578,
+          "joint_error_sd": 14.066166443217977,
+          "p95": 54.03248596609603,
+          "p99": 68.24653796679071
+        },
+        "1": {
+          "observations": 754,
+          "coordinate_rmse": 18.023076372184132,
+          "mean_joint_error": 28.496974635660287,
+          "joint_error_sd": 12.744264685233126,
+          "p95": 50.461627720679374,
+          "p99": 67.22215968112273
+        },
+        "2": {
+          "observations": 754,
+          "coordinate_rmse": 17.451878536702747,
+          "mean_joint_error": 26.57149424769764,
+          "joint_error_sd": 14.410408974905918,
+          "p95": 57.754841239542884,
+          "p99": 73.90334207079265
+        },
+        "3": {
+          "observations": 754,
+          "coordinate_rmse": 23.988525519191516,
+          "mean_joint_error": 35.238395629081545,
+          "joint_error_sd": 22.013712618343924,
+          "p95": 65.2694159876394,
+          "p99": 110.823427873336
+        },
+        "4": {
+          "observations": 754,
+          "coordinate_rmse": 18.073908981579873,
+          "mean_joint_error": 28.13000502573174,
+          "joint_error_sd": 13.736861900580045,
+          "p95": 52.3246523937327,
+          "p99": 80.15202907195477
+        },
+        "5": {
+          "observations": 754,
+          "coordinate_rmse": 32.75639977086456,
+          "mean_joint_error": 45.706460333234254,
+          "joint_error_sd": 33.61345953115466,
+          "p95": 113.08063795691488,
+          "p99": 179.63519003339363
+        },
+        "6": {
+          "observations": 754,
+          "coordinate_rmse": 24.708018690515015,
+          "mean_joint_error": 36.92283429215109,
+          "joint_error_sd": 21.63707167494875,
+          "p95": 81.49923235644275,
+          "p99": 104.80541260349044
+        },
+        "7": {
+          "observations": 754,
+          "coordinate_rmse": 10.215269112216188,
+          "mean_joint_error": 15.029576455209954,
+          "joint_error_sd": 9.336326937398503,
+          "p95": 33.68311946994637,
+          "p99": 44.813935153637466
+        },
+        "8": {
+          "observations": 754,
+          "coordinate_rmse": 9.797219171766578,
+          "mean_joint_error": 14.51300506721637,
+          "joint_error_sd": 8.793701974586337,
+          "p95": 29.92664051485826,
+          "p99": 46.354274454985216
+        },
+        "9": {
+          "observations": 754,
+          "coordinate_rmse": 18.95488441413983,
+          "mean_joint_error": 29.193113962388978,
+          "joint_error_sd": 15.020819772541476,
+          "p95": 58.73074996936197,
+          "p99": 72.13228828719957
+        },
+        "10": {
+          "observations": 754,
+          "coordinate_rmse": 20.816015972322344,
+          "mean_joint_error": 31.054809382401313,
+          "joint_error_sd": 18.317160727106597,
+          "p95": 70.88309277478592,
+          "p99": 93.22024532572337
+        },
+        "11": {
+          "observations": 754,
+          "coordinate_rmse": 26.09300708929212,
+          "mean_joint_error": 38.58122308364312,
+          "joint_error_sd": 23.537720413321882,
+          "p95": 85.51328459657299,
+          "p99": 114.38383204451638
+        },
+        "12": {
+          "observations": 754,
+          "coordinate_rmse": 24.78177116643855,
+          "mean_joint_error": 36.76566317110201,
+          "joint_error_sd": 22.15162653229439,
+          "p95": 79.9145271540564,
+          "p99": 111.63084637647218
+        }
+      },
+      "velocity_mm_s": {
+        "0": {
+          "observations": 751,
+          "coordinate_rmse": 204.49572062220707,
+          "mean_joint_error": 304.34526543208693,
+          "joint_error_sd": 181.18901364999996,
+          "p95": 627.571584524356,
+          "p99": 930.9532174529091
+        },
+        "1": {
+          "observations": 751,
+          "coordinate_rmse": 330.6034586022506,
+          "mean_joint_error": 422.22787016917835,
+          "joint_error_sd": 386.8068848556209,
+          "p95": 1105.2130564331526,
+          "p99": 1565.6269571047712
+        },
+        "2": {
+          "observations": 751,
+          "coordinate_rmse": 242.52335210022184,
+          "mean_joint_error": 347.0604180777672,
+          "joint_error_sd": 236.64698423066784,
+          "p95": 833.2383141990676,
+          "p99": 1140.3309812510931
+        },
+        "3": {
+          "observations": 751,
+          "coordinate_rmse": 737.2076694013133,
+          "mean_joint_error": 738.380843891613,
+          "joint_error_sd": 1041.7385338203908,
+          "p95": 2148.139768646026,
+          "p99": 4934.620637534457
+        },
+        "4": {
+          "observations": 751,
+          "coordinate_rmse": 352.031392785187,
+          "mean_joint_error": 494.82109339204055,
+          "joint_error_sd": 356.2729151270713,
+          "p95": 1223.628806504565,
+          "p99": 1635.9269888082144
+        },
+        "5": {
+          "observations": 751,
+          "coordinate_rmse": 1174.335291401344,
+          "mean_joint_error": 998.5001515355491,
+          "joint_error_sd": 1772.0574418668048,
+          "p95": 2951.0289561715554,
+          "p99": 9147.716874264832
+        },
+        "6": {
+          "observations": 751,
+          "coordinate_rmse": 481.4174619625441,
+          "mean_joint_error": 640.7586991484849,
+          "joint_error_sd": 533.5884252051521,
+          "p95": 1538.7491646302249,
+          "p99": 2456.437839348115
+        },
+        "7": {
+          "observations": 751,
+          "coordinate_rmse": 126.27219060507993,
+          "mean_joint_error": 169.14894295074242,
+          "joint_error_sd": 138.6457120118159,
+          "p95": 471.73249085878876,
+          "p99": 664.3872313693769
+        },
+        "8": {
+          "observations": 751,
+          "coordinate_rmse": 131.53452365471384,
+          "mean_joint_error": 173.57193324619377,
+          "joint_error_sd": 147.5695657254445,
+          "p95": 489.2575852420291,
+          "p99": 678.7090085174718
+        },
+        "9": {
+          "observations": 751,
+          "coordinate_rmse": 280.85611987123707,
+          "mean_joint_error": 403.5604307617311,
+          "joint_error_sd": 271.6237451527133,
+          "p95": 944.2663926471025,
+          "p99": 1288.6923740050677
+        },
+        "10": {
+          "observations": 751,
+          "coordinate_rmse": 273.2505865450328,
+          "mean_joint_error": 391.6622601128019,
+          "joint_error_sd": 265.70344962936645,
+          "p95": 918.5142116355319,
+          "p99": 1285.7958238999845
+        },
+        "11": {
+          "observations": 751,
+          "coordinate_rmse": 331.4105647226494,
+          "mean_joint_error": 484.1868029762882,
+          "joint_error_sd": 308.32130489629986,
+          "p95": 1120.0850496147177,
+          "p99": 1501.9205999976468
+        },
+        "12": {
+          "observations": 751,
+          "coordinate_rmse": 342.7277253077623,
+          "mean_joint_error": 487.62665610869175,
+          "joint_error_sd": 338.53674148628903,
+          "p95": 1095.1638719725865,
+          "p99": 1506.3308319480907
+        }
+      },
+      "acceleration_mm_s2": {
+        "0": {
+          "observations": 748,
+          "coordinate_rmse": 9365.388513012305,
+          "mean_joint_error": 13968.16854913347,
+          "joint_error_sd": 8247.531350773219,
+          "p95": 29819.00932666847,
+          "p99": 38238.53943943917
+        },
+        "1": {
+          "observations": 748,
+          "coordinate_rmse": 20326.595182463665,
+          "mean_joint_error": 23281.591139127784,
+          "joint_error_sd": 26409.82637515347,
+          "p95": 71539.19929597972,
+          "p99": 114488.70123944404
+        },
+        "2": {
+          "observations": 748,
+          "coordinate_rmse": 12892.182484880488,
+          "mean_joint_error": 17915.329694317854,
+          "joint_error_sd": 13329.143618937813,
+          "p95": 46733.36979706235,
+          "p99": 62166.670262297856
+        },
+        "3": {
+          "observations": 748,
+          "coordinate_rmse": 57488.627933933174,
+          "mean_joint_error": 45184.05919396391,
+          "joint_error_sd": 88731.21108119156,
+          "p95": 140443.14055097685,
+          "p99": 388866.29289503075
+        },
+        "4": {
+          "observations": 748,
+          "coordinate_rmse": 20080.995575648096,
+          "mean_joint_error": 27262.09277615033,
+          "joint_error_sd": 21599.01496346924,
+          "p95": 69023.6526441515,
+          "p99": 104440.19408524559
+        },
+        "5": {
+          "observations": 748,
+          "coordinate_rmse": 106841.64086078307,
+          "mean_joint_error": 68597.58406613795,
+          "joint_error_sd": 171871.40578282005,
+          "p95": 197318.24494098572,
+          "p99": 827882.2525327429
+        },
+        "6": {
+          "observations": 748,
+          "coordinate_rmse": 29464.714137469782,
+          "mean_joint_error": 37010.61724898964,
+          "joint_error_sd": 35138.616200089964,
+          "p95": 100212.0396773429,
+          "p99": 169964.2046109519
+        },
+        "7": {
+          "observations": 748,
+          "coordinate_rmse": 6512.783655941335,
+          "mean_joint_error": 8087.023857754534,
+          "joint_error_sd": 7864.41974791521,
+          "p95": 25266.731624885153,
+          "p99": 35784.94250877061
+        },
+        "8": {
+          "observations": 748,
+          "coordinate_rmse": 6389.729596241076,
+          "mean_joint_error": 7854.176873819788,
+          "joint_error_sd": 7797.296876096989,
+          "p95": 24085.29750577161,
+          "p99": 36816.766629312566
+        },
+        "9": {
+          "observations": 748,
+          "coordinate_rmse": 13632.317218787432,
+          "mean_joint_error": 18316.50307742128,
+          "joint_error_sd": 14900.53466409047,
+          "p95": 51610.829849103095,
+          "p99": 72446.76031588885
+        },
+        "10": {
+          "observations": 748,
+          "coordinate_rmse": 12451.895098427547,
+          "mean_joint_error": 16921.94422052052,
+          "joint_error_sd": 13371.494995860567,
+          "p95": 43297.509966342666,
+          "p99": 67726.26099496259
+        },
+        "11": {
+          "observations": 748,
+          "coordinate_rmse": 17628.91643437432,
+          "mean_joint_error": 22493.16349651689,
+          "joint_error_sd": 20649.30216422383,
+          "p95": 55911.441136019974,
+          "p99": 110423.2314039398
+        },
+        "12": {
+          "observations": 748,
+          "coordinate_rmse": 15700.153720982546,
+          "mean_joint_error": 21555.323017200677,
+          "joint_error_sd": 16578.67697410095,
+          "p95": 55147.64382962759,
+          "p99": 76746.2343060304
+        }
+      }
+    },
+    "thresholds": {
+      "reference_speed_p95": 4.181899565503035,
+      "reference_acceleration_p99": 144.9581347448441,
+      "input_speed_p99": 2.8462263807675914,
+      "velocity_error_spike_mm_s": 1787.5975148706048
+    },
+    "velocity_error_spikes": {
+      "events": 66,
+      "valid_joint_seconds": 162.71666666666667,
+      "events_per_joint_minute": 24.336781726928198,
+      "fraction_valid_time_above_threshold": 0.01771996312608829,
+      "median_duration_s": 0.016666666666666666,
+      "p95_duration_s": 0.15416666666666667,
+      "threshold_mm_s": 1787.5975148706048,
+      "definition": "Contiguous above-threshold Euclidean velocity-error intervals per joint, within clips. Gaps break events. Fixed E05 training-sample P99; not verified occlusions."
+    },
+    "magnitude_warning": {
+      "definition": "Predicted acceleration/jerk magnitudes are smoothness diagnostics, not reference errors. A stationary prediction can score well. score.coordinate_rmse is coordinate RMS for magnitude families; derivative errors can be inflated by label artifacts."
+    }
+  },
+  "alternating_position_metric_difference_mm": 0.0,
+  "checkpoint_optimizer_next_update_exact_match": true,
+  "restored_next_window": 32,
+  "model_parameters": 799363,
+  "weights_discarded": true,
+  "provenance": {
+    "source_sha256": {
+      "train.py": "eea3472d2a68056bb0fa1c8875e45428da9150ad17ce45f4e5ea8aa069fce44d",
+      "losses.py": "9e34ca859e843b9206ac4b0881359a22ccfa579a882031bed11cdb4b03831998",
+      "diagnostics.py": "981b1da0baa47e4310d31fe776b1831d3c3825c2c0f95091c584a227d39638e4",
+      "epoch_evaluation.py": "96673a5469778b7a199d7861dcc971588fbc09e2c6ed4adf689ff0395994c4e6",
+      "evaluate_final.py": "1d98805dfa79bd9083ef7b8f9bf0d9554afe085555bb8071a0b53d9d2f0074f8",
+      "alternating_model.py": "e12e2fd18c07ae97a1b3047e703d31d577eef5935b119d1ee8130c7b80ec5955",
+      "verify.py": "33e5c25b847a28f676c42858ac4c4a97d0dbd10d4d9ffeaa93b1bb325d6247aa",
+      "PLAN.md": "f9abc36ca392b263d9062434b9b665a7a230bdf3ad4ff26c1dc64cc1501823b5",
+      "test_velocity.py": "2e7fcb2c1fe520a52b86de250092ae1a334a26b956950f662409d1cfffd8321d",
+      "test_acceleration.py": "5e872ba26db352e0ac44fa1f6bf6296144b4e93809900926be9163c7b47e3668",
+      "test_attention.py": "5493d33d1582e38f391bcdf72ad5905ff2d383d9be3e80cacb0e56a6c952a7c6",
+      "frozen/E04/inputs.py": "eec4b7c733d3b33af0c2f44e1ebe43f7e755417d41525b31dd08fd2522bf107b",
+      "frozen/E04/occlusion.py": "8b5f10eaa86544336d370ec3da54a9bdc73e7ffb4ff1e231d6a0024a2cce8e2d",
+      "frozen/E04/train.py": "a3fa90a56d26d0724290677632745c8859a1fca6b9c4b79ea33118b4c2760646",
+      "frozen/E04/config.json": "dd5b1659c27a0af9cd68432d4a1fda6d04bca68419eee89598b435710931c17b",
+      "frozen/E02/data.py": "2e51696dd5dac479fbc4ff9fa6b6a274ddeffd5836ad0185f8171bd1bc3c3dd5",
+      "frozen/E02/training_ops.py": "1a59e06941ff47c83299f6c46cddeeb7c71829e03d202fcc6c46aa1998f23c37",
+      "frozen/E02/checkpointing.py": "35268aee4cdfc9ee16bf04eaad73780890417799ed917468f92d07b775b673fc",
+      "frozen/E05/train.py": "0d6bdc76f2eacc3bf3c499143a33830737bbd44d1d9a5d8ee326067f43cda017",
+      "frozen/E05/losses.py": "eb697a43e3dbb9f98d9cb3f95209d46e6ac14841db1e632f289bc99e25a01980",
+      "frozen/E05/diagnostics.py": "31ec5d61a98a2f7a0b4798ab04351d2514fe79663cd949184d7c2351f3ebf79d",
+      "frozen/E05/epoch_evaluation.py": "96673a5469778b7a199d7861dcc971588fbc09e2c6ed4adf689ff0395994c4e6",
+      "frozen/E05/evaluate_final.py": "35e53031aff57914ea97e1a1dc6e1f3b856ca5cdf50312eb6201a9c0bdeeda15",
+      "frozen/E05/calibrate.py": "6649c0805ab34949c5381afd9ca52b911f2fbbf40a22fd74c0d1c22d6c5c76d3",
+      "frozen/E05/verify.py": "1347484933f1f7b8a110d25344580f6bd343cd7c1a8e3dcc8df2b044453f10fc",
+      "frozen/E05/PLAN.md": "4b5641a7d776c754e42f9f3426022b10ae7be5e50f641b331487fd9e859e8a96",
+      "frozen/E05/test_velocity.py": "2e7fcb2c1fe520a52b86de250092ae1a334a26b956950f662409d1cfffd8321d",
+      "frozen/E05/config.json": "7aa4bf51180e07fdb4f3000f784ab35117d6954ddc2c3e445628e7510aacef43",
+      "frozen/E06/train.py": "5c5238c9a975df4d7d6b9ca3c5db40cc34c19944b63921b1474c7abdcd18010c",
+      "frozen/E06/losses.py": "9e34ca859e843b9206ac4b0881359a22ccfa579a882031bed11cdb4b03831998",
+      "frozen/E06/diagnostics.py": "981b1da0baa47e4310d31fe776b1831d3c3825c2c0f95091c584a227d39638e4",
+      "frozen/E06/epoch_evaluation.py": "96673a5469778b7a199d7861dcc971588fbc09e2c6ed4adf689ff0395994c4e6",
+      "frozen/E06/evaluate_final.py": "628c0e962e20d039f1f44369810be68cdebeb53c7e39c79151edafdd5508bc2e",
+      "frozen/E06/calibrate.py": "24f5f85943cf21f023ee41d52b742aa9e49f2b5b29de26e67bbad39e26432823",
+      "frozen/E06/verify.py": "9bc680e1fad94287a51bbcd53db20672ae84e565704185631db233c658323bb1",
+      "frozen/E06/PLAN.md": "b042dc907e9026063ed2b40e92d0fa37d7dbfef9a054a337471b44fc2552165c",
+      "frozen/E06/test_velocity.py": "2e7fcb2c1fe520a52b86de250092ae1a334a26b956950f662409d1cfffd8321d",
+      "frozen/E06/test_acceleration.py": "5e872ba26db352e0ac44fa1f6bf6296144b4e93809900926be9163c7b47e3668",
+      "frozen/E06/config.json": "fe7fe18aa6470554427b5af9c997e3582e70a0965f13cc837a741dd55c6082e6",
+      "frozen/model.py": "463f90d36b8583c60971dc876935ed376fc4401afcaab667cb2b75c5b34bc929"
+    },
+    "prepared_contract_sha256": "8ae345a34404d20bf43837bce7cb6df2113dd1bebfa89f9cd111fcfd3ebc44a8",
+    "file_index_sha256": "52f57f8764fb2a4c826c75efd50bce9d7b7230a27aecb39042efa4686686750f",
+    "split_manifest_sha256": "7b38d75d80fac4a42842090aca2258e9da3a7932697e395b558a4677183e9862",
+    "calibration_sha256": "c48cb7f250a447af09b10f3e0aef440c8aa3eb3146dd0176bce503d3ec73962a",
+    "reference_audit_sha256": "d9a9c3e91ba7c700437d90a3787368ff0f29f02dc4982c673dce5fef7dc77b91",
+    "occlusion_contract_sha256": "a211a1d5445913ef073bc82220118e1da29fe653e0ad092923f7f452e0d8243c"
+  }
+}

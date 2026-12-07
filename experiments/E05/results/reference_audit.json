@@ -1,0 +1,175 @@
+{
+  "partition": "train_set",
+  "clips": 2856,
+  "reference_speed_m_s": {
+    "n": 9111232,
+    "mean": 1.1555840837619196,
+    "sd": 1.504350372008624,
+    "p50": 0.650437845568572,
+    "p95": 4.181899565503035,
+    "p99": 6.508321593648113,
+    "max": 642.8278422532809
+  },
+  "reference_speed_tail_energy": {
+    "10": {
+      "pairs": 6843,
+      "fraction": 0.0007510510104451297,
+      "squared_speed_fraction": 0.1273313340182349
+    },
+    "20": {
+      "pairs": 736,
+      "fraction": 8.077941599994381e-05,
+      "squared_speed_fraction": 0.09691883100839513
+    },
+    "100": {
+      "pairs": 27,
+      "fraction": 2.96337531521533e-06,
+      "squared_speed_fraction": 0.08295482060802795
+    }
+  },
+  "reference_acceleration_m_s2": {
+    "n": 9074104,
+    "mean": 21.77838278276307,
+    "sd": 84.50269452669566,
+    "p50": 12.088683685802902,
+    "p95": 74.67274830193665,
+    "p99": 144.9581347448441,
+    "max": 39533.924840403655
+  },
+  "input_speed_normalized_xy_s": {
+    "n": 9111232,
+    "mean": 0.48421012586376944,
+    "sd": 3.5442467444030386,
+    "p50": 0.3201281579994636,
+    "p95": 1.298879060939152,
+    "p99": 2.8462263807675914,
+    "max": 7407.737169137859
+  },
+  "reference_speed_by_native_fps": {
+    "60.0": {
+      "n": 7795528,
+      "mean": 1.2145035215676472,
+      "sd": 1.528187661231202,
+      "p50": 0.6717856418559272,
+      "p95": 4.457594087780139,
+      "p99": 6.692828626685499,
+      "max": 642.8278422532809
+    },
+    "120.0": {
+      "n": 1315704,
+      "mean": 0.8064872297895919,
+      "sd": 1.3008960305424873,
+      "p50": 0.5225694991950232,
+      "p95": 2.3236731940099324,
+      "p99": 3.216014007164407,
+      "max": 264.45341908169405
+    }
+  },
+  "adjacent_reference_velocity_reversal_fraction_cosine_below_minus_half": 0.014392274983844135,
+  "largest_reference_acceleration_candidates": [
+    {
+      "clip_sha256": "940fc7f7dc68b9ff151712b26101c8c0430402a4e6ae2ec5a7f016e80f05ab5f",
+      "action": "Flip",
+      "middle_frame": 1,
+      "joint": 0,
+      "fps": 60.0,
+      "reference_acceleration_m_s2": 39533.924840403655
+    },
+    {
+      "clip_sha256": "9acb120f0c9515041b673207ac7af74eb35f28f85bf086f04fc539e618ff1848",
+      "action": "Flip",
+      "middle_frame": 1,
+      "joint": 0,
+      "fps": 60.0,
+      "reference_acceleration_m_s2": 39533.91188218742
+    },
+    {
+      "clip_sha256": "d862d825dc8f5329f0a87aa0d1480a72663418650efb304d3285e219cd735ed3",
+      "action": "Flip",
+      "middle_frame": 1,
+      "joint": 0,
+      "fps": 60.0,
+      "reference_acceleration_m_s2": 39533.89896456742
+    },
+    {
+      "clip_sha256": "346b9bd892b53449ff1e8512b06712008740b59d29de8d78d8bc04f5dd94523b",
+      "action": "Running",
+      "middle_frame": 142,
+      "joint": 1,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 31769.810269641574
+    },
+    {
+      "clip_sha256": "e1dcf711a93502e3a1152db494bd083415800efa397b97052b561f750a76eeb9",
+      "action": "Running",
+      "middle_frame": 142,
+      "joint": 1,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 31769.793766627725
+    },
+    {
+      "clip_sha256": "faddb6692694210b358b9adc49ba9ee6b27f26a6c3ffbf3d5798169d07c79258",
+      "action": "Running",
+      "middle_frame": 142,
+      "joint": 1,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 31769.791740992878
+    },
+    {
+      "clip_sha256": "8d26b1d1dafb4fe6ad538e143bc7bcef31f68bbaf3ecca7be9a59e3c40c21e76",
+      "action": "Running",
+      "middle_frame": 142,
+      "joint": 1,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 31769.78460883507
+    },
+    {
+      "clip_sha256": "d65279195cceaf5d45a76259c256e1dcb484199d893032dca90b86b39d0beff5",
+      "action": "Running",
+      "middle_frame": 156,
+      "joint": 2,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 30690.31751819817
+    },
+    {
+      "clip_sha256": "671a143eff3f24eb8b70fb6c6e6c527930d22e819178c2d6d668f1cdda68ba40",
+      "action": "Running",
+      "middle_frame": 156,
+      "joint": 2,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 30690.30809400676
+    },
+    {
+      "clip_sha256": "4ac99c6003914103bee11753c193837179676395152168ed75ca269d6d4990c3",
+      "action": "Running",
+      "middle_frame": 156,
+      "joint": 2,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 30690.302926177246
+    },
+    {
+      "clip_sha256": "7b9ae92b228ab95e49bb548eeea6224827bc558f62b3d11a856659f616e69739",
+      "action": "Running",
+      "middle_frame": 156,
+      "joint": 2,
+      "fps": 120.0,
+      "reference_acceleration_m_s2": 30690.294692571555
+    },
+    {
+      "clip_sha256": "d8b7f9f80ec32a00f756f4cfe49725a205968bf135c979d9fe43f4916e15f25e",
+      "action": "Axel",
+      "middle_frame": 2,
+      "joint": 6,
+      "fps": 60.0,
+      "reference_acceleration_m_s2": 5793.523814718918
+    }
+  ],
+  "thresholds": {
+    "reference_speed_p95": 4.181899565503035,
+    "reference_acceleration_p99": 144.9581347448441,
+    "input_speed_p99": 2.8462263807675914
+  },
+  "definitions": "Thresholds pool unique training frames/pairs; original 2D inputs; unfiltered native-time differences. Reversals include slow motion. Candidates are flags for visual review, NOT verified label noise. No targets removed, smoothed or downweighted.",
+  "split_manifest_sha256": "7b38d75d80fac4a42842090aca2258e9da3a7932697e395b558a4677183e9862",
+  "file_index_sha256": "52f57f8764fb2a4c826c75efd50bce9d7b7230a27aecb39042efa4686686750f"
+}

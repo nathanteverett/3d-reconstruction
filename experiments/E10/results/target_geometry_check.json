@@ -1,0 +1,50 @@
+{
+  "samples": [
+    {
+      "sample": "data/train_set/S1/Axel_10_cam_1.mp4",
+      "frames": 186,
+      "valid_targets": 2418,
+      "total_targets": 2418,
+      "rotation": false,
+      "hip_root_max_error_m": 0.0,
+      "exact_E01_geometry_match": true
+    },
+    {
+      "sample": "data/train_set/S3/Running_0_cam_1.mp4",
+      "frames": 153,
+      "valid_targets": 1989,
+      "total_targets": 1989,
+      "rotation": false,
+      "hip_root_max_error_m": 0.0,
+      "exact_E01_geometry_match": true
+    },
+    {
+      "sample": "data/train_set/S3/Running_0_cam_2.mp4",
+      "frames": 153,
+      "valid_targets": 1989,
+      "total_targets": 1989,
+      "rotation": true,
+      "hip_root_max_error_m": 0.0
+    },
+    {
+      "sample": "data/train_set/S5/Discus_10_cam_1.mp4",
+      "frames": 420,
+      "valid_targets": 5460,
+      "total_targets": 5460,
+      "rotation": false,
+      "hip_root_max_error_m": 0.0,
+      "exact_E01_geometry_match": true
+    },
+    {
+      "sample": "data/valid_set/S1/Axel_10_cam_1.mp4",
+      "frames": 207,
+      "valid_targets": 2691,
+      "total_targets": 2691,
+      "rotation": false,
+      "hip_root_max_error_m": 0.0,
+      "exact_E01_geometry_match": true
+    }
+  ],
+  "synthetic_rotation_and_missing_label_tests": "2 passed",
+  "scope": "Preparation-only: five inspected clips; no full-release validity claim."
+}

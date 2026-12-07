@@ -1,0 +1,6 @@
+{
+  "clip_frames": 207,
+  "all_four_conditions_seconds": 1.3914780000050087,
+  "projected_minutes_by_windows": 33.793824219458656,
+  "scope": "Warm cached input filtering plus frozen inference; no extraction/rendering."
+}

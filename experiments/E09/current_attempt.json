@@ -1,0 +1,13 @@
+{
+  "attempt": "cosine_restart",
+  "relative_path": "attempts/cosine_restart",
+  "status": "completed",
+  "run_id": "7201bd88",
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/7201bd88",
+  "pid": 49212,
+  "previous_attempt_run": "17d92bad",
+  "training_run_record": "attempts/cosine_restart/training_run.json",
+  "selected_epoch": 5,
+  "selected_model": "E08",
+  "results_artifact": "nathanteverett/3d-reconstruction/e09-cosine-continuation-results:v0"
+}

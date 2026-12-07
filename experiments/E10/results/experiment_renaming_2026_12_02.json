@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-02",
+  "old_experiment_id": "E10",
+  "experiment_id": "E02",
+  "status": "verified",
+  "runs": [
+    {
+      "id": "rjpi4jwo",
+      "old_name": "E10-full-set-preflight",
+      "name": "E02-full-set-preflight",
+      "group": "E02"
+    },
+    {
+      "id": "dbhud5u9",
+      "old_name": "E10-Modal-L4-frontend",
+      "name": "E02-Modal-L4-frontend",
+      "group": "E02"
+    },
+    {
+      "id": "2kyliu31",
+      "old_name": "E10-full-release-frozen-2D-extraction",
+      "name": "E02-full-release-frozen-2D-extraction",
+      "group": "E02"
+    },
+    {
+      "id": "agabc0il",
+      "old_name": "E10-overnight-check",
+      "name": "E02-overnight-check",
+      "group": "E02"
+    },
+    {
+      "id": "82xsm3iw",
+      "old_name": "E10-overnight-progress",
+      "name": "E02-overnight-progress",
+      "group": "E02"
+    },
+    {
+      "id": "ptgtmmdc",
+      "old_name": "E10-Mac-training-preparation-pilot",
+      "name": "E02-Mac-training-preparation-pilot",
+      "group": "E02"
+    },
+    {
+      "id": "lwrq7nux",
+      "old_name": "E10-overnight-extraction",
+      "name": "E02-overnight-extraction",
+      "group": "E02"
+    },
+    {
+      "id": "1ne3fcz2",
+      "old_name": "E10-failure-review-and-download-retry",
+      "name": "E02-failure-review-and-download-retry",
+      "group": "E02"
+    },
+    {
+      "id": "r1agmygg",
+      "old_name": "E10-local-failure-retry",
+      "name": "E02-local-failure-retry",
+      "group": "E02"
+    },
+    {
+      "id": "ndafqhn8",
+      "old_name": "E10-local-crop-interpolation-review",
+      "name": "E02-local-crop-interpolation-review",
+      "group": "E02"
+    },
+    {
+      "id": "ba9b8d61",
+      "old_name": "Full-data baseline \u2014 run 1 (E10)",
+      "name": "E02 \u2014 Full-data baseline \u2014 run 1",
+      "group": "E02"
+    }
+  ],
+  "configuration_and_metrics_modified": false,
+  "existing_artifact_names_preserved": true,
+  "run_count": 11,
+  "same_run_ids_verified": true,
+  "run_configurations_unchanged": true
+}

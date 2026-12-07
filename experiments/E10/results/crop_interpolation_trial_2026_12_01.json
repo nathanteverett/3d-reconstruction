@@ -1,0 +1,196 @@
+{
+  "status": "completed_review_pending",
+  "config": {
+    "device": "mps",
+    "batch_size": 8,
+    "precision": "float32",
+    "cpu_threads": 4,
+    "cpu_preprocessing_workers": 4,
+    "max_gap_frames": 8,
+    "interpolation": "linear_xyxy_between_immediate_observed_endpoints",
+    "extrapolation": false,
+    "joint_coordinate_interpolation": false,
+    "detector_rerun": false,
+    "detector_threshold_unchanged": 0.3,
+    "frontend": {
+      "person_model": {
+        "name": "PekingU/rtdetr_r50vd_coco_o365",
+        "revision": "457857cec8ac28ddede40ecee9eed2beca321af8"
+      },
+      "pose_model": {
+        "name": "usyd-community/vitpose-base-simple",
+        "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45"
+      }
+    },
+    "training_data_changed": false,
+    "cuda_cache_changed": false,
+    "training_started": false,
+    "status": "review_only_not_adopted",
+    "runtime_limit_seconds": 600,
+    "source_sha256": {
+      "try_crop_interpolation.py": "2de0f4025c8b88cf30e3fefedeb0d8d3efc19b2c1ce32b75e50e42b1ff211a56",
+      "crop_box_interpolation.py": "c53e0dec30d5ea265131813d715812dfb5e92c48e27653b85f256a4399b8960a",
+      "preprocess_parallel.py": "4f5e1b413793c111253c28d1fd797d29ae0a2074d10c56dd02652ffa70fa132a"
+    }
+  },
+  "clips": [
+    {
+      "video": "data/test_set/S1/Toeloop_9_cam_6.mp4",
+      "frames": 210,
+      "interpolated_frames": 1,
+      "gaps": [
+        {
+          "first": 159,
+          "last": 159,
+          "left": 158,
+          "right": 160,
+          "frames": 1
+        }
+      ],
+      "observed_boxes_preserved": true,
+      "all_predicted_coordinates_finite": true,
+      "elapsed_seconds": 10.546075167017989,
+      "recovered_body_score_mean": 0.8417630195617676,
+      "recovered_body_score_min": 0.6670046448707581,
+      "score_note": "Pose heatmap scores are not calibrated correctness probabilities."
+    },
+    {
+      "video": "data/train_set/S1/Loop_10_cam_2.mp4",
+      "frames": 195,
+      "interpolated_frames": 8,
+      "gaps": [
+        {
+          "first": 113,
+          "last": 120,
+          "left": 112,
+          "right": 121,
+          "frames": 8
+        }
+      ],
+      "observed_boxes_preserved": true,
+      "all_predicted_coordinates_finite": true,
+      "elapsed_seconds": 8.847900749999098,
+      "recovered_body_score_mean": 0.7933154702186584,
+      "recovered_body_score_min": 0.20780478417873383,
+      "score_note": "Pose heatmap scores are not calibrated correctness probabilities."
+    },
+    {
+      "video": "data/train_set/S1/Loop_10_cam_3.mp4",
+      "frames": 226,
+      "interpolated_frames": 3,
+      "gaps": [
+        {
+          "first": 140,
+          "last": 142,
+          "left": 139,
+          "right": 143,
+          "frames": 3
+        }
+      ],
+      "observed_boxes_preserved": true,
+      "all_predicted_coordinates_finite": true,
+      "elapsed_seconds": 9.78648583299946,
+      "recovered_body_score_mean": 0.6109582185745239,
+      "recovered_body_score_min": 0.2073538601398468,
+      "score_note": "Pose heatmap scores are not calibrated correctness probabilities."
+    },
+    {
+      "video": "data/train_set/S1/Loop_10_cam_4.mp4",
+      "frames": 129,
+      "interpolated_frames": 3,
+      "gaps": [
+        {
+          "first": 58,
+          "last": 60,
+          "left": 57,
+          "right": 61,
+          "frames": 3
+        }
+      ],
+      "observed_boxes_preserved": true,
+      "all_predicted_coordinates_finite": true,
+      "elapsed_seconds": 5.353853416978382,
+      "recovered_body_score_mean": 0.6963837146759033,
+      "recovered_body_score_min": 0.27085962891578674,
+      "score_note": "Pose heatmap scores are not calibrated correctness probabilities."
+    },
+    {
+      "video": "data/train_set/S1/Toeloop_2_cam_2.mp4",
+      "frames": 261,
+      "interpolated_frames": 2,
+      "gaps": [
+        {
+          "first": 127,
+          "last": 127,
+          "left": 126,
+          "right": 128,
+          "frames": 1
+        },
+        {
+          "first": 132,
+          "last": 132,
+          "left": 131,
+          "right": 133,
+          "frames": 1
+        }
+      ],
+      "observed_boxes_preserved": true,
+      "all_predicted_coordinates_finite": true,
+      "elapsed_seconds": 11.011818875005702,
+      "recovered_body_score_mean": 0.8410272002220154,
+      "recovered_body_score_min": 0.5209516286849976,
+      "score_note": "Pose heatmap scores are not calibrated correctness probabilities."
+    },
+    {
+      "video": "data/train_set/S1/Toeloop_4_cam_11.mp4",
+      "frames": 235,
+      "interpolated_frames": 5,
+      "gaps": [
+        {
+          "first": 87,
+          "last": 87,
+          "left": 86,
+          "right": 88,
+          "frames": 1
+        },
+        {
+          "first": 89,
+          "last": 92,
+          "left": 88,
+          "right": 93,
+          "frames": 4
+        }
+      ],
+      "observed_boxes_preserved": true,
+      "all_predicted_coordinates_finite": true,
+      "elapsed_seconds": 10.988214875018457,
+      "recovered_body_score_mean": 0.6762920618057251,
+      "recovered_body_score_min": 0.23673325777053833,
+      "score_note": "Pose heatmap scores are not calibrated correctness probabilities."
+    },
+    {
+      "video": "data/valid_set/S1/Flip_4_cam_2.mp4",
+      "frames": 237,
+      "interpolated_frames": 2,
+      "gaps": [
+        {
+          "first": 222,
+          "last": 223,
+          "left": 221,
+          "right": 224,
+          "frames": 2
+        }
+      ],
+      "observed_boxes_preserved": true,
+      "all_predicted_coordinates_finite": true,
+      "elapsed_seconds": 11.494902125006774,
+      "recovered_body_score_mean": 0.7482489943504333,
+      "recovered_body_score_min": 0.3992987275123596,
+      "score_note": "Pose heatmap scores are not calibrated correctness probabilities."
+    }
+  ],
+  "elapsed_seconds": 68.50447241601069,
+  "total_pose_frames": 1493,
+  "total_interpolated_frames": 24,
+  "total_gaps": 9
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Six deliberately selected validation clips, 1326 frames; not a full-validation result.",
+  "validation_clips": 6,
+  "frames": 1326,
+  "conditions": {
+    "control": {
+      "coordinate_rmse_mm": 63.37671138122589,
+      "velocity_coordinate_rmse_mm_s": 835.8931039908786,
+      "mean_joint_error_mm": 79.94531144013652,
+      "p95_joint_error_mm": 206.13826804993923,
+      "clips_with_lower_position_rmse": 0,
+      "valid_coordinates": 51714,
+      "valid_joint_pairs": 17160
+    },
+    "kalman": {
+      "coordinate_rmse_mm": 66.96023433845858,
+      "velocity_coordinate_rmse_mm_s": 845.255040006014,
+      "mean_joint_error_mm": 84.20423178319727,
+      "p95_joint_error_mm": 214.16389691812134,
+      "clips_with_lower_position_rmse": 0,
+      "valid_coordinates": 51714,
+      "valid_joint_pairs": 17160
+    },
+    "gate": {
+      "coordinate_rmse_mm": 63.41832320763696,
+      "velocity_coordinate_rmse_mm_s": 820.3782155627423,
+      "mean_joint_error_mm": 80.2527335647524,
+      "p95_joint_error_mm": 207.18074366773195,
+      "clips_with_lower_position_rmse": 1,
+      "valid_coordinates": 51714,
+      "valid_joint_pairs": 17160
+    },
+    "both": {
+      "coordinate_rmse_mm": 65.44043779271685,
+      "velocity_coordinate_rmse_mm_s": 815.7195026979119,
+      "mean_joint_error_mm": 83.48328726949919,
+      "p95_joint_error_mm": 211.68079524510708,
+      "clips_with_lower_position_rmse": 1,
+      "valid_coordinates": 51714,
+      "valid_joint_pairs": 17160
+    }
+  }
+}

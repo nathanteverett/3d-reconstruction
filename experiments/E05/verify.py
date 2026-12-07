@@ -1,0 +1,53 @@
+"""Mac integration check on training clips; no held-out data or persistent weights."""
+import tempfile
+from pathlib import Path
+import numpy as np
+import torch
+from train import HERE,BASE,CONTROL,read,save,provenance,new_model,new_optimizer,update,make_batch
+from data import read_manifest,ClipCache,EpochWindows
+from inputs import OcclusionCache
+from epoch_evaluation import evaluate
+from training_ops import evaluate as old_evaluate
+from checkpointing import save_checkpoint,restore_checkpoint
+
+
+def main():
+    torch.set_num_threads(4)
+    cfg=read(HERE/'config.json');identity=provenance(cfg)
+    records=read_manifest(BASE/'cache/clip_manifest.json','train_set')
+    cache=ClipCache(BASE/'cache/full_local',records,cfg['context'],capacity=64)
+    cache.occlusions=OcclusionCache(CONTROL/'cache',records,BASE/'cache/full_local')
+    pilot=[]
+    for r in records:
+        if not any(p['action']==r['action'] for p in pilot):pilot.append(r)
+        if len(pilot)==3:break
+    control=new_model(cfg)
+    control.load_state_dict(torch.load(CONTROL/'runs/2a69d9a3/best.pt',map_location='cpu',weights_only=False)['model'])
+    old=old_evaluate(control,cache,pilot,32,'mps')
+    new=evaluate(control,cache,pilot,32,'mps',thresholds=cfg['diagnostic_thresholds'])
+    difference=abs(old['coordinate_rmse_mm']-new['coordinate_rmse_mm'])
+    if difference>1e-6:raise ValueError('Evaluator changes position metric')
+    if abs(new['coordinate_rmse_mm']-new['temporal']['position_mm']['coordinate_rmse'])>1e-6:raise ValueError('Temporal scorer changes position metric')
+    del control;torch.mps.empty_cache()
+    model=new_model(cfg);optimizer=new_optimizer(model,cfg)
+    windows=EpochWindows(records,cfg['context'],cfg['seed']);order=windows.order(0)
+    first=make_batch(cache,windows,order[:32],0,cfg)[0];second=make_batch(cache,windows,order[32:64],0,cfg)[0]
+    update(model,optimizer,first,cfg)
+    with tempfile.TemporaryDirectory() as d:
+        path=Path(d)/'checkpoint.pt'
+        save_checkpoint(path,model,optimizer,{'update':1,'next_window':32},cfg,'mps',identity)
+        expected=update(model,optimizer,second,cfg)
+        restored=new_model(cfg);opt=new_optimizer(restored,cfg)
+        state=restore_checkpoint(path,restored,opt,cfg,'mps',identity)
+        actual=update(restored,opt,second,cfg)
+        np.testing.assert_allclose(actual,expected,rtol=0,atol=0)
+        for p,q in zip(model.parameters(),restored.parameters()):torch.testing.assert_close(p,q,rtol=0,atol=0)
+    result={'training_clips':len(pilot),'validation_used':False,'test_used':False,
+        'old_vs_new_position_rmse_difference_mm':difference,'new_temporal_metrics':new['temporal'],
+        'checkpoint_optimizer_next_update_exact_match':True,'restored_next_window':state['next_window'],
+        'model_parameters':sum(p.numel() for p in model.parameters()),'weights_discarded':True,'provenance':identity}
+    save(HERE/'results/integration_verification.json',result)
+    print({'position_metric_difference_mm':difference,'checkpoint_resume_exact':True,'parameters':result['model_parameters']},flush=True)
+
+
+if __name__=='__main__':main()

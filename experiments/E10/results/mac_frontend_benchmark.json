@@ -1,0 +1,40 @@
+{
+  "device": "mps",
+  "frozen_frontend": {
+    "person_model": {
+      "name": "PekingU/rtdetr_r50vd_coco_o365",
+      "revision": "457857cec8ac28ddede40ecee9eed2beca321af8"
+    },
+    "pose_model": {
+      "name": "usyd-community/vitpose-base-simple",
+      "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45"
+    }
+  },
+  "measurements": [
+    {
+      "batch_size": 1,
+      "timed_frames": 4,
+      "seconds_per_frame": 0.32257835450582206,
+      "frames_per_second": 3.1000220133553675,
+      "sampled_driver_mb": 1644.87168,
+      "hours_per_million_frames": 89.60509847383946
+    },
+    {
+      "batch_size": 4,
+      "timed_frames": 16,
+      "seconds_per_frame": 0.3312746223764407,
+      "frames_per_second": 3.0186435436145778,
+      "sampled_driver_mb": 2719.66208,
+      "hours_per_million_frames": 92.02072843790019
+    },
+    {
+      "batch_size": 8,
+      "timed_frames": 32,
+      "seconds_per_frame": 0.2909502057491409,
+      "frames_per_second": 3.4370142390007667,
+      "sampled_driver_mb": 3793.403904,
+      "hours_per_million_frames": 80.81950159698357
+    }
+  ],
+  "scope": "Same image-only detection/crop/pose path; excludes video decoding, downloads, and training. One cached skating view, four measured batches per size, float32."
+}

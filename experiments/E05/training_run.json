@@ -1,0 +1,10 @@
+{
+  "id": "7454f0c0",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/7454f0c0",
+  "pid": 75375,
+  "status": "completed",
+  "config_sha256": "7aa4bf51180e07fdb4f3000f784ab35117d6954ddc2c3e445628e7510aacef43",
+  "input_artifact": "nathanteverett/3d-reconstruction/e05-velocity-inputs:v0",
+  "results_artifact": "nathanteverett/3d-reconstruction/e05-velocity-results:v0",
+  "updates": 98355
+}

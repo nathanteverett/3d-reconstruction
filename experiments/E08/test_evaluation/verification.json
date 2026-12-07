@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "training_clips": 3,
+  "test_inference": false,
+  "metric_equivalence": true,
+  "resume_without_new_inference": true,
+  "corrupt_cache_rejected": true,
+  "source_sha256": {
+    "experiments/E08/test_evaluation/PLAN.md": "33bedd70ae7da9bd91f724f86a08610c3e906370c8c2d0a4bdf572e5bab03142",
+    "experiments/E08/test_evaluation/evaluate.py": "2acd6e1fd1eeb8069cda9b4ad71812cf4e829154ee0c755bb608cafbf5ec4eb8",
+    "experiments/E08/test_evaluation/verify.py": "bc80b214abf68193e4462fc6054f67afd6bb91eddb8df7e1605cc1fe962bd879",
+    "experiments/E08/config.json": "f7655eccda7b6f428eb972cde5b7f35cc52187bb2d3ad1e4f44e983b8172aab0",
+    "experiments/E08/alternating_model.py": "e12e2fd18c07ae97a1b3047e703d31d577eef5935b119d1ee8130c7b80ec5955",
+    "experiments/E08/evaluate_final.py": "c4e019ba4d36daba62ea687ae9c33eacbdd641c8e301df7202d1f22173c8a54c",
+    "experiments/E08/diagnostics.py": "981b1da0baa47e4310d31fe776b1831d3c3825c2c0f95091c584a227d39638e4",
+    "experiments/E08/epoch_evaluation.py": "96673a5469778b7a199d7861dcc971588fbc09e2c6ed4adf689ff0395994c4e6",
+    "experiments/E08/protocol.py": "88407c301b79a8f9d1d2cc2e8799e6d7b9b0170cb20d9f99e333a0bade540478",
+    "experiments/E04/occlusion.py": "8b5f10eaa86544336d370ec3da54a9bdc73e7ffb4ff1e231d6a0024a2cce8e2d",
+    "experiments/E02/data.py": "2e51696dd5dac479fbc4ff9fa6b6a274ddeffd5836ad0185f8171bd1bc3c3dd5",
+    "experiments/E02/training_ops.py": "1a59e06941ff47c83299f6c46cddeeb7c71829e03d202fcc6c46aa1998f23c37",
+    "src/reconstruction/model.py": "463f90d36b8583c60971dc876935ed376fc4401afcaab667cb2b75c5b34bc929"
+  }
+}

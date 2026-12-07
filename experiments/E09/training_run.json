@@ -1,0 +1,9 @@
+{
+  "id": "17d92bad",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/17d92bad",
+  "pid": 47155,
+  "status": "interrupted_checkpoint_saved",
+  "config_sha256": "461a8c002187389ad55f9fab56b034da11b6b86f4d39a51b9ac452c858c43c88",
+  "input_artifact": "nathanteverett/3d-reconstruction/e09-continuation-inputs:v0",
+  "updates": 76244
+}

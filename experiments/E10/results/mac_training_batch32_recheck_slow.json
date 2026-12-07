@@ -1,0 +1,38 @@
+{
+  "hardware": "macOS-26.6.2-arm64-arm-64bit",
+  "device": "mps",
+  "torch_version": "2.15.0",
+  "batch_size": 32,
+  "training_windows": 629464,
+  "updates_per_epoch": 19671,
+  "timed_updates": 20,
+  "mean_step_seconds": 0.4491596813473734,
+  "windows_per_second": 71.24415064149909,
+  "training_minutes_per_epoch": 147.25700152973639,
+  "validation_minutes_per_epoch": 16.234103286645897,
+  "projected_total_hours_including_final_test": 13.880726737615095,
+  "projected_total_hours_with_20_percent_margin": 16.65687208513811,
+  "sampled_driver_memory_MB": 1164.65664,
+  "recommended_GPU_working_set_GiB": 11.840011596679688,
+  "resident_training_arrays_MB": 228.709,
+  "weights_discarded": true,
+  "training_started": false,
+  "limitations": [
+    "Short timing; sustained thermal load and other apps can change throughput.",
+    "Memory sampled after updates, not a measured within-update peak.",
+    "Evaluation extrapolated from three training views; includes stitching and metrics."
+  ],
+  "provenance": {
+    "source_sha256": {
+      "experiments/E10/train.py": "db853cd12c33cfc1d409a10d370918a80cb1a80ac3f50cc70d2d65fc0b13e179",
+      "experiments/E10/data.py": "2e51696dd5dac479fbc4ff9fa6b6a274ddeffd5836ad0185f8171bd1bc3c3dd5",
+      "experiments/E10/training_ops.py": "1a59e06941ff47c83299f6c46cddeeb7c71829e03d202fcc6c46aa1998f23c37",
+      "experiments/E10/checkpointing.py": "35268aee4cdfc9ee16bf04eaad73780890417799ed917468f92d07b775b673fc",
+      "src/reconstruction/model.py": "463f90d36b8583c60971dc876935ed376fc4401afcaab667cb2b75c5b34bc929"
+    },
+    "prepared_contract_sha256": "8ae345a34404d20bf43837bce7cb6df2113dd1bebfa89f9cd111fcfd3ebc44a8",
+    "file_index_sha256": "52f57f8764fb2a4c826c75efd50bce9d7b7230a27aecb39042efa4686686750f",
+    "split_manifest_sha256": "7b38d75d80fac4a42842090aca2258e9da3a7932697e395b558a4677183e9862"
+  },
+  "config_sha256": "cb92183dd383304dcd2f380181c35566e39fe85c6bc0bb47b29af84f42633ed1"
+}

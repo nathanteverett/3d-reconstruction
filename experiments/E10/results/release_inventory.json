@@ -1,0 +1,39 @@
+{
+  "metadata_sha256": "d4d385adb7b098ab69d5b100c3a531b0119c4c5a9d8ada825808cbe964b77c45",
+  "partitions": {
+    "test_set": {
+      "camera_views": 1144,
+      "frames_from_metadata": 279748,
+      "full_windows_T27": 250004,
+      "video_bytes": 7657100784,
+      "rotated_views": 37,
+      "shorter_than_context": 0,
+      "filename_groups": 130
+    },
+    "train_set": {
+      "camera_views": 2856,
+      "frames_from_metadata": 703720,
+      "full_windows_T27": 629464,
+      "video_bytes": 20024668518,
+      "rotated_views": 159,
+      "shorter_than_context": 0,
+      "filename_groups": 374
+    },
+    "valid_set": {
+      "camera_views": 1154,
+      "frames_from_metadata": 293753,
+      "full_windows_T27": 263749,
+      "video_bytes": 7914207891,
+      "rotated_views": 37,
+      "shorter_than_context": 0,
+      "filename_groups": 131
+    }
+  },
+  "total_camera_views": 5154,
+  "total_frames_from_metadata": 1277221,
+  "missing_mapping_names": [],
+  "raw_size_crc_fingerprints_crossing_partitions": 0,
+  "verification_scope": "All metadata and ZIP inventory; decoded video lengths, target validity, content overlap, and persistent athlete identity still require checks. CRC/size is only an exact-file screen.",
+  "gpu_benchmark_done": false,
+  "cloud_spend_usd": 0
+}

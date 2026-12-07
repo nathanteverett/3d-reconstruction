@@ -1,0 +1,56 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "results": {
+    "skating": {
+      "device": "cuda",
+      "frozen_frontend": {
+        "person_model": {
+          "name": "PekingU/rtdetr_r50vd_coco_o365",
+          "revision": "457857cec8ac28ddede40ecee9eed2beca321af8"
+        },
+        "pose_model": {
+          "name": "usyd-community/vitpose-base-simple",
+          "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45"
+        }
+      },
+      "measurements": [
+        {
+          "batch_size": 8,
+          "timed_frames": 64,
+          "seconds_per_frame": 0.08481998646875,
+          "frames_per_second": 11.789674127906485,
+          "sampled_memory_mb": 2610.95424,
+          "hours_per_million_frames": 23.561107352430554,
+          "stage_seconds_per_frame": {
+            "detector_preprocessing_and_transfer": 0.03146353067187496,
+            "person_detector_forward": 0.029789998593750033,
+            "detector_postprocessing_and_box_selection": 0.0006282572968749345,
+            "pose_preprocessing_and_transfer": 0.016883700375000033,
+            "pose_forward": 0.0037187926250000225,
+            "pose_cpu_postprocessing_and_transfer": 0.0023338423437500033
+          }
+        }
+      ],
+      "video": "/inputs/skating.mp4",
+      "torch_version": "2.15.0+cu132",
+      "gpu_name": "NVIDIA L4",
+      "cuda_version": "13.2",
+      "synchronized_stage_profiling": true,
+      "memory_definition": "Sampled driver allocation on MPS; sampled reserved allocator memory on CUDA; not peak.",
+      "scope": "Same image-only detection/crop/pose path; excludes video decoding, downloads, and training. One supplied view, 8 measured batches per size, float32."
+    }
+  },
+  "function_elapsed_seconds": 22.752720128,
+  "profile_stages": true,
+  "training_started": false,
+  "gpu_request": "L4",
+  "configured_compute_usd_per_hour": 1.115712,
+  "modal_app_id": "ap-RyzGh95aqnygTmTc6KIUDZ",
+  "source_sha256": {
+    "experiments/E10/modal_cost_check.py": "94913497bfff3e878e761e550b325463f0c2ac0a4083fdde45df55f1090ffd03",
+    "experiments/E10/modal_frontend.py": "a0f7a7dd33a44dd4dd40400b8693abdeb99b3d70662f885f297d679b4c39f35e",
+    "experiments/E10/benchmark_frontend.py": "6e352e2c49c2cf83f1bc358991676f4a42eb670dea8957c0b85dc96c9424a54c",
+    "experiments/E10/download_benchmark_inputs.py": "5b26a8e1ddffe2f623a07ee439059613e669b4264344ff12709d69bc5d0d85b2"
+  },
+  "function_compute_cost_estimate_usd": 0.00705152302206976
+}

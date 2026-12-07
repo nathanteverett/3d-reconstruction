@@ -1,0 +1,30 @@
+{
+  "status": "review_pending_not_merged",
+  "elapsed_seconds": 68.50447241601069,
+  "clips": 7,
+  "all_pose_frames": 1493,
+  "repaired_frames": 24,
+  "gaps": 9,
+  "observed_boxes_preserved": 1469,
+  "interpolation_tests_passed": 3,
+  "all_output_hashes_verified": true,
+  "training_manifest_unchanged": true,
+  "training_started": false,
+  "cloud_compute_used": false,
+  "visual_review": {
+    "all_24_repaired_frames_viewed": true,
+    "overview_selection": "midpoint of each gap",
+    "findings": [
+      "Interpolated boxes keep the athlete in view in the inspected repaired frames.",
+      "The eight-frame Loop_10_cam_2 gap has visually plausible continuity.",
+      "Loop_10_cam_3 and cam_4 show apparent side-assignment flips and misplaced limbs.",
+      "Toeloop_4_cam_11 shows conspicuous limb-placement errors, including in adjacent observed-box frames."
+    ],
+    "limits": [
+      "Visual inspection only; no ground-truth error assessment.",
+      "Finite outputs and pose heatmap scores do not certify correct poses.",
+      "Errors visible in adjacent observed-box frames are not established to be caused by interpolation."
+    ]
+  },
+  "decision": "No recovered inputs added to training; general fallback policy and MPS/CUDA cache combination remain unapproved."
+}

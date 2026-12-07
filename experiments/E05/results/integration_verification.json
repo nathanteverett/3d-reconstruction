@@ -1,0 +1,441 @@
+{
+  "training_clips": 3,
+  "validation_used": false,
+  "test_used": false,
+  "old_vs_new_position_rmse_difference_mm": 0.0,
+  "new_temporal_metrics": {
+    "position_mm": {
+      "observations": 9802,
+      "coordinate_rmse": 19.79044851687406,
+      "mean_joint_error": 28.140344037770753,
+      "joint_error_sd": 19.57310897463733,
+      "p95": 62.4777963189661,
+      "p99": 97.83968485112247
+    },
+    "velocity_mm_s": {
+      "observations": 9763,
+      "coordinate_rmse": 582.1852518598727,
+      "mean_joint_error": 608.9426229302926,
+      "joint_error_sd": 803.7461567113126,
+      "p95": 1736.8360294106965,
+      "p99": 3490.815041259458
+    },
+    "acceleration_mm_s2": {
+      "observations": 9724,
+      "coordinate_rmse": 49375.89192166267,
+      "mean_joint_error": 44388.049420374606,
+      "joint_error_sd": 73100.18589465774,
+      "p95": 138385.20890738242,
+      "p99": 290814.1293602815
+    },
+    "high_input_jump/velocity_mm_s": {
+      "observations": 223,
+      "coordinate_rmse": 1512.6762311725588,
+      "mean_joint_error": 2184.8035506187925,
+      "joint_error_sd": 1446.0987470663151,
+      "p95": 4300.009571983022,
+      "p99": 5991.086190864865
+    },
+    "high_input_jump/position_mm": {
+      "observations": 384,
+      "coordinate_rmse": 32.14401859722233,
+      "mean_joint_error": 45.72917875151052,
+      "joint_error_sd": 31.75777078839325,
+      "p95": 106.62289980086348,
+      "p99": 156.32472546221152
+    },
+    "fast_reference_motion/velocity_mm_s": {
+      "observations": 1051,
+      "coordinate_rmse": 1371.318305963675,
+      "mean_joint_error": 1594.494249987012,
+      "joint_error_sd": 1760.4345416889562,
+      "p95": 4115.47034275238,
+      "p99": 9874.090871230277
+    },
+    "fast_reference_motion/position_mm": {
+      "observations": 1177,
+      "coordinate_rmse": 29.200130960967194,
+      "mean_joint_error": 40.33955800398193,
+      "joint_error_sd": 30.506769813539453,
+      "p95": 98.10451985463592,
+      "p99": 167.25192010570478
+    },
+    "speed_bias_mm_s": {
+      "observations": 9763,
+      "mean": -9.203456630682195
+    },
+    "fast_speed_bias_mm_s": {
+      "observations": 1051,
+      "mean": -405.02987479803653
+    },
+    "fast_peak_diagnostic": {
+      "observations": 28,
+      "mean_signed_offset_s": 0.0023809523809523807,
+      "mean_absolute_offset_s": 0.03333333333333335,
+      "median_local_peak_speed_ratio": 0.995264437322312,
+      "search_radius_frames": 3,
+      "definition": "One maximum reference-speed event per joint/clip above train P95; nearby predicted maximum within +/-3 frames. Diagnostic only; periodic/multiple peaks can be ambiguous."
+    },
+    "coverage": {
+      "valid_joints": 9802,
+      "valid_pairs": 9763,
+      "valid_triples": 9724
+    },
+    "per_joint": {
+      "position_mm": {
+        "0": {
+          "observations": 754,
+          "coordinate_rmse": 15.838668677994754,
+          "mean_joint_error": 23.838613177511693,
+          "joint_error_sd": 13.576111307986617,
+          "p95": 50.99714277555254,
+          "p99": 71.96666468645306
+        },
+        "1": {
+          "observations": 754,
+          "coordinate_rmse": 17.029555323132232,
+          "mean_joint_error": 25.60934719207095,
+          "joint_error_sd": 14.634841984347894,
+          "p95": 53.03156707530714,
+          "p99": 74.35093208872395
+        },
+        "2": {
+          "observations": 754,
+          "coordinate_rmse": 16.728399459278894,
+          "mean_joint_error": 25.36019708177388,
+          "joint_error_sd": 14.01350953120576,
+          "p95": 50.857237328301764,
+          "p99": 74.93366946596416
+        },
+        "3": {
+          "observations": 754,
+          "coordinate_rmse": 23.33831285849372,
+          "mean_joint_error": 33.7979060157376,
+          "joint_error_sd": 22.175033037047935,
+          "p95": 69.11847526062098,
+          "p99": 125.71576837986758
+        },
+        "4": {
+          "observations": 754,
+          "coordinate_rmse": 18.145264145259603,
+          "mean_joint_error": 26.707298467123376,
+          "joint_error_sd": 16.567197750124215,
+          "p95": 56.834502686242644,
+          "p99": 90.59416934531318
+        },
+        "5": {
+          "observations": 754,
+          "coordinate_rmse": 29.09475323453655,
+          "mean_joint_error": 41.23541063748153,
+          "joint_error_sd": 28.96817058245137,
+          "p95": 86.18421829795969,
+          "p99": 160.89138679930682
+        },
+        "6": {
+          "observations": 754,
+          "coordinate_rmse": 25.994871227431116,
+          "mean_joint_error": 37.77689759997476,
+          "joint_error_sd": 24.49706100970481,
+          "p95": 75.71468546183272,
+          "p99": 146.94987844314974
+        },
+        "7": {
+          "observations": 754,
+          "coordinate_rmse": 9.37109722107076,
+          "mean_joint_error": 13.979087128316362,
+          "joint_error_sd": 8.24848546335751,
+          "p95": 30.366524255134532,
+          "p99": 41.77113779258391
+        },
+        "8": {
+          "observations": 754,
+          "coordinate_rmse": 9.742510778363311,
+          "mean_joint_error": 14.52248880253924,
+          "joint_error_sd": 8.593420028120253,
+          "p95": 31.95017503937639,
+          "p99": 38.61734549364937
+        },
+        "9": {
+          "observations": 754,
+          "coordinate_rmse": 17.559494162996383,
+          "mean_joint_error": 26.899743036189435,
+          "joint_error_sd": 14.191945968326207,
+          "p95": 46.09324462860317,
+          "p99": 68.90558349191429
+        },
+        "10": {
+          "observations": 754,
+          "coordinate_rmse": 19.246461780141377,
+          "mean_joint_error": 28.780813265823845,
+          "joint_error_sd": 16.820929252603914,
+          "p95": 63.502613430406846,
+          "p99": 84.29314869462493
+        },
+        "11": {
+          "observations": 754,
+          "coordinate_rmse": 22.15549363529681,
+          "mean_joint_error": 33.741289900987454,
+          "joint_error_sd": 18.27903308407079,
+          "p95": 73.42090523972138,
+          "p99": 91.04649345127534
+        },
+        "12": {
+          "observations": 754,
+          "coordinate_rmse": 22.855373464466773,
+          "mean_joint_error": 33.57538018548966,
+          "joint_error_sd": 20.971364619418182,
+          "p95": 74.29327501674845,
+          "p99": 117.55066209081033
+        }
+      },
+      "velocity_mm_s": {
+        "0": {
+          "observations": 751,
+          "coordinate_rmse": 252.8215617611355,
+          "mean_joint_error": 365.6282330329983,
+          "joint_error_sd": 240.9817866212848,
+          "p95": 843.8003400081202,
+          "p99": 1137.0181355834357
+        },
+        "1": {
+          "observations": 751,
+          "coordinate_rmse": 381.77981311830086,
+          "mean_joint_error": 491.9116037650737,
+          "joint_error_sd": 441.91679216251475,
+          "p95": 1225.8993172526405,
+          "p99": 2368.9072973452703
+        },
+        "2": {
+          "observations": 751,
+          "coordinate_rmse": 305.8509963686101,
+          "mean_joint_error": 422.3408924586555,
+          "joint_error_sd": 319.78534440502585,
+          "p95": 1054.638948675173,
+          "p99": 1704.4500182693978
+        },
+        "3": {
+          "observations": 751,
+          "coordinate_rmse": 816.2328818119431,
+          "mean_joint_error": 879.0504651924228,
+          "joint_error_sd": 1107.2391935341132,
+          "p95": 2491.5087747159405,
+          "p99": 5459.156832845871
+        },
+        "4": {
+          "observations": 751,
+          "coordinate_rmse": 495.6546576684298,
+          "mean_joint_error": 667.1189919393577,
+          "joint_error_sd": 540.3451393313725,
+          "p95": 1704.8129004158045,
+          "p99": 2663.9548093278718
+        },
+        "5": {
+          "observations": 751,
+          "coordinate_rmse": 1273.703445389772,
+          "mean_joint_error": 1245.759272974967,
+          "joint_error_sd": 1820.7265676619895,
+          "p95": 3679.054385849804,
+          "p99": 9522.48230286451
+        },
+        "6": {
+          "observations": 751,
+          "coordinate_rmse": 794.7867115751167,
+          "mean_joint_error": 990.17057131069,
+          "joint_error_sd": 956.3576686571948,
+          "p95": 2952.833112692346,
+          "p99": 4006.9905525810473
+        },
+        "7": {
+          "observations": 751,
+          "coordinate_rmse": 154.95845806574047,
+          "mean_joint_error": 206.72261123605136,
+          "joint_error_sd": 171.17865866422687,
+          "p95": 551.9895509805581,
+          "p99": 815.0979818726444
+        },
+        "8": {
+          "observations": 751,
+          "coordinate_rmse": 160.15549089377032,
+          "mean_joint_error": 214.9365365760085,
+          "joint_error_sd": 175.3614240218863,
+          "p95": 565.2624623702583,
+          "p99": 769.9541690817721
+        },
+        "9": {
+          "observations": 751,
+          "coordinate_rmse": 374.8686774021502,
+          "mean_joint_error": 516.4714789048633,
+          "joint_error_sd": 393.49305885813965,
+          "p95": 1298.2494012840532,
+          "p99": 1773.05731924271
+        },
+        "10": {
+          "observations": 751,
+          "coordinate_rmse": 361.5643904918628,
+          "mean_joint_error": 488.5420370643274,
+          "joint_error_sd": 391.8074826190715,
+          "p95": 1203.3495443074498,
+          "p99": 2037.4890498510958
+        },
+        "11": {
+          "observations": 751,
+          "coordinate_rmse": 579.6016279565483,
+          "mean_joint_error": 747.9358437949963,
+          "joint_error_sd": 669.631327639553,
+          "p95": 2080.8837978556876,
+          "p99": 3262.9820389576616
+        },
+        "12": {
+          "observations": 751,
+          "coordinate_rmse": 529.3627781618196,
+          "mean_joint_error": 679.6655598433914,
+          "joint_error_sd": 615.4100904863105,
+          "p95": 1648.8061934501998,
+          "p99": 3571.573197075617
+        }
+      },
+      "acceleration_mm_s2": {
+        "0": {
+          "observations": 748,
+          "coordinate_rmse": 16075.010972740618,
+          "mean_joint_error": 23074.822087311688,
+          "joint_error_sd": 15581.094921734686,
+          "p95": 51873.62665972633,
+          "p99": 76398.90261595564
+        },
+        "1": {
+          "observations": 748,
+          "coordinate_rmse": 28023.547796074326,
+          "mean_joint_error": 33902.29077094798,
+          "joint_error_sd": 34736.038543833434,
+          "p95": 92566.16505864503,
+          "p99": 172039.49900549182
+        },
+        "2": {
+          "observations": 748,
+          "coordinate_rmse": 22152.881144785035,
+          "mean_joint_error": 28326.576931949203,
+          "joint_error_sd": 25881.566188375848,
+          "p95": 79957.00606186983,
+          "p99": 130888.53638908264
+        },
+        "3": {
+          "observations": 748,
+          "coordinate_rmse": 65367.88131334977,
+          "mean_joint_error": 64056.73298576113,
+          "joint_error_sd": 93357.45648516483,
+          "p95": 192351.24627664938,
+          "p99": 439444.09522877284
+        },
+        "4": {
+          "observations": 748,
+          "coordinate_rmse": 38108.274600489145,
+          "mean_joint_error": 49109.61563691,
+          "joint_error_sd": 44101.78489668895,
+          "p95": 138349.94337403146,
+          "p99": 214192.70148035287
+        },
+        "5": {
+          "observations": 748,
+          "coordinate_rmse": 117095.7319404502,
+          "mean_joint_error": 101112.88793506338,
+          "joint_error_sd": 175813.58084471352,
+          "p95": 264355.99636536714,
+          "p99": 833100.7620838515
+        },
+        "6": {
+          "observations": 748,
+          "coordinate_rmse": 68430.27590183858,
+          "mean_joint_error": 77591.61934390877,
+          "joint_error_sd": 89597.1460906831,
+          "p95": 223633.00736013023,
+          "p99": 406999.7811018669
+        },
+        "7": {
+          "observations": 748,
+          "coordinate_rmse": 10056.802253018803,
+          "mean_joint_error": 12861.737725995772,
+          "joint_error_sd": 11747.064200755407,
+          "p95": 37548.200334397545,
+          "p99": 60106.43188532042
+        },
+        "8": {
+          "observations": 748,
+          "coordinate_rmse": 10906.229623052886,
+          "mean_joint_error": 14101.557153527749,
+          "joint_error_sd": 12569.15349647936,
+          "p95": 37130.45305090534,
+          "p99": 58206.267635623444
+        },
+        "9": {
+          "observations": 748,
+          "coordinate_rmse": 26121.277182626403,
+          "mean_joint_error": 33964.83288786863,
+          "joint_error_sd": 29889.01958669695,
+          "p95": 86525.72829127136,
+          "p99": 160990.70702534416
+        },
+        "10": {
+          "observations": 748,
+          "coordinate_rmse": 27833.767322200547,
+          "mean_joint_error": 33949.37263948704,
+          "joint_error_sd": 34228.58319335531,
+          "p95": 95660.96641299633,
+          "p99": 167910.70110216402
+        },
+        "11": {
+          "observations": 748,
+          "coordinate_rmse": 49199.48209499133,
+          "mean_joint_error": 54737.018993547375,
+          "joint_error_sd": 65311.75902504962,
+          "p95": 179441.15793066035,
+          "p99": 340086.13119774853
+        },
+        "12": {
+          "observations": 748,
+          "coordinate_rmse": 44070.62864600712,
+          "mean_joint_error": 50255.57737259114,
+          "joint_error_sd": 57454.659260240114,
+          "p95": 161684.99157053078,
+          "p99": 292555.4901529092
+        }
+      }
+    },
+    "thresholds": {
+      "reference_speed_p95": 4.181899565503035,
+      "reference_acceleration_p99": 144.9581347448441,
+      "input_speed_p99": 2.8462263807675914
+    }
+  },
+  "checkpoint_optimizer_next_update_exact_match": true,
+  "restored_next_window": 32,
+  "model_parameters": 799363,
+  "weights_discarded": true,
+  "provenance": {
+    "source_sha256": {
+      "train.py": "0d6bdc76f2eacc3bf3c499143a33830737bbd44d1d9a5d8ee326067f43cda017",
+      "losses.py": "eb697a43e3dbb9f98d9cb3f95209d46e6ac14841db1e632f289bc99e25a01980",
+      "diagnostics.py": "31ec5d61a98a2f7a0b4798ab04351d2514fe79663cd949184d7c2351f3ebf79d",
+      "epoch_evaluation.py": "96673a5469778b7a199d7861dcc971588fbc09e2c6ed4adf689ff0395994c4e6",
+      "evaluate_final.py": "35e53031aff57914ea97e1a1dc6e1f3b856ca5cdf50312eb6201a9c0bdeeda15",
+      "calibrate.py": "6649c0805ab34949c5381afd9ca52b911f2fbbf40a22fd74c0d1c22d6c5c76d3",
+      "verify.py": "1347484933f1f7b8a110d25344580f6bd343cd7c1a8e3dcc8df2b044453f10fc",
+      "PLAN.md": "4b5641a7d776c754e42f9f3426022b10ae7be5e50f641b331487fd9e859e8a96",
+      "test_velocity.py": "2e7fcb2c1fe520a52b86de250092ae1a334a26b956950f662409d1cfffd8321d",
+      "frozen/E04/inputs.py": "eec4b7c733d3b33af0c2f44e1ebe43f7e755417d41525b31dd08fd2522bf107b",
+      "frozen/E04/occlusion.py": "8b5f10eaa86544336d370ec3da54a9bdc73e7ffb4ff1e231d6a0024a2cce8e2d",
+      "frozen/E04/train.py": "a3fa90a56d26d0724290677632745c8859a1fca6b9c4b79ea33118b4c2760646",
+      "frozen/E04/config.json": "dd5b1659c27a0af9cd68432d4a1fda6d04bca68419eee89598b435710931c17b",
+      "frozen/E02/data.py": "2e51696dd5dac479fbc4ff9fa6b6a274ddeffd5836ad0185f8171bd1bc3c3dd5",
+      "frozen/E02/training_ops.py": "1a59e06941ff47c83299f6c46cddeeb7c71829e03d202fcc6c46aa1998f23c37",
+      "frozen/E02/checkpointing.py": "35268aee4cdfc9ee16bf04eaad73780890417799ed917468f92d07b775b673fc",
+      "frozen/model.py": "463f90d36b8583c60971dc876935ed376fc4401afcaab667cb2b75c5b34bc929"
+    },
+    "prepared_contract_sha256": "8ae345a34404d20bf43837bce7cb6df2113dd1bebfa89f9cd111fcfd3ebc44a8",
+    "file_index_sha256": "52f57f8764fb2a4c826c75efd50bce9d7b7230a27aecb39042efa4686686750f",
+    "split_manifest_sha256": "7b38d75d80fac4a42842090aca2258e9da3a7932697e395b558a4677183e9862",
+    "calibration_sha256": "3d5958674fdf36272af5940021831e4a5795c688e128e337d4aafd5ff2bcfbb3",
+    "reference_audit_sha256": "d9a9c3e91ba7c700437d90a3787368ff0f29f02dc4982c673dce5fef7dc77b91",
+    "occlusion_contract_sha256": "a211a1d5445913ef073bc82220118e1da29fe653e0ad092923f7f452e0d8243c"
+  }
+}

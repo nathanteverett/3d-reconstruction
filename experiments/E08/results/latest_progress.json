@@ -1,0 +1,71 @@
+{
+  "checked_pacific": "2026-12-05T20:33:30.978737-08:00",
+  "run": {
+    "id": "5d16a15b",
+    "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/5d16a15b",
+    "pid": 23469,
+    "status": "running",
+    "config_sha256": "f7655eccda7b6f428eb972cde5b7f35cc52187bb2d3ad1e4f44e983b8172aab0",
+    "input_artifact": "nathanteverett/3d-reconstruction/e08-context-inputs:v0"
+  },
+  "status": {
+    "phase": "training",
+    "epoch": 3,
+    "update": 44900,
+    "next_window": 61792,
+    "active_seconds": 42218.24996625495,
+    "best_epoch": 3,
+    "best_validation_rmse_mm": 47.906635286102784,
+    "seen_windows": 1436743,
+    "augmented_windows": 279186
+  },
+  "epoch_training_percent": 13.482371371779795,
+  "seconds_per_update": 0.8470556813190196,
+  "status_age_seconds": 17.31310510635376,
+  "recent_phases": [
+    {
+      "phase": "validation",
+      "epoch": 3,
+      "clips": 1100,
+      "total": 1152
+    },
+    {
+      "phase": "validation",
+      "epoch": 3,
+      "clips": 1152,
+      "total": 1152
+    },
+    {
+      "completed_epoch": 3,
+      "validation_rmse_mm": 47.906635286102784,
+      "best_epoch": 3
+    }
+  ],
+  "epoch_training_minutes_remaining": 174.94523338175486,
+  "epoch_validation_finish_pacific": "2026-12-05T23:51:58.585908-08:00",
+  "remaining_hours_including_evaluation": 8.684654418850565,
+  "estimated_finish_pacific": "2026-12-06T05:14:35.734645-08:00",
+  "completed_validations": [
+    {
+      "epoch": 1,
+      "position_rmse_mm": 52.80366603602561,
+      "velocity_rmse_mm_s": 666.2227655876183,
+      "position_error_sd_mm": 65.85094221112993,
+      "spikes_per_joint_minute": 33.821522484439086
+    },
+    {
+      "epoch": 2,
+      "position_rmse_mm": 49.44974112842655,
+      "velocity_rmse_mm_s": 652.9866086562871,
+      "position_error_sd_mm": 60.72233344390877,
+      "spikes_per_joint_minute": 25.733115867257023
+    },
+    {
+      "epoch": 3,
+      "position_rmse_mm": 47.906635286102784,
+      "velocity_rmse_mm_s": 642.3159737140645,
+      "position_error_sd_mm": 59.05382003684569,
+      "spikes_per_joint_minute": 20.3967646373532
+    }
+  ]
+}

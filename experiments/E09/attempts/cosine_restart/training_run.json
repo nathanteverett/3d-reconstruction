@@ -1,0 +1,10 @@
+{
+  "id": "7201bd88",
+  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/7201bd88",
+  "pid": 49212,
+  "status": "completed",
+  "config_sha256": "8728e0257bdeb75259639a884a89c0ad2afb628f6b489e4959981dcc23eba6b2",
+  "input_artifact": "nathanteverett/3d-reconstruction/e09-cosine-continuation-inputs:v0",
+  "results_artifact": "nathanteverett/3d-reconstruction/e09-cosine-continuation-results:v0",
+  "updates": 143230
+}

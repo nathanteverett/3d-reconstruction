@@ -1,0 +1,31 @@
+{
+  "experiment": "E03",
+  "question": "Do causal 2D Kalman filtering and outlier rejection improve frozen E02 reconstruction?",
+  "conditions": ["control", "kalman", "gate", "both"],
+  "checkpoint_sha256": "9db328266bac208704e9619e781f9a087ef5265016761a1188b7b5f030dc5070",
+  "context": 27,
+  "batch_size": 32,
+  "device": "mps",
+  "precision": "float32",
+  "training": false,
+  "filter": {
+    "measurement_std_normalized": 0.015,
+    "acceleration_spectral_density": 4.0,
+    "initial_velocity_std": 1.0,
+    "gate_mahalanobis_squared": 13.815510557964274,
+    "max_coast_seconds": 0.2,
+    "confidence_policy": "Preserve original detector score in all four conditions; never substitute covariance or increase scores for predicted coordinates."
+  },
+  "selection": {
+    "partition": "valid_set",
+    "groups_per_action": 3,
+    "camera_seed": 42,
+    "hard_clips": 3,
+    "ranking": "95th percentile joint Euclidean position error under the unmodified baseline",
+    "controls": "One nearest-median-error candidate per selected action, from a different recording group"
+  },
+  "wandb_entity": "nathanteverett",
+  "wandb_project": "3d-reconstruction",
+  "wandb_base_url": "https://api.forge.coreweave.com",
+  "no_tuning_in_run": true
+}

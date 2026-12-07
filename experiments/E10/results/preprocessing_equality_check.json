@@ -1,0 +1,48 @@
+{
+  "device": "Mac CPU",
+  "measurements": [
+    {
+      "view": "S1/Axel_10_cam_1.mp4",
+      "processor": "person_model",
+      "bitwise_equal": true,
+      "serial_seconds_per_frame": 0.010443683593621245,
+      "parallel_seconds_per_frame": 0.004661789062083699
+    },
+    {
+      "view": "S1/Axel_10_cam_1.mp4",
+      "processor": "pose_model",
+      "bitwise_equal": true,
+      "serial_seconds_per_frame": 0.0042269895939170965,
+      "parallel_seconds_per_frame": 0.0018730455631157383
+    },
+    {
+      "view": "S3/Running_0_cam_2.mp4",
+      "processor": "person_model",
+      "bitwise_equal": true,
+      "serial_seconds_per_frame": 0.005895330718885816,
+      "parallel_seconds_per_frame": 0.0032075065000753966
+    },
+    {
+      "view": "S3/Running_0_cam_2.mp4",
+      "processor": "pose_model",
+      "bitwise_equal": true,
+      "serial_seconds_per_frame": 0.004372928375232732,
+      "parallel_seconds_per_frame": 0.001685516906036355
+    },
+    {
+      "view": "S5/Discus_10_cam_1.mp4",
+      "processor": "person_model",
+      "bitwise_equal": true,
+      "serial_seconds_per_frame": 0.010613774717967317,
+      "parallel_seconds_per_frame": 0.0051968685002066195
+    },
+    {
+      "view": "S5/Discus_10_cam_1.mp4",
+      "processor": "pose_model",
+      "bitwise_equal": true,
+      "serial_seconds_per_frame": 0.004483544281356444,
+      "parallel_seconds_per_frame": 0.002119579437021457
+    }
+  ],
+  "scope": "Eight real frames from each of three training views; pose uses synthetic crops only for equivalence testing."
+}

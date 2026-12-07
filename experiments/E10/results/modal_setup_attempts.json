@@ -1,0 +1,34 @@
+{
+  "attempts": [
+    {
+      "app_id": "ap-i2h2YhsRTrgVnzxlSlDS8q",
+      "stage": "image_build",
+      "status": "failed",
+      "reason": "Model download helper imported workspace-relative paths in the builder.",
+      "gpu_inference_started": false
+    },
+    {
+      "app_id": "ap-FYYmixycIu83WKrXMVxdXn",
+      "stage": "image_build",
+      "status": "failed",
+      "reason": "Multiline shell argument was incompatible with generated Dockerfile.",
+      "gpu_inference_started": false
+    },
+    {
+      "app_id": "ap-AZFxQ5Q40IgFQSVAmd2kQL",
+      "stage": "input_upload",
+      "status": "cancelled",
+      "reason": "Local video blob uploads stalled; no function was created.",
+      "gpu_inference_started": false
+    },
+    {
+      "app_id": "ap-BvSn3oUI0ySJBMOc7WYUrX",
+      "stage": "gpu_allocation",
+      "status": "cancelled",
+      "reason": "L40S comparison waited without a running container; improved L4 pipeline already measured. No L40S throughput claim.",
+      "gpu_inference_started": false
+    }
+  ],
+  "resolution": "Use a cached dependency/model image and fetch bounded official archive ranges in the cloud; verify size, CRC32, and SHA256 against local samples.",
+  "billing": "No confirmed GPU inference charges in these attempts; image/setup usage is tracked separately."
+}

@@ -1,0 +1,9 @@
+{
+  "baseline_run": "5d16a15b",
+  "baseline_checkpoint_sha256": "f195ed820e7818d6f0f485b0b49538d2c25bc7e5a463ebbfbcf7f86b22573e2d",
+  "validation_rmse_mm": 47.598969433663825,
+  "clips": 1152,
+  "frames": 293584,
+  "source": "experiments/E08/runs/5d16a15b/comparison.json",
+  "identical_context_and_coverage": true
+}

@@ -1,0 +1,12 @@
+{
+  "canonical_experiment_id": "E02",
+  "previous_experiment_id": "E10",
+  "renamed_on": "2026-12-02",
+  "display_name": "E02 \u2014 Full-data baseline \u2014 run 1",
+  "wandb_run_id": "ba9b8d61",
+  "wandb_project": "nathanteverett/3d-reconstruction",
+  "canonical_path": "experiments/E02",
+  "execution_storage_path": "experiments/E10",
+  "frozen_configuration_and_artifacts_preserved": true,
+  "numbering_policy": "Assign the next sequential experiment ID when an experiment starts; ideas remain unnumbered."
+}

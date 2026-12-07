@@ -1,0 +1,14 @@
+{
+  "run_id": "ba9b8d61",
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/ba9b8d61",
+  "checkpoint_update": 1000,
+  "next_window": 32000,
+  "optimizer_parameter_states": 56,
+  "optimizer_steps_match": true,
+  "model_weights_finite": true,
+  "checkpoint_bytes": 9664379,
+  "wandb_state_verified": "running",
+  "wandb_training_update_verified": 700,
+  "idle_sleep_assertion_verified": true,
+  "training_complete": false
+}

@@ -1,0 +1,10 @@
+{
+  "run_state": "running",
+  "input_artifact_state": "COMMITTED",
+  "input_artifact_files": 36,
+  "history_rows": 3,
+  "latest_synced_update": 200,
+  "process": "8348 01:45 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python -u /Users/nathan/3D-reconstruction/experiments/E06/train.py",
+  "caffeinate_assertion_present": true,
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/6feeb7e6"
+}

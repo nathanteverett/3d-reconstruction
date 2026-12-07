@@ -1,0 +1,31 @@
+{
+  "baseline_epoch": 5,
+  "continued_epoch": 6,
+  "validation_clips": 1152,
+  "validation_frames": 293584,
+  "metrics": [
+    {
+      "metric": "Position coordinate RMSE",
+      "e08_epoch5": 47.598969433663825,
+      "e09_epoch6": 47.9468090034325,
+      "units": "mm",
+      "change_percent": 0.7307712202749173
+    },
+    {
+      "metric": "Velocity coordinate RMSE",
+      "e08_epoch5": 642.2379118339027,
+      "e09_epoch6": 642.8130535278345,
+      "units": "mm/s",
+      "change_percent": 0.08955274725055418
+    },
+    {
+      "metric": "Velocity-error P99",
+      "e08_epoch5": 2006.592266034336,
+      "e09_epoch6": 2013.455334277206,
+      "units": "mm/s",
+      "change_percent": 0.342026048791344
+    }
+  ],
+  "finding": "No validation improvement at the first completed continuation epoch; original E08 epoch 5 remains selected. This does not establish the outcome of the full cosine cycle.",
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/7201bd88"
+}

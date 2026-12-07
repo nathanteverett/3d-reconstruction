@@ -1,0 +1,186 @@
+{
+  "status": "completed",
+  "device": "mps",
+  "batch_size": 8,
+  "precision": "float32",
+  "cpu_threads": 4,
+  "preprocessing_workers": 4,
+  "threshold": 0.3,
+  "frozen_frontend": {
+    "person_model": {
+      "name": "PekingU/rtdetr_r50vd_coco_o365",
+      "revision": "457857cec8ac28ddede40ecee9eed2beca321af8"
+    },
+    "pose_model": {
+      "name": "usyd-community/vitpose-base-simple",
+      "revision": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45"
+    }
+  },
+  "training_started": false,
+  "cuda_cache_changed": false,
+  "scope": "Full detector scans of eight clips; pose extraction only for the download-recovered clip.",
+  "limits": [
+    "MPS/batch-8 is a diagnostic comparison with CUDA/batch-16, not an exact replay.",
+    "Lower-score candidates are recorded for inspection only; no threshold or fallback is adopted.",
+    "Test clip is diagnostic only; detector policy must not be tuned on it."
+  ],
+  "clips": [
+    {
+      "video": "data/valid_set/S1/Lutz_9_cam_5.mp4",
+      "frames": 250,
+      "missing_person_frames": 0,
+      "missing_runs": [],
+      "longest_missing_run_frames": 0,
+      "minimum_person_score": 0.8622704744338989,
+      "elapsed_seconds": 76.41270687500946,
+      "candidate_pose_cache_saved": true,
+      "valid_target_fraction": 1.0
+    },
+    {
+      "video": "data/test_set/S1/Toeloop_9_cam_6.mp4",
+      "frames": 210,
+      "missing_person_frames": 1,
+      "missing_runs": [
+        {
+          "start": 159,
+          "end": 159,
+          "frames": 1
+        }
+      ],
+      "longest_missing_run_frames": 1,
+      "minimum_person_score": 0.12649428844451904,
+      "elapsed_seconds": 51.99182666701381,
+      "candidate_pose_cache_saved": false,
+      "original_cuda_first_failure_frame": 159,
+      "mps_person_score_at_original_failure": 0.12649428844451904,
+      "mps_passes_original_failure": false
+    },
+    {
+      "video": "data/train_set/S1/Loop_10_cam_2.mp4",
+      "frames": 195,
+      "missing_person_frames": 8,
+      "missing_runs": [
+        {
+          "start": 113,
+          "end": 120,
+          "frames": 8
+        }
+      ],
+      "longest_missing_run_frames": 8,
+      "minimum_person_score": 0.13650061190128326,
+      "elapsed_seconds": 48.08984479200444,
+      "candidate_pose_cache_saved": false,
+      "original_cuda_first_failure_frame": 113,
+      "mps_person_score_at_original_failure": 0.20833903551101685,
+      "mps_passes_original_failure": false
+    },
+    {
+      "video": "data/train_set/S1/Loop_10_cam_3.mp4",
+      "frames": 226,
+      "missing_person_frames": 3,
+      "missing_runs": [
+        {
+          "start": 140,
+          "end": 142,
+          "frames": 3
+        }
+      ],
+      "longest_missing_run_frames": 3,
+      "minimum_person_score": 0.07939289510250092,
+      "elapsed_seconds": 55.66797983300057,
+      "candidate_pose_cache_saved": false,
+      "original_cuda_first_failure_frame": 140,
+      "mps_person_score_at_original_failure": 0.07939289510250092,
+      "mps_passes_original_failure": false
+    },
+    {
+      "video": "data/train_set/S1/Loop_10_cam_4.mp4",
+      "frames": 129,
+      "missing_person_frames": 3,
+      "missing_runs": [
+        {
+          "start": 58,
+          "end": 60,
+          "frames": 3
+        }
+      ],
+      "longest_missing_run_frames": 3,
+      "minimum_person_score": 0.046012379229068756,
+      "elapsed_seconds": 33.43580112498603,
+      "candidate_pose_cache_saved": false,
+      "original_cuda_first_failure_frame": 58,
+      "mps_person_score_at_original_failure": 0.052511949092149734,
+      "mps_passes_original_failure": false
+    },
+    {
+      "video": "data/train_set/S1/Toeloop_2_cam_2.mp4",
+      "frames": 261,
+      "missing_person_frames": 2,
+      "missing_runs": [
+        {
+          "start": 127,
+          "end": 127,
+          "frames": 1
+        },
+        {
+          "start": 132,
+          "end": 132,
+          "frames": 1
+        }
+      ],
+      "longest_missing_run_frames": 1,
+      "minimum_person_score": 0.14066340029239655,
+      "elapsed_seconds": 68.071199833008,
+      "candidate_pose_cache_saved": false,
+      "original_cuda_first_failure_frame": 127,
+      "mps_person_score_at_original_failure": 0.14066340029239655,
+      "mps_passes_original_failure": false
+    },
+    {
+      "video": "data/train_set/S1/Toeloop_4_cam_11.mp4",
+      "frames": 235,
+      "missing_person_frames": 5,
+      "missing_runs": [
+        {
+          "start": 87,
+          "end": 87,
+          "frames": 1
+        },
+        {
+          "start": 89,
+          "end": 92,
+          "frames": 4
+        }
+      ],
+      "longest_missing_run_frames": 4,
+      "minimum_person_score": 0.10242344439029694,
+      "elapsed_seconds": 57.89981391598121,
+      "candidate_pose_cache_saved": false,
+      "original_cuda_first_failure_frame": 87,
+      "mps_person_score_at_original_failure": 0.18753616511821747,
+      "mps_passes_original_failure": false
+    },
+    {
+      "video": "data/valid_set/S1/Flip_4_cam_2.mp4",
+      "frames": 237,
+      "missing_person_frames": 2,
+      "missing_runs": [
+        {
+          "start": 222,
+          "end": 223,
+          "frames": 2
+        }
+      ],
+      "longest_missing_run_frames": 2,
+      "minimum_person_score": 0.20090560615062714,
+      "elapsed_seconds": 57.712448457983555,
+      "candidate_pose_cache_saved": false,
+      "original_cuda_first_failure_frame": 222,
+      "mps_person_score_at_original_failure": 0.2924219071865082,
+      "mps_passes_original_failure": false
+    }
+  ],
+  "elapsed_seconds": 450.2009382910037,
+  "total_frames_scanned": 1743,
+  "missing_person_frames": 24
+}

@@ -1,0 +1,255 @@
+{
+  "source_index": "analysis/data_audit_2026-11-30/raw_archive_index.json",
+  "source_index_sha256": "9a9896c21f51eec68a45fee8bca3f0324f5cfe5811e1376524c74a6e3ac15ca7",
+  "grouping_pattern": "data/(train_set|valid_set|test_set)/([^/]+)/(.+?)_(\\d+)_cam_(\\d+)\\.mp4",
+  "group_key": [
+    "partition",
+    "directory_label",
+    "action_prefix",
+    "trial_number"
+  ],
+  "scope": "Archive filename inventory only; not decoded frame/window counts, verified athlete identity, or a complete leakage audit.",
+  "partitions": {
+    "train_set": {
+      "video_files": 2856,
+      "filename_recording_groups": 374,
+      "actions": {
+        "Axel": {
+          "video_files": 240,
+          "filename_recording_groups": 20
+        },
+        "Comb": {
+          "video_files": 72,
+          "filename_recording_groups": 6
+        },
+        "Discus": {
+          "video_files": 96,
+          "filename_recording_groups": 12
+        },
+        "Discus_error": {
+          "video_files": 48,
+          "filename_recording_groups": 6
+        },
+        "Flip": {
+          "video_files": 240,
+          "filename_recording_groups": 20
+        },
+        "Glide_shot_put": {
+          "video_files": 96,
+          "filename_recording_groups": 12
+        },
+        "Glide_shot_put_error": {
+          "video_files": 48,
+          "filename_recording_groups": 6
+        },
+        "Javelin": {
+          "video_files": 88,
+          "filename_recording_groups": 11
+        },
+        "Javelin_error": {
+          "video_files": 48,
+          "filename_recording_groups": 6
+        },
+        "Loop": {
+          "video_files": 239,
+          "filename_recording_groups": 20
+        },
+        "Lutz": {
+          "video_files": 238,
+          "filename_recording_groups": 20
+        },
+        "Running": {
+          "video_files": 636,
+          "filename_recording_groups": 159
+        },
+        "Salchow": {
+          "video_files": 240,
+          "filename_recording_groups": 20
+        },
+        "Shot_put": {
+          "video_files": 96,
+          "filename_recording_groups": 12
+        },
+        "Shot_put_error": {
+          "video_files": 48,
+          "filename_recording_groups": 6
+        },
+        "Spin_discus": {
+          "video_files": 96,
+          "filename_recording_groups": 12
+        },
+        "Spin_discus_error": {
+          "video_files": 48,
+          "filename_recording_groups": 6
+        },
+        "Toeloop": {
+          "video_files": 239,
+          "filename_recording_groups": 20
+        }
+      }
+    },
+    "valid_set": {
+      "video_files": 1154,
+      "filename_recording_groups": 131,
+      "actions": {
+        "Axel": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Comb": {
+          "video_files": 46,
+          "filename_recording_groups": 4
+        },
+        "Discus": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Discus_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Flip": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Glide_shot_put": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Glide_shot_put_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Javelin": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Javelin_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Loop": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Lutz": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Running": {
+          "video_files": 148,
+          "filename_recording_groups": 37
+        },
+        "Salchow": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Shot_put": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Shot_put_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Spin_discus": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Spin_discus_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Toeloop": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        }
+      }
+    },
+    "test_set": {
+      "video_files": 1144,
+      "filename_recording_groups": 130,
+      "actions": {
+        "Axel": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Comb": {
+          "video_files": 36,
+          "filename_recording_groups": 3
+        },
+        "Discus": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Discus_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Flip": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Glide_shot_put": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Glide_shot_put_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Javelin": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Javelin_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Loop": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Lutz": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Running": {
+          "video_files": 148,
+          "filename_recording_groups": 37
+        },
+        "Salchow": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        },
+        "Shot_put": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Shot_put_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Spin_discus": {
+          "video_files": 32,
+          "filename_recording_groups": 4
+        },
+        "Spin_discus_error": {
+          "video_files": 16,
+          "filename_recording_groups": 2
+        },
+        "Toeloop": {
+          "video_files": 120,
+          "filename_recording_groups": 10
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Camera views are correlated; apparent recording groups are inferred, not proven independent performances.",
+    "Clip lengths, valid-target coverage, temporal-window counts, and athlete-level counts are not established by filenames.",
+    "Comb and _error names are retained as separate raw categories; their exact semantics are not inferred.",
+    "The paper reports 60/20/20; video-file proportions need not equal its split unit. No repartitioning was performed."
+  ],
+  "paper_source": "https://arxiv.org/html/2503.07499v3"
+}

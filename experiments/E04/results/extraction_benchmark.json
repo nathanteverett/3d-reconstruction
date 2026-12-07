@@ -1,0 +1,24 @@
+{
+  "status": "benchmark_complete",
+  "clips": 3,
+  "processed_frames": 40,
+  "paired_pose_images": 80,
+  "seconds": 6.078058083017822,
+  "seconds_per_processed_frame": 0.15195145207544555,
+  "contract_sha256": "4597810f72c2552699d8530d4cf998e6460e1b5496317b42cd87073565f29692",
+  "partitions": {
+    "train_set": 3
+  },
+  "backend_mean_px_by_clip": [
+    0.2607648968696594,
+    0.08434590697288513,
+    0.10289934277534485
+  ],
+  "backend_max_px": 2.412548065185547,
+  "occlusion_mean_px_by_clip": [
+    6.143449783325195,
+    2.0584936141967773,
+    2.2246897220611572
+  ],
+  "scope": "Original cached inputs retained; paired MPS clean/occluded outputs with fixed crops. No random coordinate corruption, no model training, no test data."
+}

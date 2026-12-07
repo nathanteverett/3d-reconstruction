@@ -1,0 +1,133 @@
+{
+  "split": "original supplied validation",
+  "input_condition": "original unfiltered frozen 2D detections",
+  "clips": 1154,
+  "frames": 293753,
+  "rows": [
+    {
+      "metric": "Position coordinate RMSE",
+      "unit": "mm",
+      "E02": 50.121564179036916,
+      "E04": 51.497424092081346,
+      "E05": 50.97070759978215,
+      "E05_minus_E02": 0.8491434207452357,
+      "E05_change_vs_E02_percent": 1.6941678390403947,
+      "observations": 3818789
+    },
+    {
+      "metric": "Position mean joint error",
+      "unit": "mm",
+      "E02": 57.753279647812015,
+      "E04": 58.74950876270765,
+      "E05": 59.38152145583939,
+      "E05_minus_E02": 1.6282418080273757,
+      "E05_change_vs_E02_percent": 2.8193062246103295,
+      "observations": 3818789
+    },
+    {
+      "metric": "Position error SD",
+      "unit": "mm",
+      "E02": 64.81567925418642,
+      "E04": 67.11519414037016,
+      "E05": 65.32896761205672,
+      "E05_minus_E02": 0.5132883578702945,
+      "E05_change_vs_E02_percent": 0.7919200473967658,
+      "observations": 3818789
+    },
+    {
+      "metric": "Position error P95",
+      "unit": "mm",
+      "E02": 146.7275660438633,
+      "E04": 149.231903926037,
+      "E05": 150.3456558050377,
+      "E05_minus_E02": 3.6180897611743887,
+      "E05_change_vs_E02_percent": 2.465855502634584,
+      "observations": 3818789
+    },
+    {
+      "metric": "Position error P99",
+      "unit": "mm",
+      "E02": 294.34795225327,
+      "E04": 302.61968769873255,
+      "E05": 292.49151796394284,
+      "E05_minus_E02": -1.8564342893271828,
+      "E05_change_vs_E02_percent": -0.6306938013721286,
+      "observations": 3818789
+    },
+    {
+      "metric": "Velocity coordinate RMSE",
+      "unit": "mm/s",
+      "E02": 731.7376573969161,
+      "E04": 732.2907895774379,
+      "E05": 667.1854147879054,
+      "E05_minus_E02": -64.5522426090107,
+      "E05_change_vs_E02_percent": -8.821774027408791,
+      "observations": 3803787
+    },
+    {
+      "metric": "Velocity mean joint error",
+      "unit": "mm/s",
+      "E02": 533.5247536370623,
+      "E04": 526.3541772531069,
+      "E05": 439.5709646109349,
+      "E05_minus_E02": -93.95378902612742,
+      "E05_change_vs_E02_percent": -17.610014977869394,
+      "observations": 3803787
+    },
+    {
+      "metric": "Velocity error SD",
+      "unit": "mm/s",
+      "E02": 1149.6396544198933,
+      "E04": 1153.9933628873466,
+      "E05": 1068.7312572336136,
+      "E05_minus_E02": -80.90839718627967,
+      "E05_change_vs_E02_percent": -7.03771802540214,
+      "observations": 3803787
+    },
+    {
+      "metric": "Velocity error P95",
+      "unit": "mm/s",
+      "E02": 1559.8564491039854,
+      "E04": 1538.401616724932,
+      "E05": 1272.2991708731638,
+      "E05_minus_E02": -287.55727823082157,
+      "E05_change_vs_E02_percent": -18.434855232736357,
+      "observations": 3803787
+    },
+    {
+      "metric": "Velocity error P99",
+      "unit": "mm/s",
+      "E02": 3200.7122299239722,
+      "E04": 3191.6124784611943,
+      "E05": 2385.871974914981,
+      "E05_minus_E02": -814.8402550089913,
+      "E05_change_vs_E02_percent": -25.45809171442903,
+      "observations": 3803787
+    }
+  ],
+  "selected_epochs": {
+    "E02": 5,
+    "E04": 5,
+    "E05": 3
+  },
+  "trained_epochs_each": 5,
+  "shared_contract": {
+    "split_manifest_sha256": "7b38d75d80fac4a42842090aca2258e9da3a7932697e395b558a4677183e9862",
+    "file_index_sha256": "52f57f8764fb2a4c826c75efd50bce9d7b7230a27aecb39042efa4686686750f",
+    "prepared_contract_sha256": "8ae345a34404d20bf43837bce7cb6df2113dd1bebfa89f9cd111fcfd3ebc44a8",
+    "context": 27,
+    "evaluation_stitching": "uniform_mean_over_all_overlapping_full_windows_no_padding"
+  },
+  "source_sha256": {
+    "experiments/E04/runs/2a69d9a3/comparison.json": "7ccd708df190878a0215a68b52ae20053705f941db5d9e991c60c199ce81c72b",
+    "experiments/E05/runs/7454f0c0/comparison.json": "ee12696ee4d8d791eaf42c0bd8c905c86ef19d6c928cae74ebeb4ef69745a76a"
+  },
+  "definitions": {
+    "coordinate_rmse": "sqrt(mean(squared Euclidean joint error)/3)",
+    "sd": "Population SD of Euclidean joint-error magnitudes; not output jitter.",
+    "velocity": "Adjacent valid frames at native FPS; no cross-clip pairs.",
+    "confounding": "E02 versus E05 changes both occlusion augmentation and velocity supervision. E04 versus E05 isolates the added objective under the matched recipe.",
+    "missing_metrics": "E02 acceleration, new input-jump subsets and peak timing were not recorded. Do not infer those comparisons from E04.",
+    "scope": "Existing aggregates only. No new inference, training, test evaluation or experiment number. One seed; correlated frames/views."
+  }
+}

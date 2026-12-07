@@ -1,0 +1,31 @@
+{
+  "run_state": "running",
+  "input_artifact_state": "COMMITTED",
+  "input_artifact_files": 65,
+  "input_artifact_digests_match": true,
+  "latest_synced_update": 1,
+  "local_status": {
+    "phase": "training",
+    "epoch": 0,
+    "update": 100,
+    "next_window": 3200,
+    "active_seconds": 84.19137487499393,
+    "best_epoch": null,
+    "best_validation_rmse_mm": null,
+    "seen_windows": 3200,
+    "augmented_windows": 623
+  },
+  "process": "23469 01:25 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python -u /Users/nathan/3D-reconstruction/experiments/E08/train.py",
+  "caffeinate_assertion_present": true,
+  "sleep_prevention_assertions": [
+    "pid 23470(caffeinate): [0x00013ca900019f44] 00:01:25 PreventUserIdleSystemSleep named: \"caffeinate command-line tool\"",
+    "Details: caffeinate asserting on behalf of '/Users/nathan/3D-reconstruction/.venv/bin/python' (pid 23469)",
+    "pid 23470(caffeinate): [0x00013ca900079f45] 00:01:25 PreventSystemSleep named: \"caffeinate command-line tool\"",
+    "Details: caffeinate asserting on behalf of '/Users/nathan/3D-reconstruction/.venv/bin/python' (pid 23469)"
+  ],
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/5d16a15b",
+  "context": 87,
+  "preflight_tests_passed": 17,
+  "baseline_run": "0f104d29",
+  "progress_confirmed_update": 100
+}

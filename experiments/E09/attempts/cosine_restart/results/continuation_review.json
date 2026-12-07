@@ -1,0 +1,102 @@
+{
+  "run_id": "7201bd88",
+  "run_url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/7201bd88",
+  "training_complete": true,
+  "final_comparison_status": "completed",
+  "selected_epoch": 5,
+  "best_added_epoch": 9,
+  "selected_checkpoint_equals_original_E08": true,
+  "selected_checkpoint_sha256": "f195ed820e7818d6f0f485b0b49538d2c25bc7e5a463ebbfbcf7f86b22573e2d",
+  "validation_clips": 1152,
+  "validation_frames": 293584,
+  "test_used": false,
+  "cloud_spend_usd": 0,
+  "rows": [
+    {
+      "epoch": 5,
+      "training_position_rmse_mm": 15.208193678848694,
+      "validation_position_rmse_mm": 47.59896943366382,
+      "position_error_sd_mm": 59.91923467730147,
+      "validation_velocity_rmse_mm_s": 642.2379118339027,
+      "velocity_error_p99_mm_s": 2006.592266034336,
+      "jerk_error_p99_mm_s3": 8904986.254613467,
+      "predicted_jerk_p99_mm_s3": 6918649.492897495,
+      "spikes_per_joint_minute": 19.77765203208741,
+      "fast_speed_bias_mm_s": -114.03839110354608
+    },
+    {
+      "epoch": 6,
+      "training_position_rmse_mm": 15.34793985288167,
+      "validation_position_rmse_mm": 47.94680900343249,
+      "position_error_sd_mm": 60.34031296062715,
+      "validation_velocity_rmse_mm_s": 642.8130535278345,
+      "velocity_error_p99_mm_s": 2013.455334277206,
+      "jerk_error_p99_mm_s3": 8866011.326448534,
+      "predicted_jerk_p99_mm_s3": 6874043.251572095,
+      "spikes_per_joint_minute": 20.128149652165302,
+      "fast_speed_bias_mm_s": -115.53115870072322
+    },
+    {
+      "epoch": 7,
+      "training_position_rmse_mm": 14.888964499991744,
+      "validation_position_rmse_mm": 48.01101698890013,
+      "position_error_sd_mm": 60.174331725168884,
+      "validation_velocity_rmse_mm_s": 643.0629206288171,
+      "velocity_error_p99_mm_s": 2020.342241386994,
+      "jerk_error_p99_mm_s3": 8790919.735600563,
+      "predicted_jerk_p99_mm_s3": 6794578.439501301,
+      "spikes_per_joint_minute": 20.307892021436015,
+      "fast_speed_bias_mm_s": -91.49192060484346
+    },
+    {
+      "epoch": 8,
+      "training_position_rmse_mm": 14.443898485444542,
+      "validation_position_rmse_mm": 47.72056986636746,
+      "position_error_sd_mm": 60.102454122715486,
+      "validation_velocity_rmse_mm_s": 642.7064257926289,
+      "velocity_error_p99_mm_s": 2018.850649421217,
+      "jerk_error_p99_mm_s3": 8740929.725346336,
+      "predicted_jerk_p99_mm_s3": 6747200.5093480535,
+      "spikes_per_joint_minute": 20.130146789601643,
+      "fast_speed_bias_mm_s": -92.57498263555544
+    },
+    {
+      "epoch": 9,
+      "training_position_rmse_mm": 14.065458569620603,
+      "validation_position_rmse_mm": 47.704488159587854,
+      "position_error_sd_mm": 60.30006433787464,
+      "validation_velocity_rmse_mm_s": 642.4148202073907,
+      "velocity_error_p99_mm_s": 2014.2090710966595,
+      "jerk_error_p99_mm_s3": 8749039.527447082,
+      "predicted_jerk_p99_mm_s3": 6714521.829342962,
+      "spikes_per_joint_minute": 19.867523216722766,
+      "fast_speed_bias_mm_s": -115.91347296718997
+    },
+    {
+      "epoch": 10,
+      "training_position_rmse_mm": 13.848815716343472,
+      "validation_position_rmse_mm": 47.784717021557604,
+      "position_error_sd_mm": 60.363098619268555,
+      "validation_velocity_rmse_mm_s": 642.6701630124239,
+      "velocity_error_p99_mm_s": 2017.3084028839032,
+      "jerk_error_p99_mm_s3": 8715600.31739059,
+      "predicted_jerk_p99_mm_s3": 6679721.619366187,
+      "spikes_per_joint_minute": 19.93642445827654,
+      "fast_speed_bias_mm_s": -100.2129361528337
+    }
+  ],
+  "finding": "Keep original E08 epoch 5 for distribution. No added epoch improves validation position RMSE, velocity RMSE, velocity-error P99 or spike frequency. Jerk tail diagnostics improve modestly; this is a tradeoff, not uniform failure of all metrics. One schedule and one seed do not establish a general capacity or training-duration limit.",
+  "results_artifact": "nathanteverett/3d-reconstruction/e09-cosine-continuation-results:v0",
+  "artifact_verification": {
+    "state": "finished",
+    "artifact": "nathanteverett/3d-reconstruction/e09-cosine-continuation-results:v0",
+    "artifact_state": "COMMITTED",
+    "file_digests_match": true,
+    "files_verified": 10,
+    "computation_completed": true,
+    "summary_may_be_eventually_consistent": true
+  },
+  "training_validation_hours": 18.83517178681991,
+  "final_comparison_hours": 2.3660820319675016,
+  "total_hours": 21.20125381878741
+}
