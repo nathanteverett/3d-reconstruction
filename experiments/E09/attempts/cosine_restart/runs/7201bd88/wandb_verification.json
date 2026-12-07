@@ -1,0 +1,9 @@
+{
+  "state": "finished",
+  "artifact": "nathanteverett/3d-reconstruction/e09-cosine-continuation-results:v0",
+  "artifact_state": "COMMITTED",
+  "file_digests_match": true,
+  "files_verified": 10,
+  "computation_completed": true,
+  "summary_may_be_eventually_consistent": true
+}

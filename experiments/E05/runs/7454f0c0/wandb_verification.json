@@ -1,0 +1,7 @@
+{
+  "state": "finished",
+  "summary_status": "running",
+  "artifact": "nathanteverett/3d-reconstruction/e05-velocity-results:v0",
+  "artifact_state": "COMMITTED",
+  "summary_may_be_eventually_consistent": true
+}

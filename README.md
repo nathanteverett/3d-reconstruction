@@ -74,6 +74,8 @@ E08 uses 13 joints, 87-frame windows, four S→T→S→T blocks, width 128 and f
 
 Both models were scored on the same 1,152 validation clips / 293,584 frames from the supplied AthletePose3D release. E08 completed five epochs; epoch 5 was selected by validation coordinate RMSE. This is a one-seed validation comparison, not E08 test-set accuracy or a matched literature benchmark. Longer context improved several error tails, while average joint position error and jerk tails were slightly worse. [Metric definitions and limitations](docs/MODEL.md) · [E08 W&B run](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/5d16a15b)
 
+**Final frozen-model test:** E08 epoch 5 scored **48.49 mm coordinate RMSE** and **51.69 mm mean joint position error** on 1,142 test clips / 279,578 frames. Two short clips were excluded by the same 87-frame rule. Model selection was fixed before evaluation. [Test protocol, coverage and metrics](docs/MODEL.md#final-test-evaluation-december-7-2026).
+
 ## What the output means
 
 The motion file (`motion/0.2`) stores timestamps and joint positions in metres, relative to the midpoint of the hips. File axes are x right, y up and z toward the camera. Missing positions are `null`. The 0.1 mm storage resolution is not an accuracy claim.

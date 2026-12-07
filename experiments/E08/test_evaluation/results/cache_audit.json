@@ -1,0 +1,11 @@
+{
+  "expected_clips": 1142,
+  "verified_clips": 1142,
+  "frames": 279578,
+  "valid_targets": 3634514,
+  "total_targets": 3634514,
+  "windows_without_targets": 0,
+  "errors": [],
+  "cache_ready": true,
+  "scope": "Cache integrity and array checks only; does not certify split independence."
+}

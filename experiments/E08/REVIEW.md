@@ -29,3 +29,8 @@ Interpretation: modest improvement in coordinate RMSE and several error tails, w
 W&B was checked after completion: run **finished**, result artifact **COMMITTED**, all five epoch checkpoints retained. The automatic verification confirms all ten artifact file digests match local files. Training/evaluation did not need to be repeated.
 
 [W&B](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/5d16a15b) · [Full tables](runs/5d16a15b/REPORT.md) · [Exact comparison](runs/5d16a15b/comparison.json) · [Artifact verification](runs/5d16a15b/wandb_verification.json)
+
+
+## Final authorized test follow-up — December 7, 2026
+
+Frozen epoch 5: **48.4922 mm position coordinate RMSE**, **51.6854 mm mean joint error**, **674.2702 mm/s velocity coordinate RMSE**. Covers 1,142 test clips / 279,578 frames; two short clips excluded using the existing eligibility rule. No model change, training or test-based selection. All six result-artifact file digests verified. [Test report](test_evaluation/REPORT.md), [W&B](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/e70c2353).
