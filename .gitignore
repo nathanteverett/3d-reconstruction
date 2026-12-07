@@ -10,6 +10,7 @@ __pycache__/
 wandb/
 experiments/*/cache/
 experiments/*/runs/
+experiments/*/attempts/*/runs/
 experiments/*/setup_checks.json
 analysis/data_audit_2026-11-30/samples/
 analysis/data_audit_2026-11-30/reference/
@@ -36,3 +37,21 @@ analysis/data_audit_2026-11-30/*_archive_index.json
 *.motion.json
 motion.json
 *.egg-info/
+
+# Distribution builds and local verification outputs.
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+*.pid
+
+# App libraries and machine-specific setup snapshots must stay local.
+clip.json
+frontend.json
+bridge.json
+settings.json
+app_settings_before.json
+experiments/*/app_preview/manifest.json

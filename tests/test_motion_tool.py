@@ -132,10 +132,17 @@ class LifterTests(unittest.TestCase):
                                  scores=np.ones((frames, len(JOINTS)), np.float32),
                                  timestamps=np.arange(frames) / 30, fps=30.0, image_size=(1080, 1920))
 
-    def test_default_seam_is_empty(self):
-        with mock.patch.dict(os.environ, {}, clear=False):
+    def test_default_model_is_e08_without_user_configuration(self):
+        with mock.patch.dict(os.environ, {}, clear=False), \
+                mock.patch('motion_tool.lifting.read_settings', return_value={}), \
+                mock.patch('motion_tool.e08.create') as create:
             os.environ.pop('MOTION_STUDY_LIFTER', None)
             lifter = lifting.load_lifter()
+            self.assertIs(lifter, create.return_value)
+            create.assert_called_once_with()
+
+    def test_explicit_developer_none_mode_remains_available(self):
+        lifter = lifting.load_lifter('none')
         self.assertEqual(lifter.name, 'none')
         self.assertIsNone(lifting.run_lifter(lifter, self.data()))
 
@@ -343,6 +350,10 @@ class SetupCommandTests(unittest.TestCase):
         replies = iter(answers)
         with mock.patch('motion_tool.frontend.weights_cached', return_value={'a': cached, 'b': cached}), \
                 mock.patch('motion_tool.frontend.download_weights') as download, \
+                mock.patch('motion_tool.e08.resolve_checkpoint',
+                           side_effect=lambda **kwargs: Path(kwargs['settings'].get('checkpoint') or self.home / 'bundled-e08.pt')), \
+                mock.patch('motion_tool.e08.verify_checkpoint'), \
+                mock.patch('motion_tool.e08.E08Lifter'), \
                 mock.patch.object(cli.sys.stdin, 'isatty', return_value=tty), \
                 mock.patch('builtins.input', side_effect=lambda prompt='': next(replies)), \
                 mock.patch('sys.stdout', new_callable=lambda: __import__('io').StringIO()):
@@ -357,16 +368,40 @@ class SetupCommandTests(unittest.TestCase):
         self.assertEqual(settings['lifter'], 'my_lifter:create')
         self.assertEqual(settings['device'], 'auto')
 
+    def test_new_install_selects_e08_and_finds_checkpoint_without_model_options(self):
+        code, download, settings = self.run_setup('--yes', cached=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(settings['lifter'], 'motion_tool.e08:create')
+        self.assertEqual(settings['checkpoint'], str((self.home / 'bundled-e08.pt').resolve()))
+        download.assert_not_called()
+
+    def test_reinstall_upgrades_old_empty_demo(self):
+        (self.home / 'settings.json').write_text(json.dumps({'lifter': 'none'}))
+        code, _, settings = self.run_setup('--yes', cached=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(settings['lifter'], 'motion_tool.e08:create')
+
     def test_asks_until_yes_then_downloads(self):
         code, download, _ = self.run_setup(answers=['maybe', 'y'])
         self.assertEqual(code, 0)
         download.assert_called_once()
 
+    def test_checkpoint_path_is_persisted_preserved_and_can_be_cleared(self):
+        checkpoint = self.home / 'local model.pt'
+        checkpoint.write_bytes(b'local checkpoint fixture')
+        _, _, settings = self.run_setup('--model', 'custom_lifter:create',
+                                        '--checkpoint', str(checkpoint), cached=True)
+        self.assertEqual(settings['checkpoint'], str(checkpoint.resolve()))
+        _, _, settings = self.run_setup(cached=True)
+        self.assertEqual(settings['checkpoint'], str(checkpoint.resolve()))
+        _, _, settings = self.run_setup('--checkpoint', '', cached=True)
+        self.assertEqual(settings['checkpoint'], '')
+
     def test_no_skips_the_download(self):
         code, download, settings = self.run_setup(answers=['n'])
         self.assertEqual(code, 1)
         download.assert_not_called()
-        self.assertEqual(settings['lifter'], 'none')
+        self.assertEqual(settings['lifter'], 'motion_tool.e08:create')
 
     def test_without_a_terminal_only_yes_downloads(self):
         code, download, _ = self.run_setup(tty=False)

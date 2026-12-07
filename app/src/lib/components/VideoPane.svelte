@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { MotionData, SIDE_COLOURS, edgeSide, sideOf } from '$lib/motion';
+  import { smoothOverlay } from '$lib/overlay';
 
   let {
     data,
@@ -25,6 +26,8 @@
   let canvas: HTMLCanvasElement;
   let box: HTMLDivElement;
   let showOverlay = $state(true);
+  let smooth = $state(true);
+  const displayPixels = $derived(smoothOverlay(data));
 
   onMount(() => {
     const resize = new ResizeObserver(() => draw());
@@ -43,7 +46,7 @@
 
   $effect(() => {
     // Redraw whenever the frame, selection or overlay toggle changes.
-    void frame; void selected; void agentJoints; void showOverlay;
+    void frame; void selected; void agentJoints; void showOverlay; void smooth; void displayPixels;
     draw();
   });
 
@@ -68,7 +71,11 @@
     if (!showOverlay || !data.has2d) return;
     const r = pictureRect();
     const at = (j: number) => {
-      const p = data.pixel(frame, j);
+      const offset = (frame * data.joints.length + j) * 2;
+      const p = smooth
+        ? (Number.isFinite(displayPixels[offset]) && Number.isFinite(displayPixels[offset + 1])
+          ? [displayPixels[offset], displayPixels[offset + 1]] : null)
+        : data.pixel(frame, j);
       return p ? [r.x + p[0] * r.scale, r.y + p[1] * r.scale] : null;
     };
     ctx.lineCap = 'round';
@@ -128,9 +135,12 @@
     <p class="missing muted">The original video isn’t at its saved location, so only the joints are shown.</p>
   {/if}
   <canvas bind:this={canvas} aria-hidden="true"></canvas>
-  <label class="toggle">
-    <input type="checkbox" bind:checked={showOverlay} /> 2D joints
-  </label>
+  <div class="overlay-controls">
+    <label><input type="checkbox" bind:checked={showOverlay} /> 2D joints</label>
+    <label title="Smooths the display using nearby frames. Model inputs, 3D positions and exported measurements stay unchanged.">
+      <input type="checkbox" bind:checked={smooth} disabled={!showOverlay || !data.has2d} /> Smooth overlay
+    </label>
+  </div>
 </div>
 
 <style>
@@ -139,12 +149,13 @@
   video { object-fit: contain; }
   canvas { pointer-events: none; }
   .missing { position: absolute; top: 1rem; left: 1rem; right: 1rem; margin: 0; }
-  .toggle {
+  .overlay-controls {
     position: absolute;
     left: 0.75rem;
     bottom: 0.75rem;
     display: flex;
-    gap: 0.4rem;
+    gap: 1rem;
+    flex-wrap: wrap;
     align-items: center;
     font-size: var(--step--1);
     color: var(--silver);
@@ -152,5 +163,6 @@
     padding: 0.3rem 0.6rem;
     border-radius: 6px;
   }
-  .toggle input { accent-color: var(--white); margin: 0; }
+  .overlay-controls label { display: flex; gap: 0.4rem; align-items: center; }
+  .overlay-controls input { accent-color: var(--white); margin: 0; }
 </style>

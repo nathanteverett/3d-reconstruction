@@ -14,6 +14,7 @@ Each clip in the library is one video of one person, processed into joint positi
 - Units are metres, stored to 0.1 mm. That is storage resolution, not accuracy.
 - Origin is the hip midpoint and moves with the body. x = image right, y = up (the camera's up), z = toward the camera.
 - `head` is the midpoint between the ears.
+- The app's optional **Smooth overlay** affects only the displayed 2D skeleton. `get_positions`, exported files and the 3D reconstruction retain their original coordinates; use those values for calculations.
 - Joint angles are computed from three joints, for example right elbow = angle between (right_shoulder − right_elbow) and (right_wrist − right_elbow).
 
 ## What the data cannot answer

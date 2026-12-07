@@ -46,7 +46,7 @@ def _ask(question: str) -> bool:
 
 def cmd_setup(args) -> int:
     """Record this Python for the app, then offer to download the 2D models."""
-    from motion_tool.paths import app_home
+    from motion_tool.paths import DEFAULT_MODEL, app_home
 
     home = app_home()
     settings_file = home / 'settings.json'
@@ -74,11 +74,33 @@ def cmd_setup(args) -> int:
         settings['lifter'] = args.model
     if args.model_path is not None:
         settings['lifter_path'] = str(Path(args.model_path).expanduser().resolve()) if args.model_path else ''
+    if args.checkpoint is not None:
+        checkpoint = Path(args.checkpoint).expanduser().resolve() if args.checkpoint else None
+        if checkpoint is not None and not checkpoint.is_file():
+            print(f'  3D checkpoint not found: {checkpoint}')
+            return 1
+        settings['checkpoint'] = str(checkpoint) if checkpoint else ''
     settings.update(python=sys.executable, hf_home=hf_home)
     if not (settings.get('lifter') or '').strip():
-        settings['lifter'] = 'none'
+        settings['lifter'] = DEFAULT_MODEL
+    # Upgrade the old empty demo and experiment-helper installs. Explicit developer
+    # overrides (including --model none) continue to work.
+    if args.model is None and settings['lifter'] in ('none', 'e08_adapter:create'):
+        settings['lifter'] = DEFAULT_MODEL
+        settings['lifter_path'] = ''
+        settings['checkpoint'] = ''
     settings.setdefault('lifter_path', '')
+    settings.setdefault('checkpoint', '')
     settings.setdefault('device', 'auto')
+    if settings['lifter'] == DEFAULT_MODEL:
+        from motion_tool.e08 import resolve_checkpoint, verify_checkpoint
+        try:
+            checkpoint = resolve_checkpoint(settings=settings)
+            verify_checkpoint(checkpoint)
+        except (OSError, ValueError) as error:
+            print(f'  Model setup is incomplete: {error}')
+            return 1
+        settings['checkpoint'] = str(checkpoint.resolve())
     home.mkdir(parents=True, exist_ok=True)
     settings_file.write_text(json.dumps(settings, indent=2) + '\n')
 
@@ -114,6 +136,16 @@ def cmd_setup(args) -> int:
 
     lifter = settings['lifter'] or 'none'
     print(f"  3D model: {'none connected' if lifter == 'none' else lifter}")
+    if settings['checkpoint']:
+        print(f"  Local checkpoint: {settings['checkpoint']}")
+    # Check the default model actually loads before declaring the install ready.
+    if ready and settings['lifter'] == DEFAULT_MODEL:
+        try:
+            from motion_tool.e08 import E08Lifter
+            E08Lifter(settings['checkpoint'])
+        except Exception as error:
+            print(f'  Model setup is incomplete: {error}')
+            return 1
     print('Setup is done. Open Motion Study.' if ready else 'Setup is not finished.')
     return 0 if ready else 1
 
@@ -223,6 +255,7 @@ def main(argv=None) -> int:
     p.add_argument('--model', default=None,
                    help="3D model for the app: 'none', 'debug-flat', or 'module:factory'")
     p.add_argument('--model-path', default=None, help='Folder containing the 3D model module')
+    p.add_argument('--checkpoint', default=None, help='Local 3D checkpoint for the app; pass an empty string to clear')
     p.set_defaults(func=cmd_setup)
 
     p = sub.add_parser('probe', help='Check whether a video can be processed')
@@ -233,8 +266,8 @@ def main(argv=None) -> int:
     p = sub.add_parser('run', help='Process a video into the library')
     p.add_argument('video')
     p.add_argument('--lifter', default=None,
-                   help="3D model: 'none' (default), 'debug-flat', or 'module:factory'. "
-                        'Also read from MOTION_STUDY_LIFTER.')
+                   help="Developer model override: 'none', 'debug-flat', or 'module:factory'. "
+                        'Defaults to the installed E08 model; also reads MOTION_STUDY_LIFTER.')
     p.add_argument('--device', default='auto', choices=['auto', 'mps', 'cuda', 'cpu'])
     p.add_argument('--progress', default='text', choices=['text', 'jsonl'])
     p.set_defaults(func=cmd_run)
@@ -256,4 +289,9 @@ def main(argv=None) -> int:
 
     args = parser.parse_args(argv)
     os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
+    if args.command != 'setup':
+        from motion_tool.paths import read_settings
+        settings = read_settings()
+        if settings.get('hf_home'):
+            os.environ.setdefault('HF_HOME', settings['hf_home'])
     return args.func(args)

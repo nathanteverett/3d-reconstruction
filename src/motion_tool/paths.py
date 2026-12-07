@@ -3,11 +3,13 @@
 The Tauri app and this package must agree on these locations. Both honour
 MOTION_STUDY_HOME so tests and development runs can use a scratch folder.
 """
+import json
 import os
 import sys
 from pathlib import Path
 
 APP_ID = 'dev.motionstudy.app'
+DEFAULT_MODEL = 'motion_tool.e08:create'
 
 
 def app_home() -> Path:
@@ -26,3 +28,11 @@ def library_dir(root: Path | None = None) -> Path:
 
 def bridge_file() -> Path:
     return app_home() / 'bridge.json'
+
+
+def read_settings() -> dict:
+    try:
+        settings = json.loads((app_home() / 'settings.json').read_text())
+        return settings if isinstance(settings, dict) else {}
+    except (OSError, ValueError):
+        return {}

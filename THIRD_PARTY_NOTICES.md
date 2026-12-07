@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repository's own code is licensed under Apache-2.0 ([LICENSE](LICENSE)). It does not include third-party model weights, datasets or footage. The components below are downloaded or installed separately, under their own terms.
+This repository's own code is licensed under Apache-2.0 ([LICENSE](LICENSE)). Code-only source archives exclude model weights, datasets and footage. The local macOS demo includes this project's compact E08 inference checkpoint; it does not include dataset files or personal footage, and has not been published as a public weight release. The third-party components below are downloaded or installed separately, under their own terms.
 
 ## Models downloaded at first run
 
@@ -13,7 +13,7 @@ Downloaded from Hugging Face at the revisions pinned in [src/motion_tool/fronten
 
 ## Dataset (not distributed)
 
-[AthletePose3D](https://github.com/calvinyeungck/AthletePose3D) is used to train and evaluate the 3D model. It is licensed for non-commercial scientific research only, and may not be redistributed without the authors' written permission. Neither the data nor checkpoints trained on it are included here. Cite the dataset when reporting results; see [CITATION.cff](CITATION.cff).
+[AthletePose3D](https://github.com/calvinyeungck/AthletePose3D) is used to train and evaluate the 3D model. It is licensed for non-commercial scientific research only, and may not be redistributed without the authors' written permission. The dataset is excluded from both distribution formats. The separate code-only source archive also excludes trained checkpoints; the local demo includes the E08 inference checkpoint for the local project demo. Cite the dataset when reporting results; see [CITATION.cff](CITATION.cff).
 
 ## Software in the desktop app
 

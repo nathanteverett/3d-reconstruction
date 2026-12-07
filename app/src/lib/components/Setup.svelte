@@ -53,9 +53,10 @@
     <button class="primary done" onclick={onready}>Done</button>
   {:else}
     <header>
-      <h1>Finish setup in Terminal</h1>
+      <h1>Install Motion Study</h1>
       <p class="muted">
-        Run this once. It installs the engine and asks before downloading the 2D pose models (about 500 MB).
+        Run the installer once. It prepares the app and its models automatically.
+        Then add a video and connect your agent.
       </p>
     </header>
     <pre class="selectable">{command}</pre>

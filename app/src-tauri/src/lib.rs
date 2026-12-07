@@ -24,6 +24,8 @@ pub struct Settings {
     lifter: String,
     /// Extra folder added to PYTHONPATH so a custom model module can be imported.
     lifter_path: String,
+    /// Local checkpoint read by the selected model adapter; never copied or uploaded.
+    checkpoint: String,
     /// "auto", "mps", "cuda" or "cpu".
     device: String,
     /// Optional Hugging Face cache folder for the 2D frontend weights.
@@ -34,8 +36,9 @@ impl Default for Settings {
     fn default() -> Self {
         Settings {
             python: default_python(),
-            lifter: "none".into(),
+            lifter: "motion_tool.e08:create".into(),
             lifter_path: String::new(),
+            checkpoint: String::new(),
             device: "auto".into(),
             hf_home: default_hf_home(),
         }
@@ -136,6 +139,9 @@ fn engine_command(home: &Path, settings: &Settings, args: &[&str]) -> Command {
     command.env("MOTION_STUDY_HOME", home);
     command.env("PYTHONUNBUFFERED", "1");
     command.env("MOTION_STUDY_LIFTER", &settings.lifter);
+    if !settings.checkpoint.trim().is_empty() {
+        command.env("MOTION_STUDY_CHECKPOINT", settings.checkpoint.trim());
+    }
     if !settings.hf_home.trim().is_empty() {
         command.env("HF_HOME", settings.hf_home.trim());
     }
@@ -320,12 +326,25 @@ fn export_motion(state: State<AppState>, clip_id: String, destination: String) -
     fs::copy(source, destination).map(|_| ()).map_err(|e| e.to_string())
 }
 
-/// The command that installs the engine and downloads the 2D models (`install.sh` asks first).
+fn shell_quote(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "'\\''"))
+}
+
+/// The installer travels beside the bundled app, independent of its build location.
+fn bundled_install_directory(executable: &Path) -> Option<PathBuf> {
+    let bundle = executable.ancestors().find(|path| path.extension().is_some_and(|ext| ext == "app"))?;
+    let folder = bundle.parent()?;
+    folder.join("install.sh").is_file().then(|| folder.to_path_buf())
+}
+
+/// One install command for dependencies and the default model.
 #[tauri::command]
 fn install_command() -> String {
     let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
     let repo = manifest.parent().and_then(Path::parent).unwrap_or(manifest);
-    format!("cd '{}' && ./install.sh", repo.display())
+    let directory = std::env::current_exe().ok().and_then(|exe| bundled_install_directory(&exe))
+        .unwrap_or_else(|| repo.to_path_buf());
+    format!("cd {} && ./install.sh", shell_quote(&directory.to_string_lossy()))
 }
 
 #[tauri::command]
@@ -343,8 +362,8 @@ fn agent_setup(state: State<AppState>) -> Value {
             "env": env,
         }}},
         "claude_code": format!(
-            "claude mcp add motion-study --env MOTION_STUDY_HOME=\"{home}\" -- \"{}\" -m motion_tool mcp",
-            settings.python
+            "claude mcp add motion-study --env {} -- {} -m motion_tool mcp",
+            shell_quote(&format!("MOTION_STUDY_HOME={home}")), shell_quote(&settings.python)
         ),
         "library": library(&state.home).to_string_lossy(),
     })
@@ -462,6 +481,28 @@ mod tests {
         let venv = repo_venv_python();
         assert!(venv.ends_with(".venv/bin/python"));
         assert!(!venv.to_string_lossy().contains(".."));
+        assert_eq!(Settings::default().lifter, "motion_tool.e08:create");
+    }
+
+    #[test]
+    fn installer_follows_relocated_bundle_and_quotes_special_characters() {
+        let root = std::env::temp_dir().join(format!("Motion Study test {}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&root).unwrap();
+        fs::write(root.join("install.sh"), "#!/bin/sh\n").unwrap();
+        let executable = root.join("Motion Study.app/Contents/MacOS/motion-study");
+        assert_eq!(bundled_install_directory(&executable), Some(root.clone()));
+        assert_eq!(shell_quote("User's $folder"), "'User'\\''s $folder'");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn checkpoint_setting_is_backward_compatible_and_reaches_engine() {
+        let legacy: Settings = serde_json::from_str(r#"{"lifter":"none"}"#).unwrap();
+        assert!(legacy.checkpoint.is_empty());
+        let settings = Settings { checkpoint: "/tmp/model folder/best.pt".into(), ..legacy };
+        let command = engine_command(Path::new("/tmp/motion-test"), &settings, &["doctor"]);
+        let checkpoint = command.get_envs().find(|(key, _)| *key == "MOTION_STUDY_CHECKPOINT");
+        assert_eq!(checkpoint.unwrap().1.unwrap(), "/tmp/model folder/best.pt");
     }
 
     #[test]

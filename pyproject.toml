@@ -27,4 +27,4 @@ motion = "motion_tool.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-motion_tool = ["frontend_versions.json", "agent_guide.md"]
+motion_tool = ["frontend_versions.json", "agent_guide.md", "weights/e08.pt", "weights/e08.json"]

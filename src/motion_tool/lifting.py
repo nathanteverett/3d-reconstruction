@@ -1,8 +1,7 @@
 """The model seam: where a 2D-to-3D reconstruction model plugs in.
 
-Nothing here reconstructs 3D. The default lifter is ``none``: the app still runs the 2D
-frontend, writes a motion file with 2D joints, and shows an empty 3D pane. When a model is
-ready, write a small adapter and point the app or CLI at it:
+E08 is the default model for the app and CLI. Custom adapters and the explicit ``none``
+2D-only developer mode remain available through command-line overrides:
 
     # my_lifter.py
     import numpy as np
@@ -42,6 +41,7 @@ from typing import Callable, Protocol, runtime_checkable
 import numpy as np
 
 from motion_tool.skeleton import JOINTS
+from motion_tool.paths import DEFAULT_MODEL, read_settings
 
 
 @dataclass
@@ -108,7 +108,8 @@ BUILTIN = {'none': NoLifter, 'debug-flat': FlatDebugLifter}
 
 def load_lifter(spec: str | None = None) -> Lifter:
     """``none`` | ``debug-flat`` | ``package.module:factory`` (factory returns a Lifter)."""
-    spec = (spec or os.environ.get('MOTION_STUDY_LIFTER') or 'none').strip()
+    settings = read_settings()
+    spec = (spec or os.environ.get('MOTION_STUDY_LIFTER') or settings.get('lifter') or DEFAULT_MODEL).strip()
     if spec in BUILTIN:
         return BUILTIN[spec]()
     if ':' not in spec:

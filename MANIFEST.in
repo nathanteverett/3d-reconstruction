@@ -1,0 +1,12 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md CITATION.cff
+recursive-include src *.py *.json *.md
+include src/motion_tool/weights/e08.pt
+prune analysis
+prune experiments
+prune app
+prune tests
+prune docs
+prune scripts
+prune dist
+prune build
+global-exclude __pycache__ *.py[cod] .DS_Store
