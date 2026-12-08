@@ -1,8 +1,0 @@
-{
-  "state": "finished",
-  "artifact": "nathanteverett/3d-reconstruction/e08-held-out-test-results:v0",
-  "artifact_state": "COMMITTED",
-  "files_verified": 6,
-  "file_digests_match": true,
-  "test_inference_completed": true
-}

@@ -1,7 +1,0 @@
-{
-  "train_clips": 2856,
-  "validation_clips": 1154,
-  "test_used": false,
-  "contract_sha256": "a211a1d5445913ef073bc82220118e1da29fe653e0ad092923f7f452e0d8243c",
-  "hashes_verified": true
-}

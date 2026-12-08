@@ -1,7 +1,0 @@
-{
-  "run_id": "cyqpsuzz",
-  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/cyqpsuzz",
-  "status": "completed",
-  "input_artifact": "nathanteverett/3d-reconstruction/e03-filter-pilot-inputs:v0",
-  "results_artifact": "nathanteverett/3d-reconstruction/e03-filter-pilot-results:v1"
-}

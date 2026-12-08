@@ -1,6 +1,0 @@
-{
-  "status": "failed_before_training",
-  "training_updates": 0,
-  "wandb_run_created": false,
-  "reason": "Installed W&B client has no wandb.util.generate_id; replaced with standard-library UUID run ID."
-}

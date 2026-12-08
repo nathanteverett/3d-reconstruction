@@ -1,7 +1,0 @@
-{
-  "run_id": "xq5gayxd",
-  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/xq5gayxd",
-  "status": "completed",
-  "input_artifact": "nathanteverett/3d-reconstruction/e03-full-validation-inputs:v0",
-  "results_artifact": "nathanteverett/3d-reconstruction/e03-full-validation-results:v2"
-}

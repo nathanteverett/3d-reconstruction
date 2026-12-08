@@ -10,7 +10,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-# Versions match the recorded research environment (experiments/E01/environment.lock.txt).
+# Versions pinned to the tested Apple-silicon Python 3.12 environment.
 dependencies = [
     "numpy==2.5.5",
     "opencv-python-headless==5.1.0.95",

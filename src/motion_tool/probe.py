@@ -16,7 +16,7 @@ KNOWN_CODECS = {'apcn': 'ProRes', 'apch': 'ProRes', 'apcs': 'ProRes', 'apco': 'P
                 'vp09': 'VP9', 'vp9': 'VP9', 'vp80': 'VP8', 'vp8': 'VP8', 'dvh1': 'Dolby Vision HEVC'}
 MIN_FRAMES = 28  # one full 27-frame window plus one
 LONG_CLIP_SECONDS = 60.0
-FRONTEND_FRAMES_PER_SECOND = 3.2  # measured on an M1 (ROADMAP inference timing, 2026-12-02)
+FRONTEND_FRAMES_PER_SECOND = 3.2  # measured on Apple silicon (E02 inference timing)
 FIXED_OVERHEAD_SECONDS = 20.0  # model loading and writing, rough
 
 

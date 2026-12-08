@@ -1,9 +1,0 @@
-{
-  "checkpoint_reload_max_abs_difference_m": 0.0,
-  "reloaded_rmse_mm": 26.68991267919322,
-  "all_predictions_finite": true,
-  "automated_tests_passed": 4,
-  "evaluated_unique_frames": 186,
-  "update_500_prediction_max_abs_difference_m": 0.0,
-  "update_500_weights_max_abs_difference": 0.0
-}

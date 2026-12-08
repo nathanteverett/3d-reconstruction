@@ -41,7 +41,7 @@ The result is `dist/motion-study-0.1.0-source.tar.gz`, with a SHA-256 sidecar. I
 
 `SOURCE_MANIFEST.json` records every included source file's hash and size. The builder uses explicit allowed paths and extensions, rejects symlinks, normalizes archive metadata, and verifies the archive against its manifest. Repeated builds from identical source produce identical bytes. The builders read the working tree, so review current edits before sharing an archive.
 
-The full repository's [research history](https://github.com/nathanteverett/3d-reconstruction) is separate. The source archive omits `experiments/`, `analysis/` and research-only tests; it does not include the data or full environment required to reproduce training. To create an installable demo from code-only source, the builder also needs the verified compact E08 weights obtained through an appropriate local project copy.
+The research progression is summarized in [docs/RESEARCH.md](RESEARCH.md). The source archive omits training datasets and checkpoints; it does not include the data or full environment required to reproduce training. To create an installable demo from code-only source, the builder also needs the verified compact E08 weights obtained through an appropriate local project copy.
 
 ## Python package
 

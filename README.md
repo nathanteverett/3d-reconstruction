@@ -72,7 +72,7 @@ E08 uses 13 joints, 87-frame windows, four S→T→S→T blocks, width 128 and f
 | Velocity-error P99 | 2,072.42 mm/s | **2,006.59 mm/s** |
 | Training, validation and final comparison | **6.45 hours** | 20.39 hours |
 
-Both models were scored on the same 1,152 validation clips / 293,584 frames from the supplied AthletePose3D release. E08 completed five epochs; epoch 5 was selected by validation coordinate RMSE. This is a one-seed validation comparison, not E08 test-set accuracy or a matched literature benchmark. Longer context improved several error tails, while average joint position error and jerk tails were slightly worse. [Metric definitions and limitations](docs/MODEL.md) · [E08 W&B run](https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/5d16a15b)
+Both models were scored on the same 1,152 validation clips / 293,584 frames from the supplied AthletePose3D release. E08 completed five epochs; epoch 5 was selected by validation coordinate RMSE. This is a one-seed validation comparison, not E08 test-set accuracy or a matched literature benchmark. Longer context improved several error tails, while average joint position error and jerk tails were slightly worse. [Metric definitions and limitations](docs/MODEL.md) · [Research progression (E01–E09)](docs/RESEARCH.md)
 
 **Final frozen-model test:** E08 epoch 5 scored **48.49 mm coordinate RMSE** and **51.69 mm mean joint position error** on 1,142 test clips / 279,578 frames. Two short clips were excluded by the same 87-frame rule. Model selection was fixed before evaluation. [Test protocol, coverage and metrics](docs/MODEL.md#final-test-evaluation-december-7-2026).
 
@@ -97,7 +97,7 @@ npm run build
 
 The [distribution guide](docs/DISTRIBUTION.md) covers two separate artifacts: an installable local macOS demo with E08 inference weights, and a code-only source archive without weights. Both exclude personal footage, local settings, training data and caches. The local demo has not been published and is not a signed/notarized public installer.
 
-The full research checkout retains architectural decisions in `ROADMAP.md`, the demo plan in `DEMO_ROADMAP.md` and historical plans under `experiments/`. Those records are preserved separately from the demo source archive. Experiment numbers are assigned when runs launch; E02's historical E10 storage is retained for provenance. The source archive is an inference/demo distribution, not a complete training reproduction kit. [Full research repository](https://github.com/nathanteverett/3d-reconstruction)
+The research progression from baseline to E08 is summarized in [docs/RESEARCH.md](docs/RESEARCH.md), with full model details and test tables in [docs/MODEL.md](docs/MODEL.md). This repository is an inference and demo distribution, not a complete training reproduction kit.
 
 ## License and data
 

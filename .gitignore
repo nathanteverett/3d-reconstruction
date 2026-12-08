@@ -8,16 +8,15 @@
 __pycache__/
 *.pyc
 wandb/
-experiments/*/cache/
-experiments/*/runs/
-experiments/*/attempts/*/runs/
-experiments/*/setup_checks.json
-analysis/data_audit_2026-11-30/samples/
-analysis/data_audit_2026-11-30/reference/
-analysis/data_audit_2026-11-30/figures/
-analysis/data_audit_2026-11-30/label_excerpt.csv
-analysis/data_audit_2026-11-30/sample_audit.json
-analysis/data_audit_2026-11-30/*_archive_index.json
+
+# Local research archives, internal plans, and research-only tests stay outside distribution.
+/experiments/
+/analysis/
+/ROADMAP.md
+/DEMO_ROADMAP.md
+/DEMO_BUILD_PLAN.md
+/tests/test_e01_evaluation.py
+/tests/test_e10_*.py
 
 # Dataset-derived arrays, footage, and model binaries stay outside source control.
 *.npy
@@ -53,5 +52,5 @@ clip.json
 frontend.json
 bridge.json
 settings.json
+!/app/.vscode/settings.json
 app_settings_before.json
-experiments/*/app_preview/manifest.json

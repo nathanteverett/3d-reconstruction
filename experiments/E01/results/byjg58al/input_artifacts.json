@@ -1,7 +1,0 @@
-{
-  "plan": "nathanteverett/3d-reconstruction/e01-plan:v2",
-  "source": "nathanteverett/3d-reconstruction/e01-source:v2",
-  "frontend": "nathanteverett/3d-reconstruction/e01-frontend:v0",
-  "configuration": "nathanteverett/3d-reconstruction/e01-run-config:v0",
-  "data": "nathanteverett/3d-reconstruction/e01-data-manifest:v0"
-}

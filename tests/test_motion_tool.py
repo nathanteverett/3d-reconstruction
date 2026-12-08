@@ -117,13 +117,6 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(probe.describe_codec('avc1'), 'H.264')
         self.assertEqual(probe.describe_codec('apcn'), 'ProRes')
 
-    @unittest.skipUnless((ROOT / 'IMG_6066.MOV').exists(), 'local personal clip not present')
-    def test_accepts_phone_hevc_in_display_orientation(self):
-        result = probe.probe(ROOT / 'IMG_6066.MOV')
-        self.assertTrue(result['ok'], result)
-        self.assertEqual((result['width'], result['height']), (1080, 1920))
-        self.assertEqual(result['codec'], 'HEVC')
-
 
 class LifterTests(unittest.TestCase):
     def data(self, frames=6):

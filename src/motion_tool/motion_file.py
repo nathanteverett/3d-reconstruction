@@ -1,6 +1,6 @@
 """Motion file v0.2: joint positions over time, laid out for agents and viewers.
 
-Layout (see DEMO_BUILD_PLAN.md, Phase 1):
+Layout:
 - ``t``: one timestamp per frame, seconds from the first decoded frame.
 - ``position[joint]``: one ``[x, y, z]`` per frame in metres (4 decimals = 0.1 mm), or ``null``.
 - ``image_2d[joint]``: one ``[u, v]`` per frame in display-oriented pixels (1 decimal), or ``null``.

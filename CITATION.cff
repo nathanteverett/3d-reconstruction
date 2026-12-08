@@ -9,7 +9,7 @@ authors:
     family-names: Everett
 version: 0.1.0
 license: Apache-2.0
-date-released: 2026-12-03
+date-released: 2026-12-08
 repository-code: "https://github.com/nathanteverett/3d-reconstruction"
 references:
   - type: generic

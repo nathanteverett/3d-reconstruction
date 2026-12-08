@@ -1,5 +1,5 @@
 /* Motion Study tokens. Colour carries meaning: orange = left limbs, cyan = right limbs,
-   yellow = moments an agent pointed at. See DEMO_BUILD_PLAN.md, Design direction. */
+   yellow = moments an agent pointed at. */
 :root {
   --plate: #3a3f44;
   --plate-deep: #2f3337;

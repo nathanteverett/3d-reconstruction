@@ -15,7 +15,7 @@ Final frozen E08 test evaluation is complete: 48.49 mm position coordinate RMSE 
 - Allowlisted demo ZIP and code-only source archive, each with a content manifest and checksum.
 - Research history retained separately; personal footage, training data, local settings and caches excluded from the packages.
 
-The local engine/model checks (37), overlay checks (4), desktop-shell checks (4), and Svelte checks passed. The optimized native app build passed. Packaging verification records are kept beside the archives in the full checkout's `dist` folder.
+The local engine/model checks (36), overlay checks (4), desktop-shell checks (4), and Svelte checks passed. The optimized native app build passed. Packaging verification records are kept beside the archives in the local `dist` folder.
 
 ## Final hands-on checks
 
@@ -30,4 +30,4 @@ The local engine/model checks (37), overlay checks (4), desktop-shell checks (4)
 - `motion-study-0.1.0-source.tar.gz`: source and runtime tests, without model weights or research data.
 - Each archive has a `.sha256` sidecar and an internal file manifest.
 
-See [installation and distribution](DISTRIBUTION.md), [model identity and results](MODEL.md), and [third-party notices](../THIRD_PARTY_NOTICES.md).
+See [installation and distribution](DISTRIBUTION.md), [model identity and results](MODEL.md), [research notes](RESEARCH.md), and [third-party notices](../THIRD_PARTY_NOTICES.md).

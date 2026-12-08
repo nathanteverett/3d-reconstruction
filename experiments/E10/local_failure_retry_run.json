@@ -1,8 +1,0 @@
-{
-  "id": "r1agmygg",
-  "url": "https://forge.coreweave.com/wandb/nathanteverett/3d-reconstruction/runs/r1agmygg",
-  "artifact": "nathanteverett/3d-reconstruction/e10-local-failure-retry:v0",
-  "status": "completed",
-  "cuda_cache_changed": false,
-  "training_started": false
-}

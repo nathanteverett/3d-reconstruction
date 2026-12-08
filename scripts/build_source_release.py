@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     '.gitignore', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CITATION.cff',
     'pyproject.toml', 'MANIFEST.in', 'install.sh', 'Install Motion Study.command',
-    'docs/MODEL.md', 'docs/DISTRIBUTION.md', 'docs/RELEASE.md', 'scripts/build_source_release.py',
+    'docs/MODEL.md', 'docs/DISTRIBUTION.md', 'docs/RELEASE.md', 'docs/RESEARCH.md', 'scripts/build_source_release.py',
     'scripts/build_demo_release.py', 'scripts/export_e08_inference.py',
     'src/motion_tool/agent_guide.md', 'src/motion_tool/frontend_versions.json',
     'app/.gitignore', 'app/package.json', 'app/package-lock.json',
