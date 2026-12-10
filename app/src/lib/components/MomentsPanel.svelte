@@ -16,7 +16,7 @@
 <div class="moments">
   <div class="head">
     <h2>Agent moments</h2>
-    <span class="status" class:live={agentSeen}>{agentSeen ? 'Agent connected' : 'Waiting for an agent'}</span>
+    <span class="status" class:live={agentSeen}>{agentSeen ? 'Moment received' : 'Waiting for a moment'}</span>
   </div>
 
   {#if moments.length}

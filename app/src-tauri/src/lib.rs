@@ -348,25 +348,22 @@ fn install_command() -> String {
 }
 
 #[tauri::command]
-fn agent_setup(state: State<AppState>) -> Value {
-    let settings = read_settings(&state.home);
-    let home = state.home.to_string_lossy().to_string();
-    let mut env = json!({"MOTION_STUDY_HOME": home});
-    if !settings.hf_home.trim().is_empty() {
-        env["HF_HOME"] = json!(settings.hf_home.trim());
-    }
-    json!({
-        "json": {"mcpServers": {"motion-study": {
-            "command": settings.python,
-            "args": ["-m", "motion_tool", "mcp"],
-            "env": env,
-        }}},
-        "claude_code": format!(
-            "claude mcp add motion-study --env {} -- {} -m motion_tool mcp",
-            shell_quote(&format!("MOTION_STUDY_HOME={home}")), shell_quote(&settings.python)
-        ),
-        "library": library(&state.home).to_string_lossy(),
+async fn agent_setup(state: State<'_, AppState>, client: Option<String>) -> Result<Value, String> {
+    let home = state.home.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let settings = read_settings(&home);
+        let mut args = vec!["agent-setup"];
+        if let Some(name) = client.as_deref() {
+            args.extend(["--open", name]);
+        }
+        let result = run_engine_json(&home, &settings, &args)?;
+        match result["error"].as_str() {
+            Some(message) => Err(message.to_owned()),
+            None => Ok(result),
+        }
     })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 /// Localhost listener for `show_moment` from the MCP server. Writes bridge.json with port and token.

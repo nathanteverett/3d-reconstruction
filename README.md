@@ -41,7 +41,9 @@ The engine also works from the installed folder:
 
 ## Connect your agent
 
-Open **Connect an agent** in Motion Study for the exact configuration for your computer. Clients that accept an `mcpServers` configuration can use:
+Open **Connect an agent** in Motion Study and choose your client. For Claude Desktop or Cursor, click **Add to** and finish installation in that app. For Codex CLI or Claude Code, copy and run the command shown. To check the connection, ask your agent “Which clips are in my Motion Study library?”
+
+**Manual setup** provides the configuration for this computer. Clients that accept an `mcpServers` configuration can use:
 
 ```json
 {

@@ -29,6 +29,7 @@ wandb/
 *.safetensors
 
 # Demo app: processed clips, exports and recordings stay local.
+/demo/
 *.MOV
 *.MP4
 *.M4V

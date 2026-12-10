@@ -318,6 +318,36 @@ class McpToolTests(unittest.TestCase):
         finally:
             server.close()
 
+    def test_desktop_installers_preserve_local_paths(self):
+        import base64
+        import shlex
+        from urllib.parse import parse_qs, urlparse
+        from zipfile import ZipFile
+        from motion_tool.agent_setup import open_installer, setup_details
+
+        server = {'command': "/opt/User's Python/bin/python", 'args': ['-m', 'motion_tool', 'mcp'],
+                  'env': {'MOTION_STUDY_HOME': '/Users/Test/Motion Études'}}
+        details = setup_details(server)
+        for client in ('claude_code', 'codex'):
+            args = shlex.split(details[client])
+            self.assertIn('MOTION_STUDY_HOME=/Users/Test/Motion Études', args)
+            self.assertEqual(args[args.index('--') + 1:], [server['command'], *server['args']])
+
+        with mock.patch('motion_tool.agent_setup.subprocess.run') as launch:
+            launch.return_value.returncode = 0
+            open_installer('cursor', server)
+            link = urlparse(launch.call_args.args[0][-1])
+            self.assertEqual(link.scheme, 'cursor')
+            config = parse_qs(link.query)['config'][0]
+            self.assertEqual(json.loads(base64.b64decode(config)), server)
+
+            open_installer('claude-desktop', server)
+            with ZipFile(launch.call_args.args[0][-1]) as bundle:
+                manifest = json.loads(bundle.read('manifest.json'))
+                self.assertEqual(manifest['server']['mcp_config']['env'], server['env'])
+                launcher = bundle.read(manifest['server']['entry_point']).decode()
+                self.assertEqual(shlex.split(launcher), ['exec', server['command'], *server['args']])
+
     def test_mcp_server_registers_tools(self):
         from motion_tool.mcp_server import build_server
 

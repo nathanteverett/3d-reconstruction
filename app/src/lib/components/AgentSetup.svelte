@@ -2,64 +2,126 @@
   import { onMount } from 'svelte';
   import { api, type AgentSetup } from '$lib/api';
 
+  type Client = 'claude-desktop' | 'cursor' | 'codex' | 'claude_code' | 'other';
+  let client = $state<Client>('claude-desktop');
   let setup = $state<AgentSetup | null>(null);
-  let copied = $state<string | null>(null);
-  let tab = $state<'desktop' | 'code'>('desktop');
+  let busy = $state(false);
+  let message = $state('');
+  let error = $state('');
+  let manual = $state(false);
+  const desktop = $derived(client === 'claude-desktop' || client === 'cursor');
+  const name = $derived(client === 'cursor' ? 'Cursor' : 'Claude Desktop');
+  const command = $derived(client === 'codex' || client === 'claude_code');
+  const text = $derived(!setup ? '' : client === 'codex' || client === 'claude_code'
+    ? setup[client] : JSON.stringify(setup.json, null, 2));
 
-  onMount(async () => {
-    setup = await api.agentSetup();
-  });
+  onMount(load);
 
-  const text = $derived(
-    setup ? (tab === 'desktop' ? JSON.stringify(setup.json, null, 2) : setup.claude_code) : ''
-  );
+  async function load() {
+    error = '';
+    try {
+      setup = await api.agentSetup();
+    } catch (e) {
+      error = String(e);
+    }
+  }
+
+  function reset() {
+    manual = false;
+    message = '';
+    error = '';
+  }
+
+  async function install() {
+    if (client !== 'claude-desktop' && client !== 'cursor') return;
+    busy = true;
+    message = '';
+    error = '';
+    try {
+      await api.openAgentInstaller(client);
+      message = `Finish installing Motion Study in ${name}.`;
+    } catch (e) {
+      error = String(e);
+      manual = true;
+    } finally {
+      busy = false;
+    }
+  }
 
   async function copy() {
-    await navigator.clipboard.writeText(text);
-    copied = tab;
-    setTimeout(() => (copied = null), 1600);
+    busy = true;
+    error = '';
+    message = '';
+    try {
+      await navigator.clipboard.writeText(text);
+      message = command ? 'Command copied.' : 'Configuration copied.';
+    } catch {
+      error = 'Select the text above and copy it manually.';
+    } finally {
+      busy = false;
+    }
   }
 </script>
 
-{#if setup}
-  <div class="agent">
-    <p class="muted">
-      Ask questions in your own agent. It reads your processed clips through these tools and can move this
-      window to the moment it is talking about.
-    </p>
-    <div class="tabs" role="tablist">
-      <button role="tab" class="quiet" class:active={tab === 'desktop'} aria-selected={tab === 'desktop'}
-        onclick={() => (tab = 'desktop')}>Claude Desktop, Cursor and others</button>
-      <button role="tab" class="quiet" class:active={tab === 'code'} aria-selected={tab === 'code'}
-        onclick={() => (tab = 'code')}>Claude Code</button>
-    </div>
-    <pre class="selectable">{text}</pre>
-    <div class="row">
-      <button onclick={copy}>{copied === tab ? 'Copied' : 'Copy'}</button>
-      <span class="dim">
-        {tab === 'desktop' ? 'Add this to the agent’s MCP server settings, then restart it.' : 'Run this once in a terminal.'}
-      </span>
-    </div>
-  </div>
-{/if}
+<div class="agent">
+  {#if setup}
+    <p class="muted">Give your agent access to your processed clips so it can answer questions and show moments in the viewer.</p>
+    <label>
+      Agent
+      <select bind:value={client} onchange={reset} disabled={busy}>
+        <option value="claude-desktop">Claude Desktop</option>
+        <option value="cursor">Cursor</option>
+        <option value="codex">Codex CLI</option>
+        <option value="claude_code">Claude Code</option>
+        <option value="other">Other MCP client</option>
+      </select>
+    </label>
+    {#if desktop}
+      <div class="row">
+        <button class="primary" onclick={install} disabled={busy}>Add to {name}</button>
+        <button class="quiet" aria-expanded={manual} disabled={busy} onclick={() => (manual = !manual)}>
+          {manual ? 'Hide manual setup' : 'Manual setup'}
+        </button>
+      </div>
+    {/if}
+    {#if !desktop || manual}
+      <p class="muted">{command
+        ? (client === 'claude_code' ? 'Run this in the project where you use Claude Code.' : 'Run this once in Terminal, then start a new Codex session.')
+        : 'Add the motion-study entry to your agent’s MCP server settings, then restart the agent.'}</p>
+      <pre class="selectable">{text}</pre>
+      <button class="copy" onclick={copy} disabled={busy}>Copy {command ? 'command' : 'configuration'}</button>
+    {/if}
+  {:else if !error}
+    <p class="muted">Loading agent setup…</p>
+  {/if}
+  {#if error}
+    <p role="alert" class="error selectable">{error}</p>
+    {#if !setup}<button class="copy" onclick={load}>Try again</button>{/if}
+  {/if}
+  <div role="status">{message}</div>
+  {#if setup}
+    <p class="dim">After setup, ask your agent “Which clips are in my Motion Study library?”</p>
+  {/if}
+</div>
 
 <style>
-  .agent { display: grid; gap: 0.75rem; max-width: 44rem; }
+  .agent { display: grid; gap: 0.75rem; max-width: 44rem; min-width: 0; }
   p { margin: 0; }
-  .tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--rule); }
-  .tabs button { border-radius: 0; padding: 0.4rem 0.5rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .tabs button.active { color: var(--white); border-bottom-color: var(--white); }
+  label { display: grid; gap: 0.25rem; max-width: 18rem; font-size: var(--step--1); }
+  select { font-size: var(--step-0); }
+  .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .copy { justify-self: start; }
   pre {
     margin: 0;
     padding: 0.85rem 1rem;
     background: var(--plate-deep);
     border-radius: 6px;
     font-size: var(--step--1);
-    line-height: 1.5;
     white-space: pre-wrap;
-    word-break: break-all;
-    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    overflow-wrap: anywhere;
     color: var(--silver);
   }
-  .row { display: flex; gap: 0.75rem; align-items: center; font-size: var(--step--1); }
+  .error { color: var(--alert); }
+  .dim, [role='status'] { font-size: var(--step--1); }
+  [role='status']:empty { display: none; }
 </style>

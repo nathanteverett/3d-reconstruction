@@ -86,7 +86,7 @@ export interface LoadedClip {
 export interface AgentSetup {
   json: unknown;
   claude_code: string;
-  library: string;
+  codex: string;
 }
 
 export type EngineEvent =
@@ -110,6 +110,7 @@ export const api = {
   clearMoments: (clipId: string) => invoke<void>('clear_moments', { clipId }),
   exportMotion: (clipId: string, destination: string) => invoke<void>('export_motion', { clipId, destination }),
   agentSetup: () => invoke<AgentSetup>('agent_setup'),
+  openAgentInstaller: (client: 'claude-desktop' | 'cursor') => invoke('agent_setup', { client }),
 };
 
 export const onEngine = (handler: (e: EngineEvent) => void): Promise<UnlistenFn> =>

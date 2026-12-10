@@ -238,6 +238,22 @@ def cmd_download(args) -> int:
     return 0
 
 
+def cmd_agent_setup(args) -> int:
+    from motion_tool.agent_setup import open_installer, server_config, setup_details
+
+    server = server_config()
+    if args.client:
+        try:
+            open_installer(args.client, server)
+        except (OSError, RuntimeError) as error:
+            print(json.dumps({'error': str(error)}))
+            return 1
+        print(json.dumps({'opened': True}))
+    else:
+        print(json.dumps(setup_details(server)))
+    return 0
+
+
 def cmd_mcp(args) -> int:
     from motion_tool.mcp_server import serve
 
@@ -283,6 +299,10 @@ def main(argv=None) -> int:
 
     p = sub.add_parser('download-models', help='Download the pinned 2D frontend models')
     p.set_defaults(func=cmd_download)
+
+    p = sub.add_parser('agent-setup', help='Show MCP settings or open a desktop client installer')
+    p.add_argument('--open', dest='client', choices=['claude-desktop', 'cursor'])
+    p.set_defaults(func=cmd_agent_setup)
 
     p = sub.add_parser('mcp', help='Run the MCP server on stdio')
     p.set_defaults(func=cmd_mcp)
