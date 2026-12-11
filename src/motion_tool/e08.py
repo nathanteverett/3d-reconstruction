@@ -1,4 +1,4 @@
-"""Motion Study's default E08 model, included in the installable demo package.
+"""Motion Study's historical E08 adapter, retained for explicit local use.
 
 Loads the verified 87-frame epoch-5 checkpoint in place; the packaged architecture is
 an exact copy of the frozen training source. The shared complete-window inference
@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 from motion_tool.e02 import E02Lifter, _sha256
-from motion_tool.paths import DEFAULT_MODEL, read_settings
+from motion_tool.paths import read_settings
 
 DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[2] / 'experiments/E08/runs/5d16a15b/best.pt'
 CHECKPOINT_SHA256 = 'f195ed820e7818d6f0f485b0b49538d2c25bc7e5a463ebbfbcf7f86b22573e2d'
@@ -25,7 +25,7 @@ def resolve_checkpoint(checkpoint=None, *, settings=None) -> Path:
         return Path(override).expanduser()
     settings = read_settings() if settings is None else settings
     saved = settings.get('checkpoint')
-    if settings.get('lifter') in (DEFAULT_MODEL, 'e08_adapter:create') and saved:
+    if settings.get('lifter') in ('motion_tool.e08:create', 'e08_adapter:create') and saved:
         path = Path(saved).expanduser()
         if path.is_file():
             return path

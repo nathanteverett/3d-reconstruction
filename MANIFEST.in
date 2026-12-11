@@ -1,6 +1,6 @@
 include README.md LICENSE THIRD_PARTY_NOTICES.md CITATION.cff
 recursive-include src *.py *.json *.md
-include src/motion_tool/weights/e08.pt
+include src/motion_tool/weights/e11.pt
 prune analysis
 prune experiments
 prune app

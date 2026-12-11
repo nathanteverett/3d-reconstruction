@@ -4,6 +4,7 @@
   import { revealItemInDir } from '@tauri-apps/plugin-opener';
   import { api, fileUrl, type LoadedClip, type Moment } from '$lib/api';
   import { MotionData } from '$lib/motion';
+  import { createVideoSeekController } from '$lib/videoSync';
   import VideoPane from './VideoPane.svelte';
   import Viewer3D from './Viewer3D.svelte';
   import Timeline from './Timeline.svelte';
@@ -14,18 +15,21 @@
     clipId,
     incoming,
     agentSeen,
+    time = $bindable(0),
+    clipTitle = $bindable(''),
     onback,
   }: {
     clipId: string;
     incoming: { moment: Moment; nonce: number } | null;
     agentSeen: boolean;
+    time?: number;
+    clipTitle?: string;
     onback: () => void;
   } = $props();
 
   let clip = $state<LoadedClip | null>(null);
   let data = $state<MotionData | null>(null);
   let failure = $state<string | null>(null);
-  let time = $state(0);
   let playing = $state(false);
   let selected = $state(new Set<string>());
   let agentJoints = $state(new Set<string>());
@@ -33,15 +37,22 @@
   let video = $state<HTMLVideoElement | undefined>(undefined);
   let exported = $state<string | null>(null);
   let lastNonce = -1;
+  const sync = createVideoSeekController();
 
   const frame = $derived(data ? data.frameAt(time) : 0);
   const fps = $derived(clip?.summary.fps || 30);
+
+  $effect(() => {
+    if (!video) return;
+    return sync.attach(video);
+  });
 
   onMount(() => {
     api
       .loadClip(clipId)
       .then((loaded) => {
         clip = loaded;
+        clipTitle = loaded.summary.title;
         data = new MotionData(loaded.motion);
         moments = loaded.moments;
       })
@@ -49,13 +60,16 @@
 
     const keys = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement;
-      if (target.closest('input, select, textarea, [role="slider"]')) return;
+      if (target.closest('input, select, textarea, button, [role="slider"], .chat-pane')) return;
       if (event.key === ' ') { event.preventDefault(); toggle(); }
       if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
     };
     window.addEventListener('keydown', keys);
-    return () => window.removeEventListener('keydown', keys);
+    return () => {
+      window.removeEventListener('keydown', keys);
+      sync.destroy();
+    };
   });
 
   // A moment from the agent: add it, jump there and ring the joints it named.
@@ -84,8 +98,12 @@
     if (!data) return;
     const clamped = Math.min(Math.max(t, 0), data.duration);
     time = clamped;
-    // Land inside the frame's display interval so the decoder shows that exact frame.
-    if (video) video.currentTime = clamped + 0.25 / fps;
+    // Land inside the target frame's display interval so the decoder shows that exact frame.
+    const f = data.frameAt(clamped);
+    const frameStart = data.t[f] ?? clamped;
+    const frameSpan = f + 1 < data.frames ? Math.max(0, data.t[f + 1] - frameStart) : 1 / fps;
+    const target = f === 0 ? frameStart : frameStart + Math.min(0.25 / fps, 0.25 * frameSpan);
+    sync.seek(target);
   }
 
   function seekFrame(f: number) {
@@ -108,7 +126,8 @@
     if (video) {
       if (video.paused) {
         if (data && time >= data.duration - 1e-3) seek(0);
-        video.play();
+        sync.prepareForPlay();
+        void video.play();
       } else video.pause();
     } else {
       if (!playing && data && time >= data.duration - 1e-3) time = 0;
@@ -173,11 +192,12 @@
     <div class="panes">
       <VideoPane
         {data}
-        src={clip.source_exists ? fileUrl(clip.summary.source_path) : null}
+        src={clip.source_exists ? (clip.video_url ?? fileUrl(clip.summary.source_path)) : null}
         {frame}
         {selected}
         {agentJoints}
         bind:video
+        isSeeking={() => sync.isBusy()}
         ontime={(t) => (time = t)}
         onplaying={(p) => (playing = p)}
       />

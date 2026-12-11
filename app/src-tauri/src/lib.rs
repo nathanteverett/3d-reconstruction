@@ -5,6 +5,9 @@
 //! - reads the motion library (`<app home>/library/<clip id>/...`);
 //! - runs the agent bridge: a localhost HTTP listener that the MCP server calls for `show_moment`.
 
+mod chat;
+mod media;
+
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::fs;
@@ -36,7 +39,7 @@ impl Default for Settings {
     fn default() -> Self {
         Settings {
             python: default_python(),
-            lifter: "motion_tool.e08:create".into(),
+            lifter: "motion_tool.e11:create".into(),
             lifter_path: String::new(),
             checkpoint: String::new(),
             device: "auto".into(),
@@ -93,6 +96,8 @@ fn repair_python(settings: &mut Settings) {
 }
 
 struct AppState {
+    chat: chat::Chat,
+    media: Option<media::MediaServer>,
     home: PathBuf,
     engine: Arc<Mutex<Option<Child>>>,
 }
@@ -303,11 +308,18 @@ fn load_clip(state: State<AppState>, clip_id: String) -> Result<Value, String> {
         .and_then(|t| serde_json::from_str(&t).ok())
         .unwrap_or_else(|| json!([]));
     let source = summary["source_path"].as_str().unwrap_or("").to_string();
+    let source_exists = Path::new(&source).exists();
+    let video_url = if source_exists {
+        state.media.as_ref().map(|m| m.clip_url(&clip_id, Path::new(&source)))
+    } else {
+        None
+    };
     Ok(json!({
         "summary": summary,
         "motion": motion,
         "moments": moments,
-        "source_exists": Path::new(&source).exists(),
+        "source_exists": source_exists,
+        "video_url": video_url,
     }))
 }
 
@@ -437,7 +449,14 @@ pub fn run() {
             let home = app_home(app.handle());
             fs::create_dir_all(library(&home))?;
             start_bridge(app.handle().clone(), home.clone());
-            app.manage(AppState { home, engine: Arc::new(Mutex::new(None)) });
+            let media = match media::MediaServer::start(home.clone()) {
+                Ok(server) => Some(server),
+                Err(error) => {
+                    eprintln!("Local media server unavailable: {error}");
+                    None
+                }
+            };
+            app.manage(AppState { chat: chat::Chat::default(), media, home, engine: Arc::new(Mutex::new(None)) });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -450,7 +469,10 @@ pub fn run() {
             load_clip,
             clear_moments,
             export_motion,
-            agent_setup
+            agent_setup,
+            chat::codex_chat_models,
+            chat::send_chat,
+            chat::stop_chat
         ])
         .build(tauri::generate_context!())
         .expect("error while building Motion Study");
@@ -462,6 +484,10 @@ pub fn run() {
                     if let Some(child) = slot.as_mut() {
                         let _ = child.kill();
                     }
+                }
+                let _ = state.chat.stop();
+                if let Some(media) = state.media.as_ref() {
+                    media.shutdown();
                 }
                 let _ = fs::remove_file(state.home.join("bridge.json"));
             }
@@ -478,7 +504,7 @@ mod tests {
         let venv = repo_venv_python();
         assert!(venv.ends_with(".venv/bin/python"));
         assert!(!venv.to_string_lossy().contains(".."));
-        assert_eq!(Settings::default().lifter, "motion_tool.e08:create");
+        assert_eq!(Settings::default().lifter, "motion_tool.e11:create");
     }
 
     #[test]

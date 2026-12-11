@@ -1,4 +1,5 @@
-import { invoke, convertFileSrc } from '@tauri-apps/api/core';
+import type { ChatAgent, ChatModel } from './chatAgents';
+import { Channel, invoke, convertFileSrc } from '@tauri-apps/api/core';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 
 export interface Check {
@@ -81,6 +82,7 @@ export interface LoadedClip {
   motion: MotionDoc;
   moments: Moment[];
   source_exists: boolean;
+  video_url?: string | null;
 }
 
 export interface AgentSetup {
@@ -99,7 +101,22 @@ export type EngineEvent =
   | { event: 'error'; code: string; message: string }
   | { event: 'cancelled' };
 
+export interface ChatQuestion {
+  agent: ChatAgent;
+  message: string;
+  threadId: string | null;
+  clipId: string | null;
+  time: number;
+}
+
 export const api = {
+  codexChatModels: () => invoke<ChatModel[]>('codex_chat_models'),
+  sendChat(question: ChatQuestion, onprogress: (status: string) => void) {
+    const progress = new Channel<string>();
+    progress.onmessage = onprogress;
+    return invoke<{ threadId: string; text: string }>('send_chat', { question, progress });
+  },
+  stopChat: () => invoke<void>('stop_chat'),
   doctor: () => invoke<DoctorReport>('doctor'),
   installCommand: () => invoke<string>('install_command'),
   probe: (path: string) => invoke<ProbeResult>('probe_video', { path }),

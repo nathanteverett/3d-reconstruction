@@ -125,10 +125,10 @@ class LifterTests(unittest.TestCase):
                                  scores=np.ones((frames, len(JOINTS)), np.float32),
                                  timestamps=np.arange(frames) / 30, fps=30.0, image_size=(1080, 1920))
 
-    def test_default_model_is_e08_without_user_configuration(self):
+    def test_default_model_is_e11_without_user_configuration(self):
         with mock.patch.dict(os.environ, {}, clear=False), \
                 mock.patch('motion_tool.lifting.read_settings', return_value={}), \
-                mock.patch('motion_tool.e08.create') as create:
+                mock.patch('motion_tool.e11.create') as create:
             os.environ.pop('MOTION_STUDY_LIFTER', None)
             lifter = lifting.load_lifter()
             self.assertIs(lifter, create.return_value)
@@ -373,10 +373,10 @@ class SetupCommandTests(unittest.TestCase):
         replies = iter(answers)
         with mock.patch('motion_tool.frontend.weights_cached', return_value={'a': cached, 'b': cached}), \
                 mock.patch('motion_tool.frontend.download_weights') as download, \
-                mock.patch('motion_tool.e08.resolve_checkpoint',
-                           side_effect=lambda **kwargs: Path(kwargs['settings'].get('checkpoint') or self.home / 'bundled-e08.pt')), \
-                mock.patch('motion_tool.e08.verify_checkpoint'), \
-                mock.patch('motion_tool.e08.E08Lifter'), \
+                mock.patch('motion_tool.e11.resolve_checkpoint',
+                           side_effect=lambda **kwargs: Path(kwargs['settings'].get('checkpoint') or self.home / 'bundled-e11.pt')), \
+                mock.patch('motion_tool.e11.verify_checkpoint'), \
+                mock.patch('motion_tool.e11.E11Lifter'), \
                 mock.patch.object(cli.sys.stdin, 'isatty', return_value=tty), \
                 mock.patch('builtins.input', side_effect=lambda prompt='': next(replies)), \
                 mock.patch('sys.stdout', new_callable=lambda: __import__('io').StringIO()):
@@ -391,18 +391,30 @@ class SetupCommandTests(unittest.TestCase):
         self.assertEqual(settings['lifter'], 'my_lifter:create')
         self.assertEqual(settings['device'], 'auto')
 
-    def test_new_install_selects_e08_and_finds_checkpoint_without_model_options(self):
+    def test_new_install_selects_e11_and_finds_checkpoint_without_model_options(self):
         code, download, settings = self.run_setup('--yes', cached=True)
         self.assertEqual(code, 0)
-        self.assertEqual(settings['lifter'], 'motion_tool.e08:create')
-        self.assertEqual(settings['checkpoint'], str((self.home / 'bundled-e08.pt').resolve()))
+        self.assertEqual(settings['lifter'], 'motion_tool.e11:create')
+        self.assertEqual(settings['checkpoint'], str((self.home / 'bundled-e11.pt').resolve()))
         download.assert_not_called()
 
     def test_reinstall_upgrades_old_empty_demo(self):
         (self.home / 'settings.json').write_text(json.dumps({'lifter': 'none'}))
         code, _, settings = self.run_setup('--yes', cached=True)
         self.assertEqual(code, 0)
-        self.assertEqual(settings['lifter'], 'motion_tool.e08:create')
+        self.assertEqual(settings['lifter'], 'motion_tool.e11:create')
+
+    def test_reinstall_replaces_old_default_checkpoint_and_keeps_agent_settings(self):
+        (self.home / 'settings.json').write_text(json.dumps({
+            'lifter': 'motion_tool.e08:create', 'checkpoint': '/old/e08.pt',
+            'lifter_path': '/old/experiment', 'agent_setting': 'preserve-me'}))
+        code, download, settings = self.run_setup(cached=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(settings['lifter'], 'motion_tool.e11:create')
+        self.assertEqual(settings['checkpoint'], str((self.home / 'bundled-e11.pt').resolve()))
+        self.assertEqual(settings['lifter_path'], '')
+        self.assertEqual(settings['agent_setting'], 'preserve-me')
+        download.assert_not_called()
 
     def test_asks_until_yes_then_downloads(self):
         code, download, _ = self.run_setup(answers=['maybe', 'y'])
@@ -424,7 +436,7 @@ class SetupCommandTests(unittest.TestCase):
         code, download, settings = self.run_setup(answers=['n'])
         self.assertEqual(code, 1)
         download.assert_not_called()
-        self.assertEqual(settings['lifter'], 'motion_tool.e08:create')
+        self.assertEqual(settings['lifter'], 'motion_tool.e11:create')
 
     def test_without_a_terminal_only_yes_downloads(self):
         code, download, _ = self.run_setup(tty=False)

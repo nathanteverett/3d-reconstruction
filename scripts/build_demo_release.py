@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local macOS demo with E08 and a prebuilt app; never upload it."""
+"""Build the local macOS demo with E11 and a prebuilt app; never upload it."""
 from __future__ import annotations
 
 import argparse
@@ -14,19 +14,19 @@ import zipfile
 
 from build_source_release import ROOT, source_files
 
-INFERENCE_SHA256 = 'c8db41faf9a572551514c0eabc5d2fa37f150785cf4baabe6229fc072bad409b'
-TRAINING_SHA256 = 'f195ed820e7818d6f0f485b0b49538d2c25bc7e5a463ebbfbcf7f86b22573e2d'
-WEIGHTS = Path('src/motion_tool/weights/e08.pt')
+INFERENCE_SHA256 = 'e3f41e16284f212d77b5e0de13384966128377bf36645d848ca83c89da9e429e'
+TRAINING_SHA256 = '7677b1ee73f0622560832aa0b5ad5e0ab48e3861bf3a02f717ad8a3afd0c39b9'
+WEIGHTS = Path('src/motion_tool/weights/e11.pt')
 DEFAULT_APP = ROOT / 'app/src-tauri/target/release/bundle/macos/Motion Study.app'
 
 
 def collect(app: Path) -> dict[str, tuple[bytes, int]]:
     weights = ROOT / WEIGHTS
     if not weights.is_file() or weights.is_symlink():
-        raise ValueError('Compact E08 weights are missing; run scripts/export_e08_inference.py first')
+        raise ValueError('Compact E11 weights are missing; run scripts/export_e11_inference.py first')
     payload = weights.read_bytes()
     if hashlib.sha256(payload).hexdigest() != INFERENCE_SHA256:
-        raise ValueError('Compact E08 checkpoint identity differs from the verified export')
+        raise ValueError('Compact E11 checkpoint identity differs from the verified export')
     executable = app / 'Contents/MacOS/motion-study'
     if not executable.is_file():
         raise ValueError('Build Motion Study.app before packaging this demo')
@@ -48,7 +48,7 @@ def collect(app: Path) -> dict[str, tuple[bytes, int]]:
     identity = json.loads(metadata.read_bytes())
     expected_identity = {'sha256': INFERENCE_SHA256, 'bytes': len(payload),
                          'training_checkpoint_sha256': TRAINING_SHA256,
-                         'run_id': '5d16a15b', 'epoch': 5, 'inference_only': True}
+                         'run_id': '6a2c7828', 'epoch': 5, 'inference_only': True}
     if any(identity.get(key) != value for key, value in expected_identity.items()):
         raise ValueError('The compact checkpoint metadata does not match its verified identity')
     content[str(metadata.relative_to(ROOT))] = (metadata.read_bytes(), 0o644)
@@ -72,7 +72,7 @@ def build(app: Path, output: Path) -> dict:
                for name, (data, mode) in contents.items()]
     manifest = {'project': project['name'], 'version': project['version'],
                 'kind': 'local-macos-arm64-demo', 'published': False,
-                'checkpoint': {'run': '5d16a15b', 'epoch': 5, 'inference_only': True,
+                'checkpoint': {'run': '6a2c7828', 'epoch': 5, 'inference_only': True,
                                'sha256': INFERENCE_SHA256, 'training_sha256': TRAINING_SHA256},
                 'files': records}
     contents['DEMO_MANIFEST.json'] = (json.dumps(manifest, indent=2).encode() + b'\n', 0o644)

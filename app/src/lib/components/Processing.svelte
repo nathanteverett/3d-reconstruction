@@ -170,7 +170,7 @@
   <div class="strip">
     <canvas bind:this={canvas} aria-label="Detected poses so far, laid out over time"></canvas>
     {#if figures.length === 0 && !failure}
-      <p class="waiting dim">The detected poses will build up here as the video is read.</p>
+      <p class="preview-placeholder dim">The detected poses will build up here as the video is read.</p>
     {/if}
   </div>
 </section>
@@ -194,5 +194,5 @@
   .side > button { align-self: flex-start; }
   .strip { position: relative; background: var(--plate-deep); }
   canvas { position: absolute; inset: 2rem; width: calc(100% - 4rem); height: calc(100% - 4rem); }
-  .waiting { position: absolute; left: 2.5rem; bottom: 2rem; margin: 0; }
+  .preview-placeholder { position: absolute; left: 2.5rem; bottom: 2rem; margin: 0; }
 </style>

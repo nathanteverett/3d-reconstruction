@@ -85,15 +85,16 @@ def cmd_setup(args) -> int:
         settings['lifter'] = DEFAULT_MODEL
     # Upgrade the old empty demo and experiment-helper installs. Explicit developer
     # overrides (including --model none) continue to work.
-    if args.model is None and settings['lifter'] in ('none', 'e08_adapter:create'):
+    if args.model is None and settings['lifter'] in ('none', 'e08_adapter:create', 'motion_tool.e08:create'):
         settings['lifter'] = DEFAULT_MODEL
         settings['lifter_path'] = ''
-        settings['checkpoint'] = ''
+        if args.checkpoint is None:
+            settings['checkpoint'] = ''
     settings.setdefault('lifter_path', '')
     settings.setdefault('checkpoint', '')
     settings.setdefault('device', 'auto')
     if settings['lifter'] == DEFAULT_MODEL:
-        from motion_tool.e08 import resolve_checkpoint, verify_checkpoint
+        from motion_tool.e11 import resolve_checkpoint, verify_checkpoint
         try:
             checkpoint = resolve_checkpoint(settings=settings)
             verify_checkpoint(checkpoint)
@@ -141,8 +142,8 @@ def cmd_setup(args) -> int:
     # Check the default model actually loads before declaring the install ready.
     if ready and settings['lifter'] == DEFAULT_MODEL:
         try:
-            from motion_tool.e08 import E08Lifter
-            E08Lifter(settings['checkpoint'])
+            from motion_tool.e11 import E11Lifter
+            E11Lifter(settings['checkpoint'])
         except Exception as error:
             print(f'  Model setup is incomplete: {error}')
             return 1
@@ -283,7 +284,7 @@ def main(argv=None) -> int:
     p.add_argument('video')
     p.add_argument('--lifter', default=None,
                    help="Developer model override: 'none', 'debug-flat', or 'module:factory'. "
-                        'Defaults to the installed E08 model; also reads MOTION_STUDY_LIFTER.')
+                        'Defaults to the installed E11 model; also reads MOTION_STUDY_LIFTER.')
     p.add_argument('--device', default='auto', choices=['auto', 'mps', 'cuda', 'cpu'])
     p.add_argument('--progress', default='text', choices=['text', 'jsonl'])
     p.set_defaults(func=cmd_run)

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 APP_ID = 'dev.motionstudy.app'
-DEFAULT_MODEL = 'motion_tool.e08:create'
+DEFAULT_MODEL = 'motion_tool.e11:create'
 
 
 def app_home() -> Path:

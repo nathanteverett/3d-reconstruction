@@ -1,0 +1,9 @@
+{
+  "format": "motion-study-e11-inference-v1",
+  "sha256": "e3f41e16284f212d77b5e0de13384966128377bf36645d848ca83c89da9e429e",
+  "bytes": 3245499,
+  "training_checkpoint_sha256": "7677b1ee73f0622560832aa0b5ad5e0ab48e3861bf3a02f717ad8a3afd0c39b9",
+  "run_id": "6a2c7828",
+  "epoch": 5,
+  "inference_only": true
+}

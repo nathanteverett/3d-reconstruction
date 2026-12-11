@@ -1,6 +1,6 @@
 """The model seam: where a 2D-to-3D reconstruction model plugs in.
 
-E08 is the default model for the app and CLI. Custom adapters and the explicit ``none``
+E11 is the default model for the app and CLI. Custom adapters and the explicit ``none``
 2D-only developer mode remain available through command-line overrides:
 
     # my_lifter.py

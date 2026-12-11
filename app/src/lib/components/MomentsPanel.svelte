@@ -38,7 +38,7 @@
   {/if}
 
   <button class="quiet" onclick={() => (showSetup = !showSetup)} aria-expanded={showSetup}>
-    {showSetup ? 'Hide agent setup' : 'Connect an agent'}
+    {showSetup ? 'Hide agent setup' : 'External agent setup'}
   </button>
   {#if showSetup}<AgentSetup />{/if}
 </div>

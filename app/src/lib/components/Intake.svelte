@@ -96,7 +96,7 @@
   <aside class="library">
     <div class="library-head">
       <h2>Processed clips</h2>
-      <button class="quiet" onclick={onsettings}>Connect an agent</button>
+      <button class="quiet" onclick={onsettings}>External agents</button>
     </div>
     {#if clips.length === 0}
       <p class="dim">Clips you process appear here, ready to reopen.</p>
@@ -162,4 +162,12 @@
   .clip img { width: 4.25rem; height: 4.25rem; object-fit: cover; border-radius: 4px; background: var(--plate-deep); }
   .meta { display: grid; align-content: center; font-size: var(--step--1); }
   .title { font-size: var(--step-0); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @container (max-width: 62rem) {
+    .intake { grid-template-columns: minmax(0, 1fr) 17rem; }
+    .plate { padding: 1.25rem; margin-left: 1rem; }
+    .chosen-clip { grid-template-columns: 1fr; gap: 1rem; max-height: 100%; overflow: auto; }
+    .chosen-clip video { max-height: 22vh; }
+    .library { padding-inline: 1rem; }
+    .library-head { flex-wrap: wrap; }
+  }
 </style>

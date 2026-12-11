@@ -1,6 +1,6 @@
 # Research and model iteration
 
-This document records the experimental progression that produced the release model (E08) for Motion Study. Every model was trained locally from scratch on Apple silicon using the supplied [AthletePose3D](https://github.com/calvinyeungck/AthletePose3D) release split, with the 2D frontend kept frozen throughout.
+This document records the experimental progression that produced the current demo model (E11) for Motion Study. E01–E09 were trained locally from scratch on Apple silicon; E11/E12 were trained from scratch on Modal CUDA GPUs using the supplied [AthletePose3D](https://github.com/calvinyeungck/AthletePose3D) release split, with the 2D frontend kept frozen throughout.
 
 ## Problem setup and data findings
 
@@ -27,7 +27,7 @@ All held-out metrics below are computed in camera-frame, hip-relative coordinate
 | E05 | Add supervised adjacent-frame velocity MSE | 27 | 799,363 | 50.97 mm | 667.19 mm/s | 2,385.87 mm/s | ~8.0 h | Large velocity tail reduction (-25.25% P99 vs E04) |
 | E06 | Add predicted acceleration-magnitude penalty | 27 | 799,363 | 49.86 mm | 657.29 mm/s | 2,280.95 mm/s | 7.87 h | Beat E02 on position RMSE; cut velocity-error spikes by 26.71% vs E05 |
 | E07 | Replace 4 full-attention blocks with S->T->S->T alternating blocks | 27 | 799,363 | 48.39 mm | 646.22 mm/s | 2,073.04 mm/s | 6.45 h | Better accuracy and 18.04% faster than E06 at identical parameter count |
-| **E08** | Expand window from 27 to 87 frames (4 alternating blocks) | **87** | **807,043** | **47.60 mm** | **642.24 mm/s** | **2,006.59 mm/s** | **20.39 h** | **Selected release model; 48.49 mm on matched test vs E07 50.87 mm** |
+| **E08** | Expand window from 27 to 87 frames (4 alternating blocks) | **87** | **807,043** | **47.60 mm** | **642.24 mm/s** | **2,006.59 mm/s** | **20.39 h** | **Previous release model; 48.49 mm on matched test vs E07 50.87 mm** |
 | E09 | Continue E08 for 5 more epochs with restarted cosine cycle | 87 | 807,043 | 47.70 mm (best) | 642.41 mm/s | 2,014.21 mm/s | 21.20 h | Lower training error (-8.94%) but no validation gain; kept E08 epoch 5 |
 
 E02 through E07 were evaluated on all 1,154 validation clips (293,753 frames). E08 and E09 exclude two validation clips shorter than 87 frames, covering 1,152 clips (293,584 frames); on that matched 1,152-clip subset, E07 scores 48.3867 mm position RMSE and 646.3075 mm/s velocity RMSE.
@@ -85,6 +85,14 @@ On the subsequent frozen-model evaluation across the 1,142 eligible test clips (
 - Velocity-error spikes: 30.70 vs 34.15 per joint-minute.
 
 Full test metric tables and limitations are documented in [docs/MODEL.md](MODEL.md).
+
+## No-augmentation follow-up (E11, E12)
+
+E11 repeats the 87-frame recipe with synthetic occlusion substitutions disabled and original detections retained. Epoch 5 was selected: validation coordinate RMSE 47.0931 mm versus E08's 47.5990 mm, velocity RMSE 641.2083 versus 642.2379 mm/s, and velocity-error P99 1,997.2872 versus 2,006.5923 mm/s. The user selected E11 in a blinded comparison for the app. E11 has no test result yet.
+
+E12 repeats the 27-frame E07 recipe without synthetic augmentation. Its selected epoch 2 improves coordinate RMSE slightly (48.1315 versus 48.3876 mm), but worsens mean joint error (58.2261 versus 56.3636 mm), velocity-error P99 (2,158.5906 versus 2,073.0415 mm/s) and spike rate (25.9821 versus 21.1190 per joint-minute). Thus removing augmentation was not uniformly beneficial.
+
+E11/E08 share 1,152 validation clips; E12/E07 share 1,154. Both ablations also change hardware from MPS to CUDA and use one seed. E13 is a separate official-TCPFormer architecture comparison using E11's cached inputs and training recipe; it has not supplied a completed comparison or an app replacement.
 
 ## Scope and limitations
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install the local engine, select E08 automatically, and open Motion Study.
+# Install the local engine, select E11 automatically, and open Motion Study.
 # The bundled demo needs Python 3.12+; a source checkout also needs Node and Rust.
 set -eu
 cd "$(dirname "$0")"

@@ -10,6 +10,7 @@
     selected,
     agentJoints,
     video = $bindable(),
+    isSeeking = () => false,
     ontime,
     onplaying,
   }: {
@@ -19,6 +20,7 @@
     selected: Set<string>;
     agentJoints: Set<string>;
     video?: HTMLVideoElement;
+    isSeeking?: () => boolean;
     ontime: (t: number) => void;
     onplaying: (playing: boolean) => void;
   } = $props();
@@ -32,15 +34,24 @@
   onMount(() => {
     const resize = new ResizeObserver(() => draw());
     resize.observe(box);
-    let handle = 0;
-    const tick = (_now: number, meta: VideoFrameCallbackMetadata) => {
-      ontime(meta.mediaTime);
-      handle = video!.requestVideoFrameCallback(tick);
-    };
-    if (video && 'requestVideoFrameCallback' in video) handle = video.requestVideoFrameCallback(tick);
     return () => {
       resize.disconnect();
-      if (video && handle) video.cancelVideoFrameCallback(handle);
+    };
+  });
+
+  $effect(() => {
+    const el = video;
+    if (!el || !('requestVideoFrameCallback' in el)) return;
+    let handle = 0;
+    const tick = (_now: number, meta: VideoFrameCallbackMetadata) => {
+      if (!el.paused && !el.seeking && !isSeeking()) {
+        ontime(meta.mediaTime);
+      }
+      handle = el.requestVideoFrameCallback(tick);
+    };
+    handle = el.requestVideoFrameCallback(tick);
+    return () => {
+      if (handle) el.cancelVideoFrameCallback(handle);
     };
   });
 
@@ -128,8 +139,11 @@
       playsinline
       onplay={() => onplaying(true)}
       onpause={() => onplaying(false)}
-      onseeked={() => video && ontime(video.currentTime)}
-      onloadeddata={() => video && ontime(video.currentTime)}
+      ontimeupdate={() => {
+        if (video && typeof video.requestVideoFrameCallback !== 'function' && !video.paused && !video.seeking && !isSeeking()) {
+          ontime(video.currentTime);
+        }
+      }}
     ></video>
   {:else}
     <p class="missing muted">The original video isn’t at its saved location, so only the joints are shown.</p>
