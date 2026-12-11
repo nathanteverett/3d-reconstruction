@@ -16,6 +16,7 @@ wandb/
 /ROADMAP.md
 /DEMO_ROADMAP.md
 /DEMO_BUILD_PLAN.md
+/docs/PAPER_DOSSIER.md
 /tests/test_e01_evaluation.py
 /tests/test_e10_*.py
 

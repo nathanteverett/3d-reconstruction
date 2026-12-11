@@ -1,43 +1,34 @@
 # Motion Study
 
-Turn a video of one person into a moving 3D skeleton, then explore it in a local desktop app or through your own AI agent. This is an independent monocular motion-reconstruction research project, with a working macOS app. Everything runs on your Mac; your videos are not uploaded.
+Turn a video of one person into a 3D skeleton you can play back, inspect and ask questions about, on your Mac.
 
-## What you can do
+## Installation
 
-- Open an H.264 or HEVC video in MP4, MOV or M4V format.
-- Watch the video and 2D joint overlay beside a rotatable 3D skeleton on the same timeline.
-- Use **Smooth overlay** for a steadier 2D drawing. It uses past and future frames for display only; reconstruction inputs, 3D positions, exports and agent data remain unchanged.
-- Select joints to inspect their positions and paths, or export a motion file.
-- Ask questions in **Motion chat** beside the viewer using Codex or Claude Code.
-- Connect an MCP-capable agent to inspect joint data and point the app to moments of interest.
-
-## Quick start
-
-Motion Study runs on an Apple-silicon Mac (M1 or later). You install it by cloning this repository and running its installer, which builds the app on your Mac.
+You need an Apple-silicon Mac (M1 or later). The installer builds the app from source, so a few developer tools come first.
 
 ### 1. Install the prerequisites
 
-You need the Xcode command-line tools, Python 3.12 or newer, Node 22 or newer, and Rust. Skip anything you already have.
+You need the Xcode command-line tools, Python 3.12 or newer, Node 22 or newer, and Rust. Skip any you already have.
 
 ```sh
 xcode-select --install
 ```
 
-Install [Homebrew](https://brew.sh) if you don't have it, then:
+If you don't have [Homebrew](https://brew.sh), install it, then:
 
 ```sh
 brew install python@3.12 node
 ```
 
-Install Rust, then open a new Terminal window so it is on your path:
+Install Rust, then open a new Terminal window so `cargo` is on your path:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-### 2. Install Motion Study
+### 2. Clone and install
 
-Clone the repository into a folder you intend to keep and run the installer:
+Clone the repository somewhere you'll keep it, then run the installer:
 
 ```sh
 git clone https://github.com/nathanteverett/3d-reconstruction.git
@@ -45,24 +36,25 @@ cd 3d-reconstruction
 ./install.sh
 ```
 
-The first run is the slow one. It creates a Python environment, downloads PyTorch and the other dependencies plus the two 2D pose models (about 2 GB on disk), then compiles the desktop app. Leave about 4 GB of free disk space. The Python environment and app stay inside the cloned folder. The 2D models go in the standard Hugging Face cache (`~/.cache/huggingface`), and your processed clips and settings in `~/Library/Application Support/dev.motionstudy.app`. Nothing is copied into Applications or installed system-wide. When it finishes, Motion Study opens.
+The first run takes a while. It creates a Python environment, downloads PyTorch and the other dependencies along with two 2D pose models (about 2 GB on disk), and compiles the app. Leave about 4 GB free. Motion Study opens when it's done.
 
-Running `./install.sh` again is safe: it reuses what is already installed. Run it again if you move the folder.
+The Python environment and the app stay in the cloned folder. The 2D models go in the Hugging Face cache (`~/.cache/huggingface`), and your processed clips and settings in `~/Library/Application Support/dev.motionstudy.app`. Nothing is copied into Applications or installed system-wide.
 
-### 3. Open a video
+You can rerun `./install.sh` at any time; it reuses what's already installed. Rerun it if you move the folder.
 
-Click **Upload video** (or drag a file onto the window), check the clip details, then click **Process video**. Good clips have:
+### 3. Open the app later
 
-- one person, with the whole body in view;
-- a mostly still camera;
-- at least 3 seconds of footage (the model needs 87 frames);
-- H.264 or HEVC video in an MP4, MOV or M4V file. Most phone videos qualify.
+The app is built at `app/src-tauri/target/release/bundle/macos/Motion Study.app`. From the cloned folder:
 
-Processing runs locally; finding the person and their joints in each frame takes most of the time. When it finishes, play or scrub the video and the 3D skeleton together.
+```sh
+open "app/src-tauri/target/release/bundle/macos/Motion Study.app"
+```
+
+To keep it in the Dock, Control-click its Dock icon while it's open and choose **Options > Keep in Dock**.
 
 ### 4. Set up Motion chat (optional)
 
-Motion chat lets you ask questions about the open clip. It uses an AI coding agent that you install and sign in to yourself: Codex or Claude Code. Install either one, then run it once in Terminal to sign in.
+[Motion chat](#motion-chat) runs Codex or Claude Code on your Mac. Install one of them and sign in once from Terminal.
 
 Codex:
 
@@ -78,31 +70,38 @@ curl -fsSL https://claude.ai/install.sh | bash
 claude
 ```
 
-Then click **Open chat** in the app and pick the agent above the chat box. See [Chat in Motion Study](#chat-in-motion-study) for how it works.
+## About
 
-### 5. Open the app again later
+Motion Study is a research project in monocular 3D motion reconstruction: estimating how a person's joints move in 3D from ordinary single-camera video. It comes with a macOS app for viewing the results, a chat panel that lets an AI agent answer questions about a clip, and an MCP server so other agents can read the joint data. Video processing runs on your Mac, and your videos are never uploaded.
 
-The installer builds the app inside the cloned folder at `app/src-tauri/target/release/bundle/macos/Motion Study.app`. To open it again, run this from the folder:
+## Using Motion Study
 
-```sh
-open "app/src-tauri/target/release/bundle/macos/Motion Study.app"
-```
+### Processing a video
 
-To keep it handy, open the app, then Control-click its Dock icon and choose **Options → Keep in Dock**.
+Click **Upload video** or drag a file onto the window, check the clip details, then click **Process video**. Most of the processing time goes to finding the person and their joints in each frame.
 
-## Chat in Motion Study
+The model works best on clips with:
 
-Type a question in **Motion chat** and press Return to send. Shift-Return adds a line. With a clip open, each question includes its ID and the current playhead time. For example, ask “Where is the right wrist at this frame?” The selected agent can inspect the joint positions and mark a moment on the timeline. Follow-up questions share the conversation until you choose **New chat** or close the app.
+- one person, with the whole body in view
+- a mostly still camera
+- at least 87 frames (about 3 seconds at 30 fps)
+- H.264 or HEVC video in an MP4, MOV or M4V file, which covers most phone videos
 
-Pick an agent, model and reasoning effort above the chat. **Add agent** saves a named profile with a harness and optional instructions. Each profile remembers its model and effort across launches and keeps its own conversation while the window is open.
+Once a clip is processed, you can play or scrub the video and its 2D joint overlay next to a 3D skeleton you can rotate. Select joints to see their positions and paths, or export a motion file. **Smooth overlay** steadies the 2D drawing using nearby past and future frames. It only changes what's drawn on screen; 3D positions, exports and agent data stay the same.
 
-Chat uses the selected local CLI and its sign-in. Questions and retrieved motion data go to the selected provider when you send a message. **Hide chat** gives the viewer the full window.
+### Motion chat
 
-## Connect an external agent
+Click **Open chat** and pick an agent, model and reasoning effort above the chat box. Type a question and press Return to send (Shift-Return adds a line). When a clip is open, each question carries the clip ID and the playhead time, so you can ask something like "Where is the right wrist at this frame?" The agent can read the joint positions and mark a moment on the timeline. Follow-ups continue the same conversation until you click **New chat** or close the app.
 
-Open **External agents** in the library and choose your client. For Claude Desktop or Cursor, click **Add to** and finish installation in that app. For Codex CLI or Claude Code, copy and run the command shown. To check the connection, ask your agent “Which clips are in my Motion Study library?”
+**Add agent** saves a named profile with a harness and optional instructions. Each profile remembers its model and effort between launches and keeps its own conversation while the window is open. **Hide chat** gives the viewer the whole window.
 
-**Manual setup** provides the configuration for this computer. Clients that accept an `mcpServers` configuration can use:
+Chat uses the selected CLI and your sign-in for it. When you send a message, your question and any motion data the agent retrieves go to that provider.
+
+### Connecting an external agent
+
+Open **External agents** in the library and choose your client. For Claude Desktop or Cursor, click **Add to** and finish in that app. For Codex CLI or Claude Code, copy and run the command shown. To test the connection, ask your agent "Which clips are in my Motion Study library?"
+
+For other clients, **Manual setup** shows the configuration for your machine. Clients that accept an `mcpServers` block can use:
 
 ```json
 {
@@ -115,13 +114,13 @@ Open **External agents** in the library and choose your client. For Claude Deskt
 }
 ```
 
-The tools are `list_motions`, `describe_motion`, `get_positions` and `show_moment`. The last tool moves the open app to a timestamp and highlights requested joints; it does not change the reconstruction. See the [agent guide](src/motion_tool/agent_guide.md).
+The server has four tools: `list_motions`, `describe_motion`, `get_positions` and `show_moment`. `show_moment` jumps the open app to a timestamp and highlights the requested joints; it doesn't change the reconstruction. See the [agent guide](src/motion_tool/agent_guide.md) for details.
 
-The library lives locally. An agent can read joint data through this connection and may send its tool results to its AI provider, according to that client's configuration. Video is not uploaded by the processing pipeline.
+The library stays on your Mac. An agent connected this way can read joint data and, depending on the client's settings, may send tool results to its AI provider.
 
-## Command line
+### Command line
 
-The engine also works from the cloned folder:
+The engine also runs from the cloned folder:
 
 ```sh
 .venv/bin/motion probe /path/to/clip.mov
@@ -130,15 +129,15 @@ The engine also works from the cloned folder:
 .venv/bin/motion doctor
 ```
 
-## Model and results
+## How it works
 
-The app uses **E11 by default**: an 87-frame, bidirectional transformer with alternating spatial and temporal attention. The repository includes its compact inference weights. Processing happens locally; training data and personal footage are not included.
+Two frozen, off-the-shelf models handle the 2D part: RT-DETR finds the person, and ViTPose-B gives 2D joint coordinates and a confidence for each. A separately trained 3D transformer then predicts each joint's 3D position relative to the hips.
 
-**Model selected December 8, 2026:** E11 epoch 5 uses the E08 architecture without synthetic occlusion augmentation. It was selected in a blinded validation comparison. E11 has not yet been scored on the test split. [Model identity and results](docs/MODEL.md).
+The app's default 3D model is E11. It uses 13 joints, 87-frame windows, four blocks that alternate spatial and temporal attention (S→T→S→T), width 128 and four attention heads, for 807,043 parameters in all. Learned joint and time embeddings feed a shared coordinate regression head. Training combines position MSE, supervised velocity MSE and an acceleration-magnitude penalty. At inference, predictions from overlapping windows are averaged. The compact weights are in the repository.
 
-Video → frozen RT-DETR person detection → frozen ViTPose-B 2D coordinates and confidence → independent 3D transformer → root-relative 3D joint positions.
+E11 epoch 5 was chosen on December 8, 2026 in a blinded validation comparison. It is the E08 architecture trained without synthetic occlusion augmentation, and it hasn't been scored on the test split yet. See [model identity and results](docs/MODEL.md).
 
-E11 uses 13 joints, 87-frame windows, four S→T→S→T blocks, width 128 and four attention heads. It has 807,043 parameters. Learned joint and time embeddings feed a shared coordinate regression head. Training combines position MSE, supervised velocity MSE and an acceleration-magnitude penalty. Predictions from overlapping windows are averaged.
+### Results
 
 | Matched original-input validation metric | E08 | E11 (app default) |
 | --- | ---: | ---: |
@@ -148,19 +147,19 @@ E11 uses 13 joints, 87-frame windows, four S→T→S→T blocks, width 128 and f
 | Velocity coordinate RMSE | 642.24 mm/s | 641.21 mm/s |
 | Velocity-error P99 | 2,006.59 mm/s | 1,997.29 mm/s |
 
-Both models cover 1,152 validation clips / 293,584 frames from the supplied AthletePose3D release. E11 removes E08's synthetic occlusion substitutions while retaining natural detection failures. This single-seed comparison also changes training hardware from MPS to CUDA. The small gains do not establish unseen-athlete robustness or a matched literature result. [Metric definitions and limitations](docs/MODEL.md) · [Research progression](docs/RESEARCH.md)
+Both models were scored on 1,152 validation clips (293,584 frames) from the AthletePose3D release. E11 drops E08's synthetic occlusion substitutions but keeps natural detection failures. The comparison uses a single seed, and the training hardware changed too, from MPS for E08 to CUDA for E11. The gains are small. They don't show that E11 handles unseen athletes better, and they aren't a matched comparison with published results. See [metric definitions and limitations](docs/MODEL.md) and the [research progression](docs/RESEARCH.md).
 
-**Historical E08 test (not E11):** E08 epoch 5 scored **48.49 mm coordinate RMSE** and **51.69 mm mean joint position error** on 1,142 test clips / 279,578 frames. Two short clips were excluded by the same 87-frame rule. Model selection was fixed before evaluation. [Test protocol, coverage and metrics](docs/MODEL.md#final-test-evaluation-december-7-2026).
+The test-split results so far are for earlier models and don't apply to E11. E08 epoch 5 scored 48.49 mm coordinate RMSE and 51.69 mm mean joint position error on 1,142 test clips (279,578 frames). Two short clips were excluded by the 87-frame rule, and the model was fixed before the test run. On the same frames, E07 scored 50.87 mm coordinate RMSE. Both models were selected on validation. See the [E08 test protocol](docs/MODEL.md#final-test-evaluation-december-7-2026) and the [E07/E08 comparison](docs/MODEL.md#matched-e07e08-test-comparison-december-7-2026), which also has mean errors, spread, tails and continuity metrics.
 
-**Matched E07 comparison:** on those same test frames, E07 scored 50.87 mm coordinate RMSE versus E08's 48.49 mm. Both frozen models were selected using validation. [Mean errors, SD, tails and continuity metrics](docs/MODEL.md#matched-e07e08-test-comparison-december-7-2026).
+### Output format
 
-## What the output means
+Motion files (`motion/0.2`) store timestamps and joint positions in metres, relative to the midpoint of the hips. The x axis points right, y up and z toward the camera. Missing positions are `null`. Positions are stored to 0.1 mm, which says nothing about how accurate they are.
 
-The motion file (`motion/0.2`) stores timestamps and joint positions in metres, relative to the midpoint of the hips. File axes are x right, y up and z toward the camera. Missing positions are `null`. The 0.1 mm storage resolution is not an accuracy claim.
+### Limitations
 
-This reconstruction does not measure global travel, jump height, forces or contact with the floor. It handles one person; occlusion, camera motion, close-up views and incorrect 2D detections can cause errors or jumps. Detector confidence is not a calibrated 3D accuracy estimate. There is no reference 3D for informal personal-video demos. This is a research visualization, not a clinical or injury-assessment tool.
+Motion Study doesn't measure global travel, jump height, forces or floor contact, and it handles one person at a time. Occlusion, camera motion, close-up framing and bad 2D detections can cause errors or sudden jumps. Detector confidence isn't a calibrated estimate of 3D accuracy, and personal videos have no reference 3D to check against. It's a research visualization and shouldn't be used for clinical or injury assessment.
 
-## Development and distribution
+## Development
 
 ```sh
 .venv/bin/python -m unittest discover -s tests -p 'test_motion_tool.py' -v
@@ -171,10 +170,12 @@ npm test
 npm run build
 ```
 
-Install from a Git clone; the app is built locally and is not a signed or notarized download. [Release contents and final hands-on checklist](docs/RELEASE.md). The [distribution guide](docs/DISTRIBUTION.md) also covers an optional prebuilt local demo archive and a code-only source archive without weights. All exclude personal footage, local settings, training data and caches.
+The app is built locally from the clone; there is no signed or notarized download. The [distribution guide](docs/DISTRIBUTION.md) also covers building an optional prebuilt demo archive and a code-only source archive without weights. Neither includes personal footage, local settings, training data or caches. [docs/RELEASE.md](docs/RELEASE.md) lists the release contents and the remaining hands-on checks.
 
-The research progression from baseline to E11 is summarized in [docs/RESEARCH.md](docs/RESEARCH.md), with full model details and test tables in [docs/MODEL.md](docs/MODEL.md). This repository is an inference and demo distribution, not a complete training reproduction kit.
+[docs/RESEARCH.md](docs/RESEARCH.md) summarizes the research from the baseline to E11, and [docs/MODEL.md](docs/MODEL.md) has full model details and test tables. The repository has what you need to run the model, but not the data or full setup needed to retrain it.
 
 ## License and data
 
-Project code uses the existing [Apache License 2.0](LICENSE). Third-party components retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CITATION.cff](CITATION.cff). Obtain AthletePose3D from its [official release](https://github.com/calvinyeungck/AthletePose3D) under its stated terms. The dataset is not distributed. The repository includes the compact E11 inference checkpoint (`src/motion_tool/weights/e11.pt`, 3.2 MB). It was trained on AthletePose3D; check that dataset's terms before reusing the weights. The separate code-only archive excludes all weights.
+The project code is under the [Apache License 2.0](LICENSE). Third-party components keep their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CITATION.cff](CITATION.cff).
+
+AthletePose3D isn't included. Get it from its [official release](https://github.com/calvinyeungck/AthletePose3D) under its terms. The repository does include the compact E11 inference checkpoint (`src/motion_tool/weights/e11.pt`, 3.2 MB). It was trained on AthletePose3D, so check the dataset's terms before reusing the weights. The code-only source archive leaves out all weights.
