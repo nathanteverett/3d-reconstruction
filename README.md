@@ -1,12 +1,6 @@
 # Motion Study
 
-Turn a video of one person into a moving 3D skeleton, then explore it in a local desktop app or through your own AI agent. This is an independent monocular motion-reconstruction research project, with a working macOS demo.
-
-The demo uses **E11 by default**: an 87-frame, bidirectional transformer with alternating spatial and temporal attention. The repository includes its compact inference weights. Processing happens locally; training data and personal footage are not included.
-
-**Model selected December 8, 2026:** E11 epoch 5 uses the E08 architecture without synthetic occlusion augmentation. It was selected in a blinded validation comparison. E11 has not yet been scored on the test split. [Model identity and results](docs/MODEL.md).
-
-[Release contents and final hands-on checklist](docs/RELEASE.md).
+Turn a video of one person into a moving 3D skeleton, then explore it in a local desktop app or through your own AI agent. This is an independent monocular motion-reconstruction research project, with a working macOS app. Everything runs on your Mac; your videos are not uploaded.
 
 ## What you can do
 
@@ -17,9 +11,33 @@ The demo uses **E11 by default**: an 87-frame, bidirectional transformer with al
 - Ask questions in **Motion chat** beside the viewer using Codex or Claude Code.
 - Connect an MCP-capable agent to inspect joint data and point the app to moments of interest.
 
-## Install and open
+## Quick start
 
-You need an Apple-silicon Mac with Python 3.12 or newer, Node 22, Rust and the Xcode command-line tools (`xcode-select --install`). Clone the repository into a folder you intend to keep and run the installer:
+Motion Study runs on an Apple-silicon Mac (M1 or later). You install it by cloning this repository and running its installer, which builds the app on your Mac.
+
+### 1. Install the prerequisites
+
+You need the Xcode command-line tools, Python 3.12 or newer, Node 22 or newer, and Rust. Skip anything you already have.
+
+```sh
+xcode-select --install
+```
+
+Install [Homebrew](https://brew.sh) if you don't have it, then:
+
+```sh
+brew install python@3.12 node
+```
+
+Install Rust, then open a new Terminal window so it is on your path:
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+### 2. Install Motion Study
+
+Clone the repository into a folder you intend to keep and run the installer:
 
 ```sh
 git clone https://github.com/nathanteverett/3d-reconstruction.git
@@ -27,20 +45,50 @@ cd 3d-reconstruction
 ./install.sh
 ```
 
-Installation prepares the Python engine, downloads any missing dependencies and pinned 2D models, selects the included E11 model, builds the desktop app and opens it. Existing packages and cached models are reused. No model selection, checkpoint path or training is required.
+The first run is the slow one. It creates a Python environment, downloads PyTorch and the other dependencies plus the two 2D pose models (about 2 GB on disk), then compiles the desktop app. Leave about 4 GB of free disk space. The Python environment and app stay inside the cloned folder. The 2D models go in the standard Hugging Face cache (`~/.cache/huggingface`), and your processed clips and settings in `~/Library/Application Support/dev.motionstudy.app`. Nothing is copied into Applications or installed system-wide. When it finishes, Motion Study opens.
 
-Once the app opens, choose a video. Motion chat is available from the library and beside the viewer. E11 needs at least 87 frames and reconstructs complete, overlapping windows. This is an offline video tool; 2D pose extraction is the main processing cost.
+Running `./install.sh` again is safe: it reuses what is already installed. Run it again if you move the folder.
 
-The installer keeps the engine in this folder and saves its location for the app. If you move the folder later, run the installer again. It does not install system tools or copy files into Applications. The built app is at `app/src-tauri/target/release/bundle/macos/Motion Study.app`.
+### 3. Open a video
 
-The engine also works from the installed folder:
+Click **Upload video** (or drag a file onto the window), check the clip details, then click **Process video**. Good clips have:
+
+- one person, with the whole body in view;
+- a mostly still camera;
+- at least 3 seconds of footage (the model needs 87 frames);
+- H.264 or HEVC video in an MP4, MOV or M4V file. Most phone videos qualify.
+
+Processing runs locally; finding the person and their joints in each frame takes most of the time. When it finishes, play or scrub the video and the 3D skeleton together.
+
+### 4. Set up Motion chat (optional)
+
+Motion chat lets you ask questions about the open clip. It uses an AI coding agent that you install and sign in to yourself: Codex or Claude Code. Install either one, then run it once in Terminal to sign in.
+
+Codex:
 
 ```sh
-.venv/bin/motion probe /path/to/clip.mov
-.venv/bin/motion run /path/to/clip.mov
-.venv/bin/motion list
-.venv/bin/motion doctor
+npm install -g @openai/codex
+codex login
 ```
+
+Claude Code:
+
+```sh
+curl -fsSL https://claude.ai/install.sh | bash
+claude
+```
+
+Then click **Open chat** in the app and pick the agent above the chat box. See [Chat in Motion Study](#chat-in-motion-study) for how it works.
+
+### 5. Open the app again later
+
+The installer builds the app inside the cloned folder at `app/src-tauri/target/release/bundle/macos/Motion Study.app`. To open it again, run this from the folder:
+
+```sh
+open "app/src-tauri/target/release/bundle/macos/Motion Study.app"
+```
+
+To keep it handy, open the app, then Control-click its Dock icon and choose **Options → Keep in Dock**.
 
 ## Chat in Motion Study
 
@@ -71,7 +119,22 @@ The tools are `list_motions`, `describe_motion`, `get_positions` and `show_momen
 
 The library lives locally. An agent can read joint data through this connection and may send its tool results to its AI provider, according to that client's configuration. Video is not uploaded by the processing pipeline.
 
+## Command line
+
+The engine also works from the cloned folder:
+
+```sh
+.venv/bin/motion probe /path/to/clip.mov
+.venv/bin/motion run /path/to/clip.mov
+.venv/bin/motion list
+.venv/bin/motion doctor
+```
+
 ## Model and results
+
+The app uses **E11 by default**: an 87-frame, bidirectional transformer with alternating spatial and temporal attention. The repository includes its compact inference weights. Processing happens locally; training data and personal footage are not included.
+
+**Model selected December 8, 2026:** E11 epoch 5 uses the E08 architecture without synthetic occlusion augmentation. It was selected in a blinded validation comparison. E11 has not yet been scored on the test split. [Model identity and results](docs/MODEL.md).
 
 Video → frozen RT-DETR person detection → frozen ViTPose-B 2D coordinates and confidence → independent 3D transformer → root-relative 3D joint positions.
 
@@ -108,7 +171,7 @@ npm test
 npm run build
 ```
 
-Install from a Git clone; the app is built locally and is not a signed or notarized download. The [distribution guide](docs/DISTRIBUTION.md) also covers an optional prebuilt local demo archive and a code-only source archive without weights. All exclude personal footage, local settings, training data and caches.
+Install from a Git clone; the app is built locally and is not a signed or notarized download. [Release contents and final hands-on checklist](docs/RELEASE.md). The [distribution guide](docs/DISTRIBUTION.md) also covers an optional prebuilt local demo archive and a code-only source archive without weights. All exclude personal footage, local settings, training data and caches.
 
 The research progression from baseline to E11 is summarized in [docs/RESEARCH.md](docs/RESEARCH.md), with full model details and test tables in [docs/MODEL.md](docs/MODEL.md). This repository is an inference and demo distribution, not a complete training reproduction kit.
 

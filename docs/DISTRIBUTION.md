@@ -4,7 +4,7 @@ The supported install is a Git clone, which includes the compact E11 inference w
 
 ## Install from a Git clone
 
-On an Apple-silicon Mac with Python 3.12 or newer, Node 22, Rust and the Xcode command-line tools:
+On an Apple-silicon Mac with Python 3.12 or newer, Node 22 or newer, Rust and the Xcode command-line tools:
 
 ```sh
 git clone https://github.com/nathanteverett/3d-reconstruction.git
