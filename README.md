@@ -2,7 +2,7 @@
 
 Turn a video of one person into a moving 3D skeleton, then explore it in a local desktop app or through your own AI agent. This is an independent monocular motion-reconstruction research project, with a working macOS demo.
 
-The demo uses **E11 by default**: an 87-frame, bidirectional transformer with alternating spatial and temporal attention. The local demo package includes its inference weights and the macOS app. Processing happens locally; training data and personal footage are not included.
+The demo uses **E11 by default**: an 87-frame, bidirectional transformer with alternating spatial and temporal attention. The repository includes its compact inference weights. Processing happens locally; training data and personal footage are not included.
 
 **Model selected December 8, 2026:** E11 epoch 5 uses the E08 architecture without synthetic occlusion augmentation. It was selected in a blinded validation comparison. E11 has not yet been scored on the test split. [Model identity and results](docs/MODEL.md).
 
@@ -19,17 +19,19 @@ The demo uses **E11 by default**: an 87-frame, bidirectional transformer with al
 
 ## Install and open
 
-Use the local **Motion Study macOS demo** archive on an Apple-silicon Mac with Python 3.12 or newer. Extract it into a folder you intend to keep, then double-click **Install Motion Study.command**. Or run this from that folder:
+You need an Apple-silicon Mac with Python 3.12 or newer, Node 22, Rust and the Xcode command-line tools (`xcode-select --install`). Clone the repository into a folder you intend to keep and run the installer:
 
 ```sh
+git clone https://github.com/nathanteverett/3d-reconstruction.git
+cd 3d-reconstruction
 ./install.sh
 ```
 
-Installation prepares the Python engine, downloads any missing dependencies and pinned 2D models, selects the included E11 model, and opens the app. Existing packages and cached models are reused. No model selection, checkpoint path or training is required.
+Installation prepares the Python engine, downloads any missing dependencies and pinned 2D models, selects the included E11 model, builds the desktop app and opens it. Existing packages and cached models are reused. No model selection, checkpoint path or training is required.
 
 Once the app opens, choose a video. Motion chat is available from the library and beside the viewer. E11 needs at least 87 frames and reconstructs complete, overlapping windows. This is an offline video tool; 2D pose extraction is the main processing cost.
 
-The installer keeps the engine in this folder and saves its location for the app. If you move the folder later, run the installer again. It does not install system tools or copy files into Applications. The ready-made demo contains the native app, so Node and Rust are unnecessary for installation. A source checkout can use the same installer but needs Node 22, Rust and the macOS development tools to build the app.
+The installer keeps the engine in this folder and saves its location for the app. If you move the folder later, run the installer again. It does not install system tools or copy files into Applications. The built app is at `app/src-tauri/target/release/bundle/macos/Motion Study.app`.
 
 The engine also works from the installed folder:
 
@@ -106,10 +108,10 @@ npm test
 npm run build
 ```
 
-The [distribution guide](docs/DISTRIBUTION.md) covers two separate artifacts: an installable local macOS demo with E11 inference weights, and a code-only source archive without weights. Both exclude personal footage, local settings, training data and caches. The local demo has not been published and is not a signed/notarized public installer.
+Install from a Git clone; the app is built locally and is not a signed or notarized download. The [distribution guide](docs/DISTRIBUTION.md) also covers an optional prebuilt local demo archive and a code-only source archive without weights. All exclude personal footage, local settings, training data and caches.
 
 The research progression from baseline to E11 is summarized in [docs/RESEARCH.md](docs/RESEARCH.md), with full model details and test tables in [docs/MODEL.md](docs/MODEL.md). This repository is an inference and demo distribution, not a complete training reproduction kit.
 
 ## License and data
 
-Project code uses the existing [Apache License 2.0](LICENSE). Third-party components retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CITATION.cff](CITATION.cff). Obtain AthletePose3D from its [official release](https://github.com/calvinyeungck/AthletePose3D) under its stated terms. The dataset is not distributed. The local demo includes the compact E11 inference checkpoint; the separate code-only archive excludes all weights. A public checkpoint release has not been made.
+Project code uses the existing [Apache License 2.0](LICENSE). Third-party components retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CITATION.cff](CITATION.cff). Obtain AthletePose3D from its [official release](https://github.com/calvinyeungck/AthletePose3D) under its stated terms. The dataset is not distributed. The repository includes the compact E11 inference checkpoint (`src/motion_tool/weights/e11.pt`, 3.2 MB). It was trained on AthletePose3D; check that dataset's terms before reusing the weights. The separate code-only archive excludes all weights.

@@ -1,8 +1,20 @@
 # Distribution guide
 
-There are two separate artifacts: a local macOS demo that includes the app and E11 inference weights, and a code-only source archive. Neither contains personal footage, dataset files, processed motion libraries or machine-specific settings. Research plans and results remain in the full checkout.
+The supported install is a Git clone, which includes the compact E11 inference weights and builds the app locally. There are also two optional artifacts: a prebuilt local macOS demo archive with the app and E11 weights, and a code-only source archive. Neither archive contains personal footage, dataset files, processed motion libraries or machine-specific settings. Research plans and results remain in the full checkout.
 
-## Install the local demo
+## Install from a Git clone
+
+On an Apple-silicon Mac with Python 3.12 or newer, Node 22, Rust and the Xcode command-line tools:
+
+```sh
+git clone https://github.com/nathanteverett/3d-reconstruction.git
+cd 3d-reconstruction
+./install.sh
+```
+
+The installer prepares the engine, fetches missing dependencies and 2D model files, selects the tracked E11 weights (`src/motion_tool/weights/e11.pt`, verified by SHA-256), builds the app with `npm ci` and `tauri build`, and opens it. A locally built app is not quarantined, so it needs no Developer ID signing or notarization.
+
+## Install the optional local demo archive
 
 Extract `Motion-Study-0.1.0-macos-arm64-local-demo.zip` into a folder you intend to keep. On an Apple-silicon Mac with Python 3.12 or newer, double-click **Install Motion Study.command**. The installer prepares the engine, fetches missing dependencies and 2D model files, automatically selects E11, and opens Motion Study. It reuses existing packages and model caches. The normal next steps are choosing a video and connecting an agent.
 

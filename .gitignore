@@ -26,6 +26,7 @@ wandb/
 *.mov
 *.gif
 *.pt
+!/src/motion_tool/weights/e11.pt
 *.pth
 *.safetensors
 
