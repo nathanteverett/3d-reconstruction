@@ -2,6 +2,10 @@
 
 Turn a video of one person into a 3D skeleton you can play back, inspect and ask questions about, on your Mac.
 
+![Motion Study reconstructing a throw in 3D alongside Motion chat, where an agent jumps to the flagged moment and highlights joints](docs/demo.webp)
+
+*Phone video and 2D overlay (left), local 3D reconstruction (center), and Motion chat jumping to the flagged moment with highlighted joints (right).*
+
 ## Installation
 
 You need an Apple-silicon Mac (M1 or later). The installer builds the app from source, so a few developer tools come first.
